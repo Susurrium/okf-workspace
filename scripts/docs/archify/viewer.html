@@ -250,7 +250,8 @@ __DIAGRAM_LINKS__
       const groupTitle = info.group === "macro" ? "宏观全景" : "细节聚焦";
       guideBadge.textContent = `${groupTitle} · ${info.index}/${info.total}`;
       guideSummary.textContent = info.summary;
-      docLink.href = info.docAnchor ? `../README.md#${info.docAnchor}` : "../README.md";
+      const docBase = location.protocol === "file:" ? "../README.md" : "../";
+      docLink.href = info.docAnchor ? `${docBase}#${info.docAnchor}` : docBase;
       prevBtn.disabled = !info.prev;
       prevBtn.title = info.prev ? `上一张：${META[info.prev].label} (Alt+←)` : "已是第一张";
       nextBtn.disabled = !info.next;

@@ -4,22 +4,22 @@
 
 本文件维护系统边界、组件职责、数据归属与核心运行不变量。Artifact 精确字段、枚举、路径和可写区域由 Contracts 定义；API/CLI 协议见接口文档；安装、同步与恢复流程见部署指南。
 
-[![系统总览](visualizations/overview.svg)](visualizations/index.html#system)
+[![系统总览](visualizations/overview.svg)](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#system)
 
 ## 交互式架构视图导览
 
-[Archify 交互架构查看器](visualizations/index.html)按**“3 张宏观全景 + 5 张细节聚焦”**组织 8 张可独立打开的原生交互图，节点附有仓库路径与行号；生成与校验方法见[开发指南](../DEVELOPMENT.md#架构可视化)。
+[Archify 交互架构查看器（在线）](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html)（离线克隆可直开 [visualizations/index.html](visualizations/index.html)）按**“3 张宏观全景 + 5 张细节聚焦”**组织 8 张可独立打开的原生交互图，节点附有仓库路径与行号；生成与校验方法见[开发指南](../DEVELOPMENT.md#架构可视化)。
 
 | 分组 | 视图 | 图型 | 回答的核心问题 |
 | --- | --- | --- | --- |
-| 宏观全景 | [系统全景与信任边界](visualizations/index.html#system) | Architecture | 入口、进程、Vault 同步域、State 非同步域与外部服务的整体边界 |
-| 宏观全景 | [客户端宿主与 Engine 模块](visualizations/index.html#components) | Architecture | Dashboard（Apex/Tasks）、Claudian 隔离层与 Engine 全模块（含检索底座）的分工 |
-| 宏观全景 | [信息流与数据契约](visualizations/index.html#information) | Dataflow | 多元输入如何经人工决策进入 Vault 长期内容、State 运行态及检索回读 |
-| 细节聚焦 | [文件导入与多引擎转换](visualizations/index.html#intake) | Workflow | 跨端原件归档、v5 申请核验、5 路转换分发、QC 门禁与双落点回执 |
-| 细节聚焦 | [订阅同步与源管理](visualizations/index.html#feeds) | Architecture | 双 forced-command SSH 边界、四流路由、惰性 Digest、五态决策与 CAS 源管理 |
-| 细节聚焦 | [AI 交接与权限沙盒](visualizations/index.html#ai-bridge) | Sequence | `okfBridge v1` 固定 Codex 交接、Prompt/沙盒审批与显式 AI API 写入保护 |
-| 细节聚焦 | [后台语义任务状态机](visualizations/index.html#semantic-lifecycle) | Lifecycle | 异步检索/生成超时、发布前可取消边界、原子发布及失败重试回路 |
-| 细节聚焦 | [部署、双环境隔离与灾备](visualizations/index.html#deployment) | Architecture | `OKF`/`OKF-Test` 隔离、受管进程生命周期、LiveSync、外部解析与三层备份 |
+| 宏观全景 | [系统全景与信任边界](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#system) | Architecture | 入口、进程、Vault 同步域、State 非同步域与外部服务的整体边界 |
+| 宏观全景 | [客户端宿主与 Engine 模块](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#components) | Architecture | Dashboard（Apex/Tasks）、Claudian 隔离层与 Engine 全模块（含检索底座）的分工 |
+| 宏观全景 | [信息流与数据契约](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#information) | Dataflow | 多元输入如何经人工决策进入 Vault 长期内容、State 运行态及检索回读 |
+| 细节聚焦 | [文件导入与多引擎转换](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#intake) | Workflow | 跨端原件归档、v5 申请核验、5 路转换分发、QC 门禁与双落点回执 |
+| 细节聚焦 | [订阅同步与源管理](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#feeds) | Architecture | 双 forced-command SSH 边界、四流路由、惰性 Digest、五态决策与 CAS 源管理 |
+| 细节聚焦 | [AI 交接与权限沙盒](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#ai-bridge) | Sequence | `okfBridge v1` 固定 Codex 交接、Prompt/沙盒审批与显式 AI API 写入保护 |
+| 细节聚焦 | [后台语义任务状态机](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#semantic-lifecycle) | Lifecycle | 异步检索/生成超时、发布前可取消边界、原子发布及失败重试回路 |
+| 细节聚焦 | [部署、双环境隔离与灾备](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#deployment) | Architecture | `OKF`/`OKF-Test` 隔离、受管进程生命周期、LiveSync、外部解析与三层备份 |
 
 ---
 
@@ -27,7 +27,7 @@
 
 ## 系统概览与安全边界
 
-[查看交互图：系统全景与信任边界 ↗](visualizations/index.html#system)
+[查看交互图：系统全景与信任边界 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#system)
 
 Vault Markdown/YAML 和原件保存长期语义内容；Engine 在 Vault 外的本机 State 保存凭据、执行记录、缓存与索引。用户可从 Obsidian 编辑器、Dashboard、Claudian、终端或浏览器进入同一工作空间，各入口使用独立的权限与执行机制。
 
@@ -57,7 +57,7 @@ Vault Markdown/YAML 和原件保存长期语义内容；Engine 在 Vault 外的�
 
 ## 组件宿主与模块边界
 
-[查看交互图：客户端宿主与 Engine 模块 ↗](visualizations/index.html#components)
+[查看交互图：客户端宿主与 Engine 模块 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#components)
 
 ### Dashboard 统一宿主
 
@@ -81,7 +81,7 @@ Engine 采用清晰的单向分层，避免模块间循环依赖：
 
 ### Claudian 接入
 
-[查看交互图：AI 交接与权限沙盒 ↗](visualizations/index.html#ai-bridge)
+[查看交互图：AI 交接与权限沙盒 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#ai-bridge)
 
 Claudian（`okf-claudian`）拥有独立功能区按钮、新建会话和内联编辑命令，管理多 Provider runtime、认证与会话；核心与共享模块不导入任何 OKF 业务代码，OKF 适配严格隔离在 `claudian/src/integrations/okf/`（`OkfBridge.ts`、`OkfPromptPolicy.ts`）。
 
@@ -95,7 +95,7 @@ Claudian（`okf-claudian`）拥有独立功能区按钮、新建会话和内联�
 
 ## 信息流与数据归属
 
-[查看交互图：信息流与数据契约 ↗](visualizations/index.html#information)
+[查看交互图：信息流与数据契约 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#information)
 
 | 数据 | 所有者与存储 |
 | --- | --- |
@@ -138,7 +138,7 @@ Claudian（`okf-claudian`）拥有独立功能区按钮、新建会话和内联�
 
 ### 文件导入与多引擎转换
 
-[查看交互图：文件导入与多引擎转换 ↗](visualizations/index.html#intake)
+[查看交互图：文件导入与多引擎转换 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#intake)
 
 Dashboard 先将主文件及关联附件按 SHA-256 归档到 `sources/originals/<sha256>/`，再写入带相对路径的 v5 申请 `system/imports/<uuid>/request.md`（兼容历史 v4 单文件申请）。桌面 Engine 等待声明文件经 LiveSync 到齐，并在接受时核验字节长度与 SHA-256。CLI 与本地上传 API 直接提交导入，共享同一原件存储、格式路由、QC 与发布流程。
 
@@ -146,7 +146,7 @@ Dashboard 先将主文件及关联附件按 SHA-256 归档到 `sources/originals
 
 ### 订阅读取、保留与源管理
 
-[查看交互图：订阅同步与源管理 ↗](visualizations/index.html#feeds)
+[查看交互图：订阅同步与源管理 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#feeds)
 
 Feed cache、独立游标与用户决定回执位于本机 State。AI Daily 通过专用只读 forced-command SSH alias（`feed-export.v1`）增量拉取 `hotspot`、`news`、`learning` 与独立游标的 `papers` 四条 stream，整页校验落盘后才推进游标；PkuHoleObserver 获取 TreeHole 快照。新增、启停与移除来源由另一把专用 forced-command SSH alias（`source-admin.v1`）处理，实行“先预览缓存，再以 CAS revision + idempotency key 确认”。
 
@@ -154,19 +154,19 @@ Engine 提供 Digest 路径和正文；Dashboard 仅在用户打开完整期次�
 
 ### AI 交互与显式执行
 
-[查看交互图：AI 交接与权限沙盒 ↗](visualizations/index.html#ai-bridge)
+[查看交互图：AI 交接与权限沙盒 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#ai-bridge)
 
 除 Claudian 可见会话与 `okfBridge v1` 交接外，Engine 的显式 AI 接口直接执行问答、自测或受控笔记编辑。检索先刷新增量索引并定位候选，再回读真实 Markdown；问答和自测返回内容与 `actual_reads`，受控笔记编辑经快照版本校验（并发变化返回 409）仅写目标允许的 `ai:auto` 区域，并支持改动摘要与撤销（`/undo`）。入口见[领域 API](../INTERFACES.md#领域-api)。
 
 ### 后台语义任务状态机
 
-[查看交互图：后台语义任务状态机 ↗](visualizations/index.html#semantic-lifecycle)
+[查看交互图：后台语义任务状态机 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#semantic-lifecycle)
 
 可见交接与后台生成共享同一套 Contracts 和 Skills。后台学习材料（Study Guide）与 Wiki 生成经 `POST /semantic/operations` 按“来源 + 用途 + 课程/项目上下文”去重入队，由独立语义 Worker 按真实阶段推进：`queued → retrieving（12s 子进程上限）→ generating（600s 只读 Codex 子进程上限）→ publishing（校验、加锁、原子发布）→ indexing → completed`。进入 `publishing` 前可随时取消并终止子进程；失败保留 Source 且不生成残缺占位笔记，可按已保存参数重试。
 
 ### 部署、多端同步与双环境隔离
 
-[查看交互图：部署、双环境隔离与灾备 ↗](visualizations/index.html#deployment)
+[查看交互图：部署、双环境隔离与灾备 ↗](https://susurrium.github.io/okf-workspace/architecture/visualizations/index.html#deployment)
 
 正式部署由版本包（Engine wheel + 锁文件 + 两套插件成品 + 运维脚本）安装并生成 `deployment-receipt.json` 哈希回执；Windows 计划任务仅由指定正式环境持有（每日维护 02:30、Feed Sync 06:50）。LiveSync（Caddy + CouchDB）跨设备双向复制 Vault 笔记、完整原件（≥64 MiB）与导入申请/回执，排除本机 State、Dashboard `data.json`、`.git/`、`.trash/` 与全部凭据。灾备由可选本机 Git checkpoint、Windows 端 Restic 与服务端 CouchDB 逻辑快照 + Restic 共同构成。详见[部署指南](../DEPLOYMENT.md)。
 
