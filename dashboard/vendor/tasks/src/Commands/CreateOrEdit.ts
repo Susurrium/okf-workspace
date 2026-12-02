@@ -1,9 +1,9 @@
 import { App, Editor, MarkdownView, View } from 'obsidian';
-import { TaskModal } from '../Obsidian/TaskModal';
-import type { Task } from '../Task/Task';
-import { DateFallback } from '../DateTime/DateFallback';
-import { taskFromLine } from './CreateOrEditTaskParser';
-import { acceptsTaskSource } from '../TaskHost';
+import { TaskModal } from 'Obsidian/TaskModal';
+import type { Task } from 'Task/Task';
+import { DateFallback } from 'DateTime/DateFallback';
+import { taskFromLine } from 'Commands/CreateOrEditTaskParser';
+import { acceptsTaskSource } from 'TaskHost';
 
 export const createOrEdit = (
     checking: boolean,

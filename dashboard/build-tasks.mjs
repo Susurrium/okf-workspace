@@ -22,7 +22,7 @@ async function filesUnder(directory) {
 async function inputFingerprint(root) {
   const inputs = [...await filesUnder(path.join(root, 'vendor/tasks/src')),
     ...await filesUnder(path.join(root, 'tasks-integration')),
-    ...['build-tasks.mjs', 'package.json', 'package-lock.json', 'vendor/tasks/LICENSE', 'apex/src/modal-theme.ts'].map(name => path.join(root, name))];
+    ...['build-tasks.mjs', 'package.json', 'package-lock.json', 'vendor/tasks/LICENSE', 'vendor/tasks/package.json', 'apex/src/modal-theme.ts'].map(name => path.join(root, name))];
   const hasher = createHash('sha256').update(`${process.version}:${process.platform}:${process.arch}`);
   for (const input of inputs) hasher.update(path.relative(root, input)).update('\0').update(await readFile(input));
   return hasher.digest('hex');
@@ -88,14 +88,18 @@ export async function buildTasks(root = toolRoot) {
     const fingerprint = await inputFingerprint(root);
     if (await intactCache(output, fingerprint)) return { cached: true, fingerprint };
     await mkdir(candidate);
-    const license = await readFile(path.join(root, 'vendor/tasks/LICENSE'), 'utf8');
+    const tasksSource = path.join(root, 'vendor/tasks/src');
+    const [license, tasksPackage] = await Promise.all([
+      readFile(path.join(root, 'vendor/tasks/LICENSE'), 'utf8'),
+      readFile(path.join(root, 'vendor/tasks/package.json'), 'utf8').then(JSON.parse),
+    ]);
     await esbuild.build({
       absWorkingDir: root,
       entryPoints: { core: 'tasks-integration/core-entry.ts', plugin: 'tasks-integration/plugin-entry.ts' },
       bundle: true, splitting: true, format: 'esm', target: 'es2022', outdir: candidate,
       external: ['obsidian', 'electron', '@codemirror/state', '@codemirror/view', '@codemirror/language', '@codemirror/autocomplete'],
-      nodePaths: [path.join(root, 'vendor/tasks/src'), path.join(toolRoot, 'node_modules')],
-      banner: { js: `/* Obsidian Tasks 8.5.0\n${license}\n*/` },
+      nodePaths: [tasksSource, path.join(toolRoot, 'node_modules')],
+      banner: { js: `/* Obsidian Tasks ${tasksPackage.version}\n${license}\n*/` },
       plugins: [{ name: 'workbench-task-editor', setup(build) {
         build.onResolve({ filter: /[\\/]TaskModal(?:\.ts)?$/ }, args => {
           if (args.importer.endsWith('task-modal.ts')) return undefined;
@@ -103,8 +107,9 @@ export async function buildTasks(root = toolRoot) {
         });
         build.onResolve({ filter: /[\\/]File(?:\.ts)?$/ }, args => {
           if (args.importer.endsWith('task-file.ts')) return undefined;
-          const resolved = path.resolve(path.dirname(args.importer), args.path.replace(/\.ts$/, '') + '.ts');
-          if (resolved !== path.join(root, 'vendor/tasks/src/Obsidian/File.ts')) return undefined;
+          const base = args.path.startsWith('.') ? path.dirname(args.importer) : tasksSource;
+          const resolved = path.resolve(base, args.path.replace(/\.ts$/, '') + '.ts');
+          if (resolved !== path.join(tasksSource, 'Obsidian/File.ts')) return undefined;
           return { path: path.join(root, 'tasks-integration/task-file.ts') };
         });
       } }, esbuildSvelte({ compilerOptions: { css: 'injected' } })],

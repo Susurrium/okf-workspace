@@ -14,11 +14,13 @@ test('Tasks cache validates artifacts, serializes builds and preserves output on
   const dashboard = path.join(fixture, 'dashboard');
   const output = path.join(dashboard, 'tasks-generated');
   try {
-    for (const name of ['vendor/tasks/src', 'vendor/tasks/LICENSE', 'tasks-integration', 'apex/src/modal-theme.ts', 'build-tasks.mjs', 'package.json', 'package-lock.json']) {
+    for (const name of ['vendor/tasks/src', 'vendor/tasks/LICENSE', 'vendor/tasks/package.json', 'tasks-integration', 'apex/src/modal-theme.ts', 'build-tasks.mjs', 'package.json', 'package-lock.json']) {
       await cp(path.join(root, name), path.join(dashboard, name), { recursive: true });
     }
     assert.equal((await buildTasks(dashboard)).cached, false);
     const before = await readFile(path.join(output, 'core.js'));
+    const tasksPackage = JSON.parse(await readFile(path.join(dashboard, 'vendor/tasks/package.json'), 'utf8'));
+    assert.ok(before.toString('utf8').startsWith(`/* Obsidian Tasks ${tasksPackage.version}\n`));
     const originalTime = (await stat(path.join(output, 'core.js'))).mtimeMs;
     const warm = await Promise.all([buildTasks(dashboard), buildTasks(dashboard)]);
     assert.ok(warm.every(result => result.cached));

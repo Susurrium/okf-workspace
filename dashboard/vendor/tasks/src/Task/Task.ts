@@ -1,23 +1,24 @@
-import { getSettings, getUserSelectedTaskFormat } from '../Config/Settings';
-import { GlobalFilter } from '../Config/GlobalFilter';
-import { StatusRegistry } from '../Statuses/StatusRegistry';
-import type { Status } from '../Statuses/Status';
-import { compareByDate } from '../DateTime/DateTools';
-import { TasksDate } from '../DateTime/TasksDate';
-import { StatusType } from '../Statuses/StatusConfiguration';
-import { PriorityTools } from '../lib/PriorityTools';
-import { logging } from '../lib/logging';
-import { logEndOfTaskEdit, logStartOfTaskEdit } from '../lib/LogTasksHelper';
-import { DateFallback } from '../DateTime/DateFallback';
-import { ListItem } from './ListItem';
-import type { Occurrence } from './Occurrence';
-import { Urgency } from './Urgency';
-import type { Recurrence } from './Recurrence';
-import type { TaskLocation } from './TaskLocation';
-import type { Priority } from './Priority';
-import { TaskRegularExpressions } from './TaskRegularExpressions';
-import { OnCompletion, handleOnCompletion } from './OnCompletion';
-import { acceptsTaskSource, hostedSerializer, taskHost } from '../TaskHost';
+import { getSettings, getUserSelectedTaskFormat } from 'Config/Settings';
+import { GlobalFilter } from 'Config/GlobalFilter';
+import { StatusRegistry } from 'Statuses/StatusRegistry';
+import type { Status } from 'Statuses/Status';
+import { compareByDate } from 'DateTime/DateTools';
+import { TasksDate } from 'DateTime/TasksDate';
+import { ALL_DATE_FIELDS, HAPPENS_DATE_FIELDS } from 'DateTime/DateFieldTypes';
+import { StatusType } from 'Statuses/StatusConfiguration';
+import { PriorityTools } from 'lib/PriorityTools';
+import { logging } from 'lib/logging';
+import { logEndOfTaskEdit, logStartOfTaskEdit } from 'lib/LogTasksHelper';
+import { DateFallback } from 'DateTime/DateFallback';
+import { ListItem } from 'Task/ListItem';
+import type { Occurrence } from 'Task/Occurrence';
+import { Urgency } from 'Task/Urgency';
+import type { Recurrence } from 'Task/Recurrence';
+import type { TaskLocation } from 'Task/TaskLocation';
+import type { Priority } from 'Task/Priority';
+import { TaskRegularExpressions } from 'Task/TaskRegularExpressions';
+import { OnCompletion, handleOnCompletion } from 'Task/OnCompletion';
+import { acceptsTaskSource, hostedSerializer, taskHost } from 'TaskHost';
 
 /**
  * Storage for the task line, broken down in to sections.
@@ -735,7 +736,7 @@ export class Task extends ListItem {
      * @see {@link HappensDateField}
      */
     public get happensDates(): (Moment | null)[] {
-        return Array.of(this.startDate, this.scheduledDate, this.dueDate);
+        return HAPPENS_DATE_FIELDS.map((field) => this[field]);
     }
 
     /**
@@ -910,7 +911,7 @@ export class Task extends ListItem {
      * See also {@link AllTaskDateFields}
      */
     public static allDateFields(): (keyof Task)[] {
-        return ['createdDate', 'startDate', 'scheduledDate', 'dueDate', 'doneDate', 'cancelledDate'];
+        return [...ALL_DATE_FIELDS];
     }
 
     /**
