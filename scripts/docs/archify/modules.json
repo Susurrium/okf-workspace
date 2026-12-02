@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Engine · 模块与写入职责",
+    "locale": "zh-CN",
+    "output": "docs/architecture/visualizations/modules.html",
+    "quality_profile": "showcase",
+    "repository": { "url": "https://github.com/Susurrium/okf-workspace.git", "revision": "8b0e2915bff5e8274da57de49c15445e73c10487", "link_mode": "local-only" }
+  },
+  "components": [
+    { "id": "commands", "type": "backend", "label": "本地 API 与 CLI", "sublabel": "独立入口，共享领域操作", "pos": [427, 40], "size": [170, 64], "sources": [
+      { "path": "engine/src/okf_workspace/api/app.py", "line": 364, "end_line": 420, "label": "API 组装" },
+      { "path": "engine/src/okf_workspace/cli.py", "line": 436, "end_line": 477, "label": "CLI 领域服务与检索" }
+    ] },
+    { "id": "capture", "type": "backend", "label": "Notes", "sublabel": "人工笔记和 Capture", "pos": [70, 238], "size": [166, 64], "sources": [
+      { "path": "engine/src/okf_workspace/notes/captures.py", "line": 298, "end_line": 391, "label": "成功保存目标后移除 Capture" },
+      { "path": "engine/src/okf_workspace/notes/web_captures.py", "line": 303, "end_line": 328, "label": "Web Capture 发布资料" }
+    ] },
+    { "id": "importer", "type": "backend", "label": "Intake", "sublabel": "接收、原件、排队和 QC", "pos": [427, 238], "size": [170, 64], "sources": [
+      { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 143, "end_line": 215, "label": "核验并接受申请" },
+      { "path": "engine/src/okf_workspace/importers/publish.py", "line": 113, "end_line": 152, "label": "转换发布与仅存原件" }
+    ] },
+    { "id": "feeds", "type": "backend", "label": "Feeds", "sublabel": "订阅、Digest 和用户决定", "pos": [784, 238], "size": [175, 64], "sources": [
+      { "path": "engine/src/okf_workspace/feeds/sync.py", "line": 830, "end_line": 899, "label": "校验导出并推进游标" },
+      { "path": "engine/src/okf_workspace/feeds/decisions.py", "line": 199, "end_line": 232, "label": "保留条目时复用资料" }
+    ] },
+    { "id": "sources", "type": "backend", "label": "Sources", "sublabel": "身份查找、用途和成对写入", "pos": [427, 430], "size": [170, 64], "sources": [
+      { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 219, "end_line": 275, "label": "Source 和 Source Text 成对发布" },
+      { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 280, "end_line": 356, "label": "合并明确用途" }
+    ] },
+    { "id": "artifacts", "type": "database", "label": "Vault 笔记", "sublabel": "领域内容和关系", "pos": [70, 430], "size": [166, 64], "sources": [
+      { "path": "engine/src/okf_workspace/notes/create.py", "line": 65, "end_line": 91, "label": "按 Contract 写入笔记" },
+      { "path": "engine/workspace/vault/system/contracts/source-text.yaml", "line": 1, "end_line": 14, "label": "正文的来源关系" }
+    ] },
+    { "id": "foundation", "type": "backend", "label": "Foundation", "sublabel": "路径、Contract 和原子写入", "pos": [427, 620], "size": [170, 64], "sources": [
+      { "path": "engine/src/okf_workspace/okf/validator.py", "line": 555, "end_line": 577, "label": "发布前校验" },
+      { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 229, "end_line": 265, "label": "调用低层文件写入" }
+    ] }
+  ],
+  "connections": [
+    { "from": "commands", "to": "capture", "label": "笔记命令" },
+    { "from": "commands", "to": "importer", "label": "导入命令", "variant": "emphasis" },
+    { "from": "commands", "to": "feeds", "label": "订阅和决定" },
+    { "from": "capture", "to": "artifacts", "label": "保存笔记" },
+    { "from": "capture", "to": "sources", "label": "发布网页" },
+    { "from": "importer", "to": "sources", "label": "发布文件", "variant": "emphasis" },
+    { "from": "feeds", "to": "sources", "label": "保留条目" },
+    { "from": "sources", "to": "artifacts", "label": "资料和正文", "variant": "emphasis" },
+    { "from": "sources", "to": "foundation", "label": "校验和写入" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "资料身份", "items": ["导入和订阅统一通过 Sources 发布。哈希与规范 URL 决定资料身份，用户的课程和项目选择以用途保留。", "Capture 成功写入长期目标后从 Inbox 移除。网页剪藏先发布资料与正文。"] },
+    { "dot": "cyan", "title": "检索和投影", "items": ["检索模块用显式路径、FTS5、可选向量和链接扩展定位候选，ContextReader 回读真实 Markdown。普通界面直接用 Vault API 生成领域视图。", "内嵌 Tasks 写回源任务文件，Engine 读取导出的配置生成有限的任务投影。Apex 工作台清单独立。"] },
+    { "dot": "amber", "title": "入口、权限与执行记录", "items": ["终端和计划任务直接调用 CLI。本地 API 只监听回环，使用 Bearer token。Dashboard 配置 Vault fingerprint 后，在写入前核对身份并随请求发送。", "语义操作和转换由各自 Store 持久化 JSON。SQLite 查询目录可从记录重建。Vault 回执是显示投影。"] }
+  ]
+}

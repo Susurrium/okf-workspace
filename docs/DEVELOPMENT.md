@@ -172,14 +172,27 @@ Claudian 文案使用 i18n，缺失翻译回退英文；系统模板标题改变
 
 ### 架构可视化
 
-`scripts/docs/sources/architecture.json` 和 `information-flow.txt` 维护图形来源，`viewer.html` 是模板。
-生成的 `docs/architecture/visualizations/index.html` 和 `overview.svg` 可离线查看，精确规则仍以架构/Contracts 为准。
+`scripts/docs/archify/` 保存 Archify 原生图的 JSON 和导航模板。生成的
+`docs/architecture/visualizations/index.html` 是统一入口，旁边的各张图和 `overview.svg` 可独立离线打开。
+每张图的仓库证据指向同一源码提交。精确规则以架构说明和 Contracts 为准。
+
+更新图源时，用本机 Archify 对相应的 JSON 执行 `finalize`。下列例子从仓库根目录运行。
+替换架构图名称和类型后逐张执行。同一输出目录串行生成，改图后使用新的证据目录。
 
 ```powershell
-python scripts/docs/build_architecture.py
+$archifyCli = '<本机 Archify>/bin/archify.mjs'
+node $archifyCli finalize architecture scripts/docs/archify/system.json docs/architecture/visualizations/system.html --repo-root . --quality showcase --out-dir work/architecture-review/system --json
+```
+
+保留每张图的 `<名称>.finalize-summary.json`，按名称存入同一证据根目录下的子目录。
+用 Archify 总览的导出菜单保存自动主题 SVG，再装配入口和发布清单。
+归档 SVG 可在总览图未变时复用。发布前检查各图都可打开，导航可前进和返回，窄窗口可以访问全部入口。
+
+```powershell
+python scripts/docs/build_architecture.py --publish --evidence work/architecture-review --overview-svg work/architecture-review/overview.svg
 python scripts/docs/build_architecture.py --check
 uv run --project engine pytest scripts/docs/test_build_architecture.py
 ```
 
-来源变动后核对日期/参考提交并重新生成。检查节点、关系、仓库证据与锚点；`--check` 比较产物和定义且不写文件。
-图形指纹标识引用变化，不能代替语义验收；界面变动时验证搜索、场景筛选、展开/收起、节点证据、七视图、SVG 导出与窄屏。
+`--publish` 核对各图的 Archify 校验结果、图源与 HTML 的字节指纹，以及 SVG 的节点和关系。
+`--check` 在本机或 CI 核对已提交的图源、HTML、SVG 和发布清单，运行时无需安装 Archify。

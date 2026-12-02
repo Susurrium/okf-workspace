@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI 执行 · 会话、请求和后台发布",
+    "locale": "zh-CN",
+    "output": "docs/architecture/visualizations/ai.html",
+    "quality_profile": "showcase",
+    "repository": { "url": "https://github.com/Susurrium/okf-workspace.git", "revision": "8b0e2915bff5e8274da57de49c15445e73c10487", "link_mode": "local-only" }
+  },
+  "components": [
+    { "id": "native-chat", "type": "frontend", "label": "用户直接打开 Claudian", "sublabel": "功能区、命令或新建会话", "pos": [42, 50], "size": [205, 66], "sources": [
+      { "path": "claudian/src/main.ts", "line": 139, "end_line": 172, "label": "注册独立视图和入口" },
+      { "path": "claudian/src/main.ts", "line": 359, "end_line": 386, "label": "显示并聚焦输入框" }
+    ] },
+    { "id": "handoff", "type": "frontend", "label": "Dashboard 可选交接", "sublabel": "预填提示、附件和 Skill", "pos": [42, 234], "size": [205, 66], "sources": [
+      { "path": "dashboard/src/plugin/main.ts", "line": 695, "end_line": 727, "label": "发送 Bridge 请求" }
+    ] },
+    { "id": "interactive", "type": "frontend", "label": "Claudian 会话", "sublabel": "提示、附件、历史和动作模式", "pos": [360, 142], "size": [205, 66], "sources": [
+      { "path": "claudian/src/integrations/okf/OkfBridge.ts", "line": 57, "end_line": 79, "label": "固定 Codex 交接" },
+      { "path": "claudian/src/integrations/okf/OkfBridge.ts", "line": 82, "end_line": 105, "label": "路径校验和默认动作" }
+    ] },
+    { "id": "appserver", "type": "external", "label": "所选 Provider", "sublabel": "交接固定走 Codex App Server", "pos": [678, 142], "size": [205, 66], "sources": [
+      { "path": "claudian/src/providers/codex/execution/CodexExecutionSession.ts", "line": 1173, "end_line": 1195, "label": "App Server 会话边界" },
+      { "path": "claudian/src/providers/codex/execution/CodexExecutionSession.ts", "line": 1885, "end_line": 1927, "label": "执行权限与 sandbox" },
+      { "path": "claudian/src/providers/defaultProviderConfigs.ts", "line": 1, "end_line": 16, "label": "Provider 注册配置" }
+    ] },
+    { "id": "vault-context", "type": "database", "label": "当前 Vault", "sublabel": "AGENTS、Skill 与实际文件", "pos": [997, 142], "size": [192, 66], "sources": [
+      { "path": "engine/workspace/vault/AGENTS.md", "line": 8, "end_line": 23, "label": "按授权编辑与文件边界" },
+      { "path": "claudian/src/providers/codex/execution/CodexExecutionSession.ts", "line": 1959, "end_line": 1983, "label": "实际传入的上下文" }
+    ] },
+    { "id": "request", "type": "frontend", "label": "显式 API 与 CLI", "sublabel": "API 工作流 · CLI 问答", "pos": [42, 425], "size": [205, 66], "sources": [
+      { "path": "engine/src/okf_workspace/api/app.py", "line": 776, "end_line": 801, "label": "问答请求和读取记录" },
+      { "path": "engine/src/okf_workspace/api/app.py", "line": 827, "end_line": 863, "label": "工作流与自测接口" },
+      { "path": "engine/src/okf_workspace/cli.py", "line": 660, "end_line": 695, "label": "终端直接问答" }
+    ] },
+    { "id": "explicit", "type": "backend", "label": "Engine AI 工作流", "sublabel": "读取真实笔记后调用 Provider", "pos": [360, 425], "size": [205, 66], "sources": [
+      { "path": "engine/src/okf_workspace/ai/answer.py", "line": 62, "end_line": 93, "label": "检索、上下文和回答" },
+      { "path": "engine/src/okf_workspace/ai/provider.py", "line": 185, "end_line": 193, "label": "可配置 Provider" }
+    ] },
+    { "id": "response", "type": "external", "label": "调用响应", "sublabel": "内容或成果路径", "pos": [678, 425], "size": [205, 66], "sources": [
+      { "path": "engine/src/okf_workspace/ai/writer.py", "line": 43, "end_line": 92, "label": "保留其他区域与并发校验" },
+      { "path": "engine/src/okf_workspace/api/app.py", "line": 827, "end_line": 852, "label": "写入路径或直接返回内容" }
+    ] },
+    { "id": "operations", "type": "messagebus", "label": "语义任务队列", "sublabel": "明确生成后持久化", "pos": [42, 610], "size": [205, 66], "sources": [
+      { "path": "engine/src/okf_workspace/semantic/service.py", "line": 48, "end_line": 112, "label": "生成任务入队和去重" },
+      { "path": "engine/src/okf_workspace/semantic/service.py", "line": 148, "end_line": 164, "label": "来源、用途和上下文身份" }
+    ] },
+    { "id": "worker", "type": "backend", "label": "独立语义 Worker", "sublabel": "检索和只读 Codex 生成", "pos": [360, 610], "size": [205, 66], "sources": [
+      { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 59, "end_line": 124, "label": "领取、生成、发布和索引" },
+      { "path": "engine/src/okf_workspace/semantic/store.py", "line": 285, "end_line": 304, "label": "发布前取消" }
+    ] },
+    { "id": "publication", "type": "database", "label": "Study Guide / Wiki", "sublabel": "Engine 校验并原子发布", "pos": [678, 610], "size": [205, 66], "sources": [
+      { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 209, "end_line": 253, "label": "校验、加锁并提交" }
+    ] }
+  ],
+  "connections": [
+    { "from": "native-chat", "to": "interactive", "label": "直接进入", "variant": "emphasis" },
+    { "from": "handoff", "to": "interactive", "label": "Bridge v1" },
+    { "from": "interactive", "to": "appserver", "label": "用户发送", "variant": "emphasis" },
+    { "from": "appserver", "to": "vault-context", "label": "按授权读写", "variant": "security" },
+    { "from": "request", "to": "explicit", "label": "单次调用" },
+    { "from": "explicit", "to": "response", "label": "返回结果" },
+    { "from": "operations", "to": "worker", "label": "按需领取", "variant": "dashed" },
+    { "from": "worker", "to": "publication", "label": "发布后更新索引", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "会话与编辑器", "items": ["直接开的会话使用所选 Provider。Bridge 固定选择 Codex，默认把上下文和提示预填到编辑框，用户随后发送。附件路径、选区和执行时实际读取的内容各有含义。", "Claudian 另有 Inline edit 命令，可在用户接受修改后应用到活动编辑器。计划模式向模型说明本轮只制定方案，实际工具权限由执行策略控制。"] },
+    { "dot": "emerald", "title": "显式接口与后台写入", "items": ["Engine 问答和自测返回内容与读取信息。明确编辑的工作流才写入受管笔记。后台任务按来源、用途和上下文去重，进入发布前可取消。", "后台结果只修改允许的内容，人工区域和未知字段保留。用户确认学习完成后才写 studied_at。无人值守生成的长期 Wiki 记录生成来源。"] },
+    { "dot": "amber", "title": "文件转换的 AI", "items": ["显式选择 ai-direct 时，本机 Codex 处理已核验的文件和附件，输出经转换 QC 后再发布。入口见文件导入图。"] }
+  ]
+}

@@ -19,3 +19,5 @@
 *.webp binary
 *.zip binary
 *.woff2 binary
+/docs/architecture/visualizations/*.html text eol=lf whitespace=-blank-at-eol
+/docs/architecture/visualizations/*.svg text eol=lf whitespace=-blank-at-eol

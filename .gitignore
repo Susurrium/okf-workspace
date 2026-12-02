@@ -11,6 +11,7 @@ __pycache__/
 .tmp/
 .worktrees/
 /work/
+/docs/architecture/visualizations/*.delivery.json
 .env*
 !.env.example
 !.env.*.example

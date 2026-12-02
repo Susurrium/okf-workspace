@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "直接写作 · Vault、任务与后续去向",
+    "locale": "zh-CN",
+    "output": "docs/architecture/visualizations/writing.html",
+    "quality_profile": "showcase",
+    "repository": { "url": "https://github.com/Susurrium/okf-workspace.git", "revision": "8b0e2915bff5e8274da57de49c15445e73c10487", "link_mode": "local-only" }
+  },
+  "components": [
+    { "id": "editor", "type": "frontend", "label": "Obsidian 原生编辑器", "sublabel": "用户直接写入或打开笔记", "pos": [42, 240], "size": [188, 66], "sources": [
+      { "path": "docs/USER-GUIDE.md", "line": 102, "end_line": 125, "label": "原生日记与笔记编辑" }
+    ] },
+    { "id": "templates", "type": "frontend", "label": "原生日记与模板", "sublabel": "Daily Notes / 可选 Templater", "pos": [42, 50], "size": [188, 66], "sources": [
+      { "path": "engine/workspace/vault/.obsidian/daily-notes.json", "line": 1, "label": "原生日记配置" },
+      { "path": "deploy/windows/install.ps1", "line": 376, "end_line": 383, "label": "已有 Templater 的模板配置" }
+    ] },
+    { "id": "vault", "type": "database", "label": "Vault 原始笔记", "sublabel": "Markdown、属性、勾选项与链接", "pos": [357, 240], "size": [192, 66], "sources": [
+      { "path": "docs/USER-GUIDE.md", "line": 108, "end_line": 125, "label": "领域文件位置和任务语法" },
+      { "path": "engine/workspace/vault/system/contracts/README.md", "line": 8, "end_line": 21, "label": "领域结构和写入区域" }
+    ] },
+    { "id": "dashboard", "type": "frontend", "label": "Dashboard 领域视图", "sublabel": "直接读取实际笔记和属性", "pos": [693, 50], "size": [192, 66], "sources": [
+      { "path": "dashboard/src/plugin/vault-dashboard.ts", "line": 392, "end_line": 451, "label": "从 Vault 生成各区视图" },
+      { "path": "dashboard/src/plugin/main.ts", "line": 2347, "end_line": 2369, "label": "监听 Vault 修改和新增" }
+    ] },
+    { "id": "index", "type": "database", "label": "本机检索索引", "sublabel": "FTS5 与可选向量", "pos": [693, 240], "size": [192, 66], "sources": [
+      { "path": "engine/src/okf_workspace/retrieval/scanner.py", "line": 16, "end_line": 35, "label": "候选路径过滤" },
+      { "path": "engine/src/okf_workspace/retrieval/index.py", "line": 264, "end_line": 293, "label": "增量更新与重建" },
+      { "path": "engine/src/okf_workspace/retrieval/context.py", "line": 38, "end_line": 76, "label": "实际回读笔记" }
+    ] },
+    { "id": "sync", "type": "cloud", "label": "LiveSync / 其他设备", "sublabel": "同步后继续打开本机文件", "pos": [693, 430], "size": [192, 66], "sources": [
+      { "path": "docs/DEPLOYMENT.md", "line": 160, "end_line": 172, "label": "复制范围与排除目录" }
+    ] },
+    { "id": "tasks", "type": "frontend", "label": "普通任务与 Tasks", "sublabel": "笔记查询、状态和日期", "pos": [357, 465], "size": [192, 66], "sources": [
+      { "path": "dashboard/apex/src/alltasks-scan.ts", "line": 389, "end_line": 428, "label": "勾选写回同一原始文件" },
+      { "path": "engine/src/okf_workspace/projections/tasks.py", "line": 95, "end_line": 132, "label": "Engine 读取导出配置" }
+    ] },
+    { "id": "apex", "type": "frontend", "label": "Apex 便签、清单与组件", "sublabel": "独立工作台数据", "pos": [42, 465], "size": [188, 66], "sources": [
+      { "path": "dashboard/src/adapters/apex-host.ts", "line": 158, "end_line": 209, "label": "原生组件服务" },
+      { "path": "dashboard/src/adapters/apex-host.ts", "line": 226, "end_line": 236, "label": "便签显式转 Capture" }
+    ] },
+    { "id": "apex-data", "type": "database", "label": "工作台数据", "sublabel": "工作台 Markdown 与原生 JSON", "pos": [42, 646], "size": [188, 66], "sources": [
+      { "path": "dashboard/UPSTREAM.md", "line": 22, "end_line": 32, "label": "原生组件与工作台数据范围" },
+      { "path": "dashboard/src/adapters/apex-native-data.ts", "line": 53, "end_line": 110, "label": "原生数据文件接管" }
+    ] }
+  ],
+  "connections": [
+    { "from": "templates", "to": "editor", "label": "可选初始化" },
+    { "from": "editor", "to": "vault", "label": "直接保存", "variant": "emphasis" },
+    { "from": "vault", "to": "dashboard", "label": "真实笔记" },
+    { "from": "vault", "to": "index", "label": "索引候选" },
+    { "from": "vault", "to": "sync", "label": "同步文件", "variant": "dashed" },
+    { "from": "tasks", "to": "vault", "label": "读取并回写" },
+    { "from": "apex", "to": "apex-data", "label": "按组件格式保存" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "原生书写的实际落点", "items": ["日记、反思和复盘存于 life/。课堂笔记与学习材料存于 learning/。项目主页、过程 log.md 和 Decision 存于对应项目目录。知识正文和导航分别存于 knowledge/wiki/ 与 knowledge/maps/。", "self/ 可写明确的个人资料、偏好和约束。项目类别保存于项目主页，分组、置顶与顺序属于看板视图。"] },
+    { "dot": "cyan", "title": "保存后的并行去向", "items": ["原生笔记可马上阅读。Dashboard 启用时会响应文件变化。Engine 可按变化路径增量更新索引，也能从 CLI 显式重建。问答最终回读对应 Markdown。", "LiveSync 启用时双向同步配置范围内的文件，其他设备继续从本机文件打开。备份和恢复见部署图。"] },
+    { "dot": "amber", "title": "任务与工作台的不同位置", "items": ["Tasks 改动写回普通笔记。工作台清单保存在所属工作台，排除在普通任务统计之外。工作台和安全副本默认不进入语义检索。", "便签只有在明确转为随手记录时才进入 Inbox。习惯、记账、阅读和专注保留各组件原生数据。"] }
+  ]
+}

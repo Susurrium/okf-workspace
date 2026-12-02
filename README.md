@@ -7,9 +7,9 @@ Dashboard 提供工作台，Claudian 提供内嵌 Codex 会话。
 
 ## 架构与信息流
 
-[架构说明](docs/architecture/README.md) · [交互查看器](docs/architecture/visualizations/index.html)
+[架构说明](docs/architecture/README.md) · [Archify 交互查看器](docs/architecture/visualizations/index.html)
 
-[![OKF Workspace 系统总览](docs/architecture/visualizations/overview.svg)](docs/architecture/visualizations/overview.svg)
+[![OKF Workspace 系统总览](docs/architecture/visualizations/overview.svg)](docs/architecture/visualizations/index.html#system)
 
 ## 界面预览
 

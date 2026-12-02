@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "信息流 · 收集、归档与资料复用",
+    "locale": "zh-CN",
+    "output": "docs/architecture/visualizations/information.html",
+    "quality_profile": "showcase",
+    "repository": { "url": "https://github.com/Susurrium/okf-workspace.git", "revision": "8b0e2915bff5e8274da57de49c15445e73c10487", "link_mode": "local-only" }
+  },
+  "stages": [{ "label": "输入" }, { "label": "接收与决定" }, { "label": "长期内容" }, { "label": "展示与检索" }],
+  "nodes": [
+    { "id": "capture", "type": "frontend", "label": "Capture", "sublabel": "随手记或网页剪藏", "stage": 0, "row": 0, "width": 126, "sources": [
+      { "path": "dashboard/src/plugin/vault-note-service.ts", "line": 127, "end_line": 157, "label": "快速记录保存" },
+      { "path": "docs/INTERFACES.md", "line": 402, "end_line": 413, "label": "Web Clipper 输入与身份" }
+    ] },
+    { "id": "files", "type": "database", "label": "文件与申请", "sublabel": "Vault 原件和动作", "stage": 0, "row": 1, "width": 126, "sources": [
+      { "path": "dashboard/src/imports/synced-intake.ts", "line": 56, "end_line": 80, "label": "按 SHA-256 保存" },
+      { "path": "dashboard/src/imports/synced-intake.ts", "line": 139, "end_line": 158, "label": "提交处理选择" }
+    ] },
+    { "id": "feed", "type": "database", "label": "Feed cache", "sublabel": "本机 State 的期次", "stage": 0, "row": 2, "width": 126, "sources": [
+      { "path": "engine/src/okf_workspace/feeds/sync.py", "line": 830, "end_line": 899, "label": "校验并持久化期次" }
+    ] },
+    { "id": "organize", "type": "backend", "label": "明确归档", "sublabel": "指定笔记或保留网页", "stage": 1, "row": 0, "width": 126, "sources": [
+      { "path": "engine/src/okf_workspace/notes/captures.py", "line": 298, "end_line": 389, "label": "选目标后处理 Capture" },
+      { "path": "engine/src/okf_workspace/notes/web_captures.py", "line": 303, "end_line": 328, "label": "网页发布并消费 Capture" }
+    ] },
+    { "id": "intake", "type": "backend", "label": "文件导入", "sublabel": "登记或转换", "stage": 1, "row": 1, "width": 126, "sources": [
+      { "path": "engine/src/okf_workspace/importers/publish.py", "line": 113, "end_line": 152, "label": "资料写入入口" }
+    ] },
+    { "id": "cache", "type": "backend", "label": "打开或保留", "sublabel": "Engine Feed 工作流", "stage": 1, "row": 2, "width": 126, "sources": [
+      { "path": "engine/src/okf_workspace/feeds/decisions.py", "line": 360, "end_line": 418, "label": "用户保留与忽略" },
+      { "path": "dashboard/src/feeds/open-digest.ts", "line": 63, "end_line": 99, "label": "用户打开完整期次" }
+    ] },
+    { "id": "domain-notes", "type": "database", "label": "领域笔记", "sublabel": "日记、课程、项目和 Wiki", "stage": 2, "row": 0, "width": 136, "sources": [
+      { "path": "engine/src/okf_workspace/notes/create.py", "line": 65, "end_line": 91, "label": "写入受管笔记" },
+      { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 209, "end_line": 253, "label": "发布学习材料和 Wiki" }
+    ] },
+    { "id": "source", "type": "database", "label": "Source / 正文", "sublabel": "身份、用途及 Source Text", "stage": 2, "row": 1, "width": 136, "sources": [
+      { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 219, "end_line": 275, "label": "成对写入" },
+      { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 280, "end_line": 356, "label": "用途按上下文合并" }
+    ] },
+    { "id": "digest", "type": "database", "label": "Digest", "sublabel": "按需生成原生汇总", "stage": 2, "row": 2, "width": 136, "sources": [
+      { "path": "dashboard/src/feeds/open-digest.ts", "line": 63, "end_line": 99, "label": "准备与创建缺失文件" }
+    ] },
+    { "id": "views", "type": "frontend", "label": "领域视图", "sublabel": "Learning、Projects 等", "stage": 3, "row": 0, "width": 140, "sources": [
+      { "path": "dashboard/src/plugin/vault-dashboard.ts", "line": 392, "end_line": 451, "label": "从真实内容投影视图" }
+    ] },
+    { "id": "retrieval", "type": "backend", "label": "检索与复用", "sublabel": "定位候选后回读正文", "stage": 3, "row": 1, "width": 140, "sources": [
+      { "path": "engine/src/okf_workspace/retrieval/search.py", "line": 139, "end_line": 211, "label": "显式、词法和向量候选" },
+      { "path": "engine/src/okf_workspace/retrieval/context.py", "line": 38, "end_line": 76, "label": "实际回读 Markdown" }
+    ] },
+    { "id": "reading", "type": "frontend", "label": "Today / Reading", "sublabel": "摘要和完整期次", "stage": 3, "row": 2, "width": 140, "sources": [
+      { "path": "dashboard/src/feeds/service.ts", "line": 104, "end_line": 127, "label": "期次与阅读摘要" },
+      { "path": "dashboard/src/feeds/open-digest.ts", "line": 63, "end_line": 99, "label": "原生打开汇总" }
+    ] }
+  ],
+  "flows": [
+    { "from": "capture", "to": "organize", "label": "记录与意图" },
+    { "from": "files", "to": "intake", "label": "文件和申请", "variant": "emphasis" },
+    { "from": "feed", "to": "cache", "label": "期次和条目" },
+    { "from": "organize", "to": "domain-notes", "label": "人工归档" },
+    { "from": "organize", "to": "source", "label": "保留网页", "fromSide": "bottom", "toSide": "left" },
+    { "from": "intake", "to": "source", "label": "入库", "variant": "emphasis", "labelDx": -15 },
+    { "from": "cache", "to": "source", "label": "确认保留", "fromSide": "top", "toSide": "left" },
+    { "from": "cache", "to": "digest", "label": "打开期次" },
+    { "from": "source", "to": "domain-notes", "label": "明确生成" },
+    { "from": "domain-notes", "to": "views", "label": "真实笔记" },
+    { "from": "source", "to": "retrieval", "label": "资料与正文", "variant": "emphasis" },
+    { "from": "digest", "to": "reading", "label": "完整内容" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Capture 的三种结局", "items": ["留待处理时 Capture 仍在 Inbox。明确丢弃时移动到本地回收站。普通 Capture 归档时把原文存到 Reflection、Wiki、Study Guide、Lesson 或项目日志。目标成功保存后才移除 Capture。", "Web Capture 保留时先按规范 URL 发布或复用 Source 与 Source Text。网页图片可稍后镜像，失败保留原链接。"] },
+    { "dot": "emerald", "title": "资料身份与生成选择", "items": ["Source 按原件哈希或规范 URL 识别。Source Text 保存可读正文。用途按目的、课程和项目合并。明确暂存文件可进入 Inbox，Feed 未决定只留在候选。", "稍后学习只记录用途，参考只保留资料。明确生成后才产生 Study Guide 或 Wiki。读已有笔记、直接写作和工作台数据见直接写作视图。"] },
+    { "dot": "amber", "title": "复用成果", "items": ["待学资料进入 Learning，用户可继续整理 Guide 或形成 Wiki，并明确确认核验或学习完成。可索引文件进入候选库，问答最终回读实际文件。", "Today 和 Reading 可浏览缓存摘要，用户打开完整期次时才创建缺失 Digest。完整订阅决策见订阅视图。"] }
+  ]
+}

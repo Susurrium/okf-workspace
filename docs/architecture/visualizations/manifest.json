@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "revision": "8b0e2915bff5e8274da57de49c15445e73c10487",
+  "diagrams": {
+    "system": {
+      "type": "architecture",
+      "candidate_sha256": "b54475f11c85741b4e52faf3053bef39c695c3eb0a6fac5c26146a31349bc9a2",
+      "html_sha256": "e6f819f754f9ce64c278df45b2dff7e4dd62fc5049d79fe8386be0eee102da3c"
+    },
+    "writing": {
+      "type": "architecture",
+      "candidate_sha256": "9c7f69568a05a15243a5f0fbaad3f9f0f2b44bece31e6a2d5eff1128eee45dfd",
+      "html_sha256": "c554f1091f38e5691f41b95b00715afe3734de2f7b3587141f1ef9fe4d2f2509"
+    },
+    "information": {
+      "type": "dataflow",
+      "candidate_sha256": "ba63ba4c122f02267b264742a5114c6dd96359b79765a846372ce0d073d18f83",
+      "html_sha256": "6ad1b9b666b39d0442e98c63c549c38e87e3ffd04b9da68e1f75befc4f7058e1"
+    },
+    "intake": {
+      "type": "workflow",
+      "candidate_sha256": "c3388ac618deb7621e85f4262761cfe70c724a2f416939a03d084f7c92838218",
+      "html_sha256": "5054f34dbfdccff8066f0ac9593123645efbcfcf07be954ba92939e9c232b315"
+    },
+    "feeds": {
+      "type": "architecture",
+      "candidate_sha256": "b030fa2ad602a01cca92f9bb73ea948b8a0fdf7ad19cbf915e44ea8c6f20ac90",
+      "html_sha256": "d28e9bf4d02bb5dc994b57c2d460b8b3aebcdce4c184ab37ef444e0c62e90c8c"
+    },
+    "ai": {
+      "type": "architecture",
+      "candidate_sha256": "156c578d7511d395147b095779b5476d8c2c843668537e5a2954ffb1c08ce35d",
+      "html_sha256": "5e26892146d566ede665816e8527c61051db57e4b12d2f84e093be54a492646b"
+    },
+    "modules": {
+      "type": "architecture",
+      "candidate_sha256": "ce6e0d35ee90e67d035549a9c8e893fde23570aa426520c6aaf72d4a5be3520f",
+      "html_sha256": "07e4f3c292033b466137c3b09b32f592af6a07ebae23933938112c03c54d4ee5"
+    },
+    "deployment": {
+      "type": "architecture",
+      "candidate_sha256": "aa4f2492c276703cc7b633fe76fd86e7ff404fec9e413fb66c8220546d391e3e",
+      "html_sha256": "d2a4cfa7bc933c5d64a456fb43d2e195f90ffb37e3fd76059d9728321c13b409"
+    }
+  },
+  "viewer_sha256": "9d66dfc1d573483b0e1b21c6674049f9a3b96767f8796ba7278655de0e350a18",
+  "overview_svg_sha256": "67dd869bc2b048568582d0d8789392eb124bdd360816a91b6f2286636411bd8d"
+}
