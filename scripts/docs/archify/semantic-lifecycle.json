@@ -1,0 +1,150 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "OKF Workspace · 后台语义任务状态机",
+    "locale": "zh-CN",
+    "output": "docs/architecture/visualizations/semantic-lifecycle.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Susurrium/okf-workspace.git",
+      "revision": "a03d4946a154279c00f356cd0b61ed3ea47d4e55",
+      "link_mode": "local-only"
+    }
+  },
+  "mainPath": ["queued", "retrieving", "generating", "publishing", "indexing", "completed"],
+  "states": [
+    {
+      "id": "queued",
+      "type": "start",
+      "label": "已入队",
+      "sublabel": "按上下文去重",
+      "tag": "queued",
+      "step": "01",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/service.py", "line": 48, "end_line": 112, "label": "去重入队与持久化" }
+      ]
+    },
+    {
+      "id": "retrieving",
+      "type": "active",
+      "label": "子进程检索",
+      "sublabel": "回读真文件 ≤12s",
+      "tag": "running",
+      "step": "02",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/runner.py", "line": 51, "end_line": 90, "label": "检索子进程与超时配置" }
+      ]
+    },
+    {
+      "id": "generating",
+      "type": "active",
+      "label": "Codex 生成",
+      "sublabel": "只读子进程 ≤600s",
+      "tag": "running",
+      "step": "03",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 80, "end_line": 106, "label": "受控生成与取消轮询" }
+      ]
+    },
+    {
+      "id": "publishing",
+      "type": "decision",
+      "label": "原子发布",
+      "sublabel": "加锁 · 不可取消",
+      "tag": "commit",
+      "step": "04",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 209, "end_line": 253, "label": "校验、加锁并原子写入" },
+        { "path": "engine/src/okf_workspace/semantic/store.py", "line": 295, "end_line": 300, "label": "发布阶段拒绝取消" }
+      ]
+    },
+    {
+      "id": "indexing",
+      "type": "active",
+      "label": "刷新索引",
+      "sublabel": "失败不回滚正文",
+      "tag": "sync",
+      "step": "05",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 109, "end_line": 122, "label": "索引失败仅记警告" }
+      ]
+    },
+    {
+      "id": "completed",
+      "type": "success",
+      "label": "已完成",
+      "sublabel": "记录读取并通知",
+      "tag": "done",
+      "step": "06",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 122, "end_line": 128, "label": "标记完成与读取记录" }
+      ]
+    },
+    {
+      "id": "cancelled",
+      "type": "neutral",
+      "label": "已取消",
+      "sublabel": "终止检索或 Codex",
+      "tag": "stopped",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/store.py", "line": 285, "end_line": 304, "label": "取消门禁与标记" }
+      ]
+    },
+    {
+      "id": "failed",
+      "type": "failure",
+      "label": "执行失败",
+      "sublabel": "留 Source 无占位",
+      "tag": "error",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 137, "end_line": 144, "label": "记录错误并结束任务" }
+      ]
+    },
+    {
+      "id": "orphaned",
+      "type": "waiting",
+      "label": "孤立待恢复",
+      "sublabel": "Worker 异常退出",
+      "tag": "recover",
+      "sources": [
+        { "path": "engine/src/okf_workspace/semantic/store.py", "line": 311, "end_line": 348, "label": "启动核对与孤立回收" }
+      ]
+    }
+  ],
+  "transitions": [
+    { "id": "t-claim", "from": "queued", "to": "retrieving", "label": "领取", "variant": "emphasis" },
+    { "id": "t-gen", "from": "retrieving", "to": "generating", "label": "就绪", "variant": "emphasis" },
+    { "id": "t-pub", "from": "generating", "to": "publishing", "label": "产出", "variant": "emphasis" },
+    { "id": "t-idx", "from": "publishing", "to": "indexing", "label": "落盘", "variant": "emphasis" },
+    { "id": "t-done", "from": "indexing", "to": "completed", "label": "完成", "variant": "emphasis" },
+    { "id": "t-cancel-q", "from": "queued", "to": "cancelled", "label": "取消", "variant": "security" },
+    { "id": "t-cancel-r", "from": "retrieving", "to": "cancelled", "label": "取消", "variant": "security" },
+    { "id": "t-cancel-g", "from": "generating", "to": "cancelled", "label": "取消", "variant": "security" },
+    { "id": "t-fail-r", "from": "retrieving", "to": "failed", "label": "超时/错" },
+    { "id": "t-fail-g", "from": "generating", "to": "failed", "label": "超时/错" },
+    { "id": "t-fail-p", "from": "publishing", "to": "failed", "label": "校验错" },
+    { "id": "t-orphan", "from": "generating", "to": "orphaned", "label": "中断", "variant": "dashed" },
+    { "id": "t-reconcile", "from": "orphaned", "to": "queued", "label": "重启恢复", "variant": "dashed" },
+    { "id": "t-retry-f", "from": "failed", "to": "queued", "label": "重试" },
+    { "id": "t-retry-c", "from": "cancelled", "to": "queued", "label": "重试" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "心跳、阶段与取消边界",
+      "items": [
+        "心跳仅证明 Worker 存活，Operation Record 的 stage 与 stage_detail 才代表真实步骤；日志落盘于 State/logs/semantic-worker-YYYYMMDD.log。",
+        "queued / retrieving / generating 均可通过 /cancel 终止子进程；一旦进入 publishing 或 indexing 即拒绝取消，防止产出半成品。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "原子发布与幂等恢复",
+      "items": [
+        "后台只替换目标允许的 ai:auto 区域，保留人工区与未知字段；无人值守生成的 Wiki 标注 generated，Study Guide 不因此被标为高风险。",
+        "重启前 reconcile_pending 会回收前任 Worker 遗留的孤立记录并核对 SQLite 目录；失败不建占位笔记，支持按原参数重试。"
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 3.2.0">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>Engine · 模块与写入职责</title>
+  <title>OKF Workspace · 后台语义任务状态机</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -5194,18 +5194,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="蓝图 / 修订 01"
            data-preset-badge-editorial="编辑风格 / 现场笔记">
         <div class="pulse-dot"></div>
-        <h1>Engine · 模块与写入职责</h1>
+        <h1>OKF Workspace · 后台语义任务状态机</h1>
       </div>
     </div>
 
-    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/Susurrium/okf-workspace","revision":"8b0e2915bff5e8274da57de49c15445e73c10487","shortRevision":"8b0e291","label":"Susurrium/okf-workspace","linkMode":"local-only"},"referenceCount":14,"nodes":{"commands":[{"path":"engine/src/okf_workspace/api/app.py","line":364,"endLine":420,"label":"API 组装"},{"path":"engine/src/okf_workspace/cli.py","line":436,"endLine":477,"label":"CLI 领域服务与检索"}],"capture":[{"path":"engine/src/okf_workspace/notes/captures.py","line":298,"endLine":391,"label":"成功保存目标后移除 Capture"},{"path":"engine/src/okf_workspace/notes/web_captures.py","line":303,"endLine":328,"label":"Web Capture 发布资料"}],"importer":[{"path":"engine/src/okf_workspace/importers/synced_intake.py","line":143,"endLine":215,"label":"核验并接受申请"},{"path":"engine/src/okf_workspace/importers/publish.py","line":113,"endLine":152,"label":"转换发布与仅存原件"}],"feeds":[{"path":"engine/src/okf_workspace/feeds/sync.py","line":830,"endLine":899,"label":"校验导出并推进游标"},{"path":"engine/src/okf_workspace/feeds/decisions.py","line":199,"endLine":232,"label":"保留条目时复用资料"}],"sources":[{"path":"engine/src/okf_workspace/sources/publisher.py","line":219,"endLine":275,"label":"Source 和 Source Text 成对发布"},{"path":"engine/src/okf_workspace/sources/publisher.py","line":280,"endLine":356,"label":"合并明确用途"}],"artifacts":[{"path":"engine/src/okf_workspace/notes/create.py","line":65,"endLine":91,"label":"按 Contract 写入笔记"},{"path":"engine/workspace/vault/system/contracts/source-text.yaml","line":1,"endLine":14,"label":"正文的来源关系"}],"foundation":[{"path":"engine/src/okf_workspace/okf/validator.py","line":555,"endLine":577,"label":"发布前校验"},{"path":"engine/src/okf_workspace/sources/publisher.py","line":229,"endLine":265,"label":"调用低层文件写入"}]}}</script>
+    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/Susurrium/okf-workspace","revision":"a03d4946a154279c00f356cd0b61ed3ea47d4e55","shortRevision":"a03d494","label":"Susurrium/okf-workspace","linkMode":"local-only"},"referenceCount":10,"nodes":{"queued":[{"path":"engine/src/okf_workspace/semantic/service.py","line":48,"endLine":112,"label":"去重入队与持久化"}],"retrieving":[{"path":"engine/src/okf_workspace/semantic/runner.py","line":51,"endLine":90,"label":"检索子进程与超时配置"}],"generating":[{"path":"engine/src/okf_workspace/semantic/worker.py","line":80,"endLine":106,"label":"受控生成与取消轮询"}],"publishing":[{"path":"engine/src/okf_workspace/semantic/worker.py","line":209,"endLine":253,"label":"校验、加锁并原子写入"},{"path":"engine/src/okf_workspace/semantic/store.py","line":295,"endLine":300,"label":"发布阶段拒绝取消"}],"indexing":[{"path":"engine/src/okf_workspace/semantic/worker.py","line":109,"endLine":122,"label":"索引失败仅记警告"}],"completed":[{"path":"engine/src/okf_workspace/semantic/worker.py","line":122,"endLine":128,"label":"标记完成与读取记录"}],"cancelled":[{"path":"engine/src/okf_workspace/semantic/store.py","line":285,"endLine":304,"label":"取消门禁与标记"}],"failed":[{"path":"engine/src/okf_workspace/semantic/worker.py","line":137,"endLine":144,"label":"记录错误并结束任务"}],"orphaned":[{"path":"engine/src/okf_workspace/semantic/store.py","line":311,"endLine":348,"label":"启动核对与孤立回收"}]}}</script>
     <script id="archify-i18n-data" type="application/json">{"locale":"zh-CN","messages":{"viewer.kind.frontend":"前端","viewer.kind.backend":"后端","viewer.kind.database":"数据库","viewer.kind.cloud":"云服务","viewer.kind.security":"安全","viewer.kind.messagebus":"消息总线","viewer.kind.external":"外部系统","viewer.kind.neutral":"中性","viewer.kind.node":"节点","viewer.kind.start":"开始","viewer.kind.active":"活动","viewer.kind.waiting":"等待","viewer.kind.decision":"决策","viewer.kind.success":"成功","viewer.kind.failure":"失败","viewer.toolbar.actions":"图表操作","viewer.theme.toggle.title":"切换主题（T）","viewer.theme.toggle":"切换颜色主题","viewer.theme.dark":"深色","viewer.theme.light":"浅色","viewer.preset.choose.title":"选择视觉风格（S 循环切换）","viewer.preset.choose":"选择视觉风格","viewer.preset.style":"风格","viewer.preset.menu":"视觉风格","viewer.preset.identity":"视觉表达","viewer.preset.cycles":"循环切换","viewer.preset.classic":"经典","viewer.preset.classic.short":"经典","viewer.preset.classic.hint":"稳定的技术默认风格","viewer.preset.flow":"信号流","viewer.preset.flow.short":"流动","viewer.preset.flow.hint":"突出动态流向","viewer.preset.blueprint":"蓝图","viewer.preset.blueprint.hint":"工程评审","viewer.preset.editorial":"编辑风格","viewer.preset.editorial.hint":"适合发布与上线说明","viewer.preset.badge.signalFlow":"信号流","viewer.preset.badge.blueprint":"蓝图 / 修订 01","viewer.preset.badge.editorial":"编辑风格 / 现场笔记","viewer.preset.badge.editorialPlate":"ARCHIFY / 图版 04","viewer.preset.current":"当前视觉风格：{style}。选择视觉风格","viewer.motion.live":"动态","viewer.motion.still":"静态","viewer.motion.pause":"暂停动效","viewer.motion.resume":"恢复动效","viewer.motion.reduced":"已根据减少动态效果偏好暂停动效","viewer.motion.hidden":"页面不可见时已暂停动效","viewer.motion.yielding":"暂停动效；当前让位于{owner}","viewer.motion.yielding.title":"动态预览已启用 · 正在让位于{owner}","viewer.owner.route":"路径探测","viewer.owner.lens":"语义透镜","viewer.owner.relationship":"关系预览","viewer.owner.intent":"意图追踪","viewer.owner.focus":"语义聚焦","viewer.owner.legend":"图例预览","viewer.owner.reader":"读者交互","viewer.present.enter":"进入演示模式","viewer.present.enter.title":"演示模式（F）","viewer.present.exit":"退出演示模式","viewer.present.exit.title":"退出演示模式（F 或 Escape）","viewer.present.present":"演示","viewer.present.exit.label":"退出","viewer.export.button":"导出","viewer.export.button.title":"导出图表（E）","viewer.export.diagram":"导出图表","viewer.export.menu":"导出","viewer.export.subtitle":"便携、整洁的输出","viewer.export.share":"分享","viewer.export.shareCard":"分享卡片","viewer.export.routeShareCard":"路径分享卡片","viewer.export.reachShareCard":"可达范围分享卡片","viewer.export.copyDiagram":"复制图表","viewer.export.clipboardPng":"复制 PNG 到剪贴板","viewer.export.raster":"位图","viewer.export.image":"图像","viewer.export.lossless":"无损图像","viewer.export.compact":"紧凑图像","viewer.export.modern":"现代图像格式","viewer.export.vectorMotion":"矢量与动效","viewer.export.vectorMotion.heading":"矢量与动效","viewer.export.editable":"可编辑矢量图","viewer.export.svg.auto":"SVG · 自动","viewer.export.svg.auto.hint":"匹配宿主主题","viewer.export.svg.light":"SVG · 浅色","viewer.export.svg.light.hint":"始终浅色","viewer.export.svg.dark":"SVG · 深色","viewer.export.svg.dark.hint":"始终深色","viewer.export.motion6s":"6 秒动效","viewer.export.unsupported":"当前浏览器不支持","viewer.export.clipboardUnsupported":"当前浏览器不支持写入图片剪贴板","viewer.export.clipboardUnsupported.short":"此浏览器不支持写入图片剪贴板。","viewer.export.motionUnavailable":"当前浏览器无法录制动效","viewer.export.webmUnavailable":"当前浏览器不支持 WebM","viewer.export.failed":"导出失败：{message}","viewer.export.unknownVariant":"未知的分享卡片类型：{variant}","viewer.export.routeRequired":"请先追踪路径，再导出路径分享卡片","viewer.export.reachRequired":"请先追踪编写可达范围，再导出可达范围分享卡片","viewer.export.unknown":"未知错误","viewer.export.routeFailed":"路径分享卡片导出失败：{message}","viewer.export.reachFailed":"可达范围分享卡片导出失败：{message}","viewer.export.copyFailed":"复制失败：{message}","viewer.export.copiedPng":"已将 PNG 复制到剪贴板","viewer.export.downloadedRoute":"已下载路径分享卡片","viewer.export.downloadedReach":"已下载可达范围分享卡片","viewer.export.downloadedWebm":"已下载 WebM","viewer.export.recording":"正在录制 6 秒动效…","viewer.export.card.routeSummary.one":"路径：{source} → {target} · {count} 步","viewer.export.card.routeSummary.other":"路径：{source} → {target} · {count} 步","viewer.export.card.reachSummary":"从{origin}开始的编写{direction} · {nodes} · {links} · 最深 {hops}","viewer.export.card.node.one":"{count} 个节点","viewer.export.card.node.other":"{count} 个节点","viewer.export.card.link.one":"{count} 条连接","viewer.export.card.link.other":"{count} 条连接","viewer.export.card.hop.one":"{count} 跳","viewer.export.card.hop.other":"{count} 跳","viewer.export.card.routeBadge":"ARCHIFY · 路径 · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction}可达范围","viewer.export.direction.upstream":"上游","viewer.export.direction.downstream":"下游","viewer.export.error.canvasUnavailable":"无法为{label}使用画布","viewer.export.error.contextUnavailable":"无法为{label}创建二维画布上下文","viewer.export.error.toBlobUnavailable":"{label}无法使用 canvas.toBlob","viewer.export.error.toBlobNull":"{label}的 canvas.toBlob 未返回数据","viewer.export.error.variantsCombined":"无法同时组合多种分享卡片类型","viewer.export.error.viewerState":"分享卡片导出无法移除临时 Viewer 状态","viewer.export.error.routeState":"路径卡片导出无法安全保留已解析路径","viewer.export.error.reachState":"可达范围卡片导出无法安全保留编写的可达范围","viewer.export.error.webmRequirements":"WebM 动效导出需要追踪动画及浏览器 MediaRecorder 支持","viewer.export.error.mediaRecorder":"MediaRecorder 录制失败","viewer.export.error.emptyWebm":"MediaRecorder 生成了空的 WebM","viewer.export.error.webmBackground":"无法为 WebM 导出加载 SVG 背景","viewer.guide.title":"探索此系统","viewer.focus.selectedNodes":"已选择 {count} 个节点","viewer.guide.eyebrow":"图表指南","viewer.guide.close":"关闭图表指南","viewer.guide.inspecting":"正在检查已编译语义","viewer.guide.actions":"图表探索操作","viewer.guide.find":"查找任意节点","viewer.guide.find.hint":"搜索标签、职责、类型和稳定 ID。","viewer.guide.route":"追踪路径","viewer.guide.route.aria":"追踪有向路径","viewer.guide.route.hint":"查看两个语义节点如何按编写方向连接。","viewer.guide.map":"查看完整系统","viewer.guide.map.hint":"打开带实时视口和稳定节点的语义雷达。","viewer.guide.lens":"比较语义类型","viewer.guide.lens.hint":"统计角色、显示流量并比较直接编写的连接。","viewer.guide.present":"进入演示模式","viewer.guide.present.hint":"让实时图表占满视口，同时不改变导出。","viewer.guide.shortcuts":"其他键盘快捷键","viewer.guide.shortcut.export":"导出","viewer.guide.shortcut.theme":"主题","viewer.guide.shortcut.style":"风格","viewer.guide.shortcut.reset":"重置","viewer.guide.shortcut.zoomIn":"放大","viewer.guide.shortcut.zoomOut":"缩小","viewer.guide.shortcut.close":"关闭","viewer.guide.credit":"觉得好用？在 GitHub 给 Archify 点个 Star","viewer.guide.star":"Star","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} 个语义节点","viewer.guide.fact.node.other":"{count} 个语义节点","viewer.guide.fact.relationship.one":"{count} 条关系","viewer.guide.fact.relationship.other":"{count} 条关系","viewer.guide.open":"打开图表指南","viewer.finder.title":"查找节点","viewer.finder.close":"关闭节点查找器","viewer.finder.placeholder":"搜索标签或 ID","viewer.finder.search":"搜索图表节点","viewer.finder.results":"图表节点","viewer.finder.empty":"没有匹配的节点","viewer.finder.result.focus":"聚焦{label}","viewer.finder.result.routeStart":"选择{label}作为路径起点","viewer.finder.result.routeTarget":"选择{label}作为路径终点，{links}","viewer.finder.status.empty":"没有匹配的节点","viewer.finder.status.count.one":"{count} 个匹配节点","viewer.finder.status.count.other":"{count} 个匹配节点","viewer.finder.noun.nodes":"个节点","viewer.finder.link.one":"{count} 条连接","viewer.finder.link.other":"{count} 条连接","viewer.finder.result.focus.one":"聚焦{label}，{count} 条相关连接","viewer.finder.result.focus.other":"聚焦{label}，{count} 条相关连接","viewer.finder.status.filtered":"{visible}/{available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"语义护照","viewer.passport.metadata":"节点元数据","viewer.passport.evidence":"已验证的源代码证据","viewer.passport.verified":"已验证来源","viewer.passport.verificationScope":"已按固定修订版本验证本地 Git 证据，未检查远程访问权限。","viewer.passport.reach":"编写可达范围","viewer.passport.reach.trace":"追踪编写的可达性","viewer.passport.upstream":"上游","viewer.passport.downstream":"下游","viewer.passport.upstream.trace":"追踪上游编写可达性","viewer.passport.downstream.trace":"追踪下游编写可达性","viewer.passport.close":"关闭语义护照","viewer.passport.move":"移动语义护照。可拖动、使用方向键移动，或按 Home 恢复自动位置。","viewer.passport.copy":"复制链接","viewer.passport.copy.focus":"复制聚焦节点的链接","viewer.passport.relations":"关系","viewer.passport.relations.show":"显示关联关系","viewer.passport.relations.hide":"隐藏关联关系","viewer.passport.relations.list":"关联关系","viewer.passport.copyRelation":"复制关系","viewer.passport.copyNode":"复制节点","viewer.passport.copyPinned":"复制固定关系的链接","viewer.passport.copySource":"复制来源节点的链接","viewer.passport.copy.focused.success":"已复制聚焦节点链接","viewer.passport.copy.pinned.success":"已复制固定关系链接","viewer.passport.copy.focused.failed":"无法复制聚焦节点链接","viewer.passport.copy.pinned.failed":"无法复制固定关系链接","viewer.passport.relationship.none":"没有关联关系","viewer.passport.relationship.count.one":"{count} 条关系","viewer.passport.relationship.count.other":"{count} 条关系","viewer.passport.relationship.show.one":"显示 {count} 条关联关系","viewer.passport.relationship.show.other":"显示 {count} 条关联关系","viewer.passport.relationship.summary":"{out} 条出向 · {in} 条入向{loops}","viewer.passport.relationship.loops":" · {count} 条自环","viewer.passport.relationship.explorer":"直接关系浏览器","viewer.passport.relationship.help":"使用方向键浏览关系。按 Enter 或空格键固定详情；按 Escape 清除。","viewer.passport.relationship.loopsBack":"回环","viewer.passport.relationship.connectsTo":"连接到","viewer.passport.relationship.connectsFrom":"连接自","viewer.passport.relationship.pinned":"已固定关系 · {from} → {to} · {label}","viewer.passport.relationship.inspect":"检查第 {index}/{total} 条关系：{from} 到 {to}，{label}。按 Enter 查看详情。","viewer.passport.relationship.group.out":"出向","viewer.passport.relationship.group.in":"入向","viewer.passport.relationship.group.loop":"自环","viewer.passport.relationship.row":"{group}：{relationship}，{neighbor}","viewer.passport.relationship.direction.out":"出 →","viewer.passport.relationship.direction.in":"← 入","viewer.passport.relationship.direction.loop":"自环","viewer.passport.sourceCount.one":"{count} 个已验证来源引用","viewer.passport.sourceCount.other":"{count} 个已验证来源引用","viewer.passport.repository.open":"打开已验证的仓库修订版本 {revision}","viewer.passport.source.open":"打开修订版本 {revision} 中已验证的来源 {path}","viewer.passport.source.openLink":"打开 ↗","viewer.passport.reach.upstream.one":"追踪 {count} 个上游编写节点","viewer.passport.reach.upstream.other":"追踪 {count} 个上游编写节点","viewer.passport.reach.downstream.one":"追踪 {count} 个下游编写节点","viewer.passport.reach.downstream.other":"追踪 {count} 个下游编写节点","viewer.passport.reach.noUpstream":"没有上游编写节点","viewer.passport.reach.noDownstream":"没有下游编写节点","viewer.passport.reach.status":"{direction} · {nodes} 个节点 · {links} 条连接 · 最深 {hops} 跳","viewer.route.eyebrow":"路径","viewer.route.start":"点击路径的起点","viewer.route.start.find":"查找起点","viewer.route.start.find.aria":"查找路径起点","viewer.route.copy":"复制链接","viewer.route.copy.aria":"复制已追踪路径的链接","viewer.route.clear":"清除","viewer.route.clear.aria":"清除路径探测","viewer.route.traced":"路径","viewer.route.pickTwo":"在图上点两个节点","viewer.route.pickOne":"在图上点一个节点","viewer.route.controls":"路径旅程控制","viewer.route.previous":"上一个路径位置","viewer.route.play":"播放路径旅程","viewer.route.pause":"暂停路径旅程","viewer.route.replay":"重播路径旅程","viewer.route.next":"下一个路径位置","viewer.route.journey":"旅程","viewer.route.pause.label":"暂停","viewer.route.replay.label":"重播","viewer.route.overview":"总览","viewer.route.overview.aria":"显示完整路径总览","viewer.route.instructions":"先点起点，再点终点，沿箭头方向找路。","viewer.route.destination":"从{label}出发，走到哪里？","viewer.route.destination.find":"查找目标","viewer.route.destination.find.aria":"查找可达的路径目标","viewer.route.differentDestination":"选择其他目标","viewer.route.distinct":"请选两个不同的节点。","viewer.route.unreachable":"走不到{label}","viewer.route.unreachable.detail":"沿箭头方向，从{source}走不到{target}。请选一个高亮节点。","viewer.route.start.instructions":"接着选终点，能走到的节点会亮起。","viewer.route.copy.success":"已复制路径链接","viewer.route.copy.failed":"无法复制路径链接","viewer.route.position":"路径位置 {index}/{total}：{label}","viewer.route.step":"第 {index}/{total} 步 · {phase} · {label}","viewer.route.motionRequired":"自动旅程需要动态模式","viewer.route.trigger.clear":"清除已追踪路径","viewer.route.overview.status":"{nodes} · {hops} · 最短路径","viewer.route.overview.node.one":"{count} 个节点","viewer.route.overview.node.other":"{count} 个节点","viewer.route.overview.hop.one":"{count} 步","viewer.route.overview.hop.other":"{count} 步","viewer.route.phase.playing":"播放中","viewer.route.phase.complete":"已完成","viewer.route.phase.inspecting":"检查中","viewer.route.destination.count.one":"有 {count} 个能走到的节点已高亮，点一下。","viewer.route.destination.count.other":"有 {count} 个能走到的节点已高亮，点一个。","viewer.route.noOutgoing":"这个节点没有向外的箭头。清除后换一个起点。","viewer.route.result.title":"{source} 到 {target}","viewer.route.finder.source.title":"选择路径起点","viewer.route.finder.source.placeholder":"搜索路径来源","viewer.route.finder.source.empty":"没有匹配的路径来源","viewer.route.finder.source.results":"可作为路径起点的节点","viewer.route.finder.source.noun":"个路径来源","viewer.route.finder.source.badge":"起点","viewer.route.finder.target.title":"从{label}出发的目标","viewer.route.finder.target.placeholder":"搜索可达目标","viewer.route.finder.target.empty":"没有匹配的可达目标","viewer.route.finder.target.results":"可达路径目标","viewer.route.finder.target.noun":"个可达目标","viewer.route.hop.one":"{count} 跳","viewer.route.hop.other":"{count} 跳","viewer.lens.eyebrow":"语义透镜","viewer.lens.title":"比较系统角色","viewer.lens.close":"关闭语义透镜","viewer.lens.instruction":"最多选择两种语义类型。选择一种可显示其真实流量；选择两种只比较直接编写的关系。","viewer.lens.kinds":"语义类型","viewer.lens.choose":"选择一种类型以检查其节点和相连关系。","viewer.lens.copy":"复制语义透镜链接","viewer.lens.clear":"清除语义透镜","viewer.lens.open":"打开语义透镜","viewer.lens.openActive":"打开当前语义透镜","viewer.lens.legend":"语义图例","viewer.lens.legend.inspect.one":"检查{label}，{count} 个节点","viewer.lens.legend.inspect.other":"检查{label}，{count} 个节点","viewer.lens.kind.count.one":"{label}，{count} 个节点","viewer.lens.kind.count.other":"{label}，{count} 个节点","viewer.lens.compare.one":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 条直接关系","viewer.lens.compare.other":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 条直接关系","viewer.lens.single":"{nodes} · {relationships} · 已连接节点保持可见","viewer.lens.node.one":"{count} 个{label}节点","viewer.lens.node.other":"{count} 个{label}节点","viewer.lens.relationship.one":"{count} 条相连关系","viewer.lens.relationship.other":"{count} 条相连关系","viewer.radar.title":"语义雷达","viewer.radar.building":"正在构建总览","viewer.radar.openFull":"打开完整语义雷达","viewer.radar.open":"打开雷达","viewer.radar.close":"关闭语义雷达","viewer.radar.surface":"图表总览。点击节点进行聚焦，或使用方向键平移。","viewer.radar.click":"点击节点","viewer.radar.drag":"拖动平移","viewer.radar.space":"语义雷达需要更多地图可见空间。","viewer.radar.nodes":"语义图表雷达节点","viewer.radar.focus":"从语义雷达聚焦{label}","viewer.radar.status":"{count} 个节点 · {viewport}","viewer.radar.fullMap":"{count} 个节点 · 完整地图","viewer.radar.compacted":"已收紧雷达，避免遮挡语义护照或地图控件。","viewer.radar.cancelWaiting":"取消等待更多地图空间的语义雷达","viewer.radar.needsSpace":"语义雷达需要更多可见地图空间","viewer.radar.viewport.full":"完整地图","viewer.radar.viewport.width":"宽度 {percent}%","viewer.radar.viewport.scale":"视口 {percent}%","viewer.nav.controls":"图表视图控制","viewer.nav.route":"追踪有向路径","viewer.nav.route.title":"追踪路径（R）","viewer.nav.route.short":"路径","viewer.nav.radar":"打开语义雷达","viewer.nav.radar.title":"语义雷达（M）","viewer.nav.radar.short":"地图","viewer.nav.lens":"打开语义透镜","viewer.nav.lens.title":"语义透镜（L）","viewer.nav.lens.short":"透镜","viewer.nav.find":"查找节点","viewer.nav.find.title":"查找节点（/）","viewer.outline.title":"节点索引","viewer.rail.show":"要点与索引","viewer.rail.controls":"侧栏","viewer.rail.collapse":"收起侧栏","viewer.rail.bottom":"移到图下方","viewer.rail.right":"移到图右侧","viewer.nav.guide":"打开图表指南","viewer.nav.guide.title":"图表指南（?）","viewer.nav.zoomOut":"缩小","viewer.nav.zoomOut.title":"缩小（-）","viewer.nav.reset":"重置图表视图","viewer.nav.reset.title":"重置视图（0）","viewer.nav.read":"阅读","viewer.nav.zoomIn":"放大","viewer.nav.zoomIn.title":"放大（+）","viewer.nav.camera":"{hint}。重置图表视图","viewer.nav.camera.title":"{semantic}{hint} · 重置视图（0）","viewer.nav.camera.semantic":"语义相机已启用 · ","viewer.nav.level.map":"概览","viewer.nav.level.read":"阅读","viewer.nav.level.full":"完整","viewer.nav.level.auto":"自动","viewer.nav.detail.map":"放大以显示关系标签和节点上下文","viewer.nav.detail.read":"再次放大以显示标签和注释","viewer.nav.detail.full":"完整图表详情","viewer.intent.summary":"{label}。{out} 条出向，{in} 条入向{loops}。共 {total} 条连接。按 Enter 查看详情。","viewer.intent.loops":"，{count} 条自环","viewer.common.copied":"已复制","viewer.common.copyFailed":"复制失败","viewer.common.copyLink":"复制链接","viewer.common.clear":"清除","viewer.common.close":"关闭"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / 图版 04">
-      <svg viewBox="0 0 999 752" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14">
-        <title id="archify-diagram-title">Engine · 模块与写入职责</title>
-        <desc id="archify-diagram-description">由 Archify 生成的架构图。</desc>
+      <svg viewBox="0 0 1340 362" data-reader-fit="intrinsic-height" data-lifecycle-layout="main-path-v3" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="walk">
+        <title id="archify-diagram-title">OKF Workspace · 后台语义任务状态机</title>
+        <desc id="archify-diagram-description">由 Archify 生成的生命周期图。</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -5224,202 +5224,269 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
           </pattern>
         </defs>
-        <style>
-          svg[data-node-ui] [data-node-id] > rect:not(.c-mask) { stroke-width: 1.25px; }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-backend { fill: color-mix(in srgb, var(--backend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--backend-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-database { fill: color-mix(in srgb, var(--database-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--database-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-cloud { fill: color-mix(in srgb, var(--cloud-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-security { fill: color-mix(in srgb, var(--security-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-messagebus { fill: color-mix(in srgb, var(--messagebus-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--messagebus-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] > rect:not(.c-mask).c-external { fill: color-mix(in srgb, var(--external-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--external-stroke) 72%, var(--mask)); }
-          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-region { fill: color-mix(in srgb, var(--cloud-stroke) 3%, transparent); stroke: color-mix(in srgb, var(--cloud-stroke) 42%, var(--lane-stroke)); stroke-dasharray: none; }
-          svg[data-node-ui] .c-security-group { stroke: color-mix(in srgb, var(--security-stroke) 58%, var(--lane-stroke)); }
-          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-security-group { stroke-dasharray: 4 3; }
-          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-lane { stroke: var(--lane-stroke); stroke-dasharray: none; }
-          svg[data-node-ui] [data-graph-role="structural-frame-label-mask"] { rx: 5px; fill: color-mix(in srgb, var(--cloud-stroke) 10%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 38%, var(--mask)); stroke-width: .8px; }
-          svg[data-node-ui] [data-composition-frame-kind="security-group"] > [data-graph-role="structural-frame-label-mask"] { fill: color-mix(in srgb, var(--security-stroke) 9%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 36%, var(--mask)); }
-          svg[data-node-ui] .phase-rule { opacity: .5; stroke-dasharray: none; }
-          svg[data-node-ui] .phase-chip { stroke: var(--lane-stroke); stroke-width: .75px; }
-          svg[data-node-ui] g[data-edge-from] > rect.c-mask { rx: 7px; stroke: var(--lane-stroke); stroke-width: .75px; }
-          svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 2px; }
-          svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] > rect.c-mask, .phase-chip) { rx: 3px; }
-        </style>
 
         <!-- Background Grid -->
         <rect width="100%" height="100%" fill="url(#grid)" />
 
-        <!-- Boundaries (behind everything) -->
+        <!-- Composite phases -->
+        <rect x="46" y="18" width="612" height="84" rx="14" data-lifecycle-frame="" fill="none" stroke="var(--arrow)" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="1.5 3.5" stroke-linecap="round" aria-hidden="true"/>
 
-
-        <!-- Connection paths (before components for correct z-order) -->
+        <!-- Transition paths -->
         <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 427 88 L 228 88 Q 220 88 220 96 L 220 238" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="commands" data-edge-to="capture" data-edge-label="笔记命令" data-edge-key="0" data-composition-points="427,88;220,88;220,238" data-composition-crossover="halo" data-composition-independent="true" d="M 427 88 L 228 88 Q 220 88 220 96 L 220 238" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 196 60 L 268 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="queued" data-edge-to="retrieving" data-edge-label="领取" data-edge-key="0" data-edge-id="t-claim" data-composition-points="196,60;268,60" data-composition-crossover="halo" data-composition-independent="true" d="M 196 60 L 268 60" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 512 104 L 512 238" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="commands" data-edge-to="importer" data-edge-label="导入命令" data-edge-key="1" data-composition-points="512,104;512,238" data-composition-crossover="halo" data-composition-independent="true" d="M 512 104 L 512 238" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 422 60 L 494 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="retrieving" data-edge-to="generating" data-edge-label="就绪" data-edge-key="1" data-edge-id="t-gen" data-composition-points="422,60;494,60" data-composition-crossover="halo" data-composition-independent="true" d="M 422 60 L 494 60" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 597 72 L 863.5 72 Q 871.5 72 871.5 80 L 871.5 238" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="commands" data-edge-to="feeds" data-edge-label="订阅和决定" data-edge-key="2" data-composition-points="597,72;871.5,72;871.5,238" data-composition-crossover="halo" data-composition-independent="true" d="M 597 72 L 863.5 72 Q 871.5 72 871.5 80 L 871.5 238" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 648 60 L 720 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="generating" data-edge-to="publishing" data-edge-label="产出" data-edge-key="2" data-edge-id="t-pub" data-composition-points="648,60;720,60" data-composition-crossover="halo" data-composition-independent="true" d="M 648 60 L 720 60" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 153 302 L 153 430" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="capture" data-edge-to="artifacts" data-edge-label="保存笔记" data-edge-key="3" data-composition-points="153,302;153,430" data-composition-crossover="halo" data-composition-independent="true" d="M 153 302 L 153 430" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 860 60 L 932 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="publishing" data-edge-to="indexing" data-edge-label="落盘" data-edge-key="3" data-edge-id="t-idx" data-composition-points="860,60;932,60" data-composition-crossover="halo" data-composition-independent="true" d="M 860 60 L 932 60" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 236 277 L 395 277 Q 403 277 403 285 L 403 447 Q 403 455 411 455 L 427 455" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="capture" data-edge-to="sources" data-edge-label="发布网页" data-edge-key="4" data-composition-points="236,277;403,277;403,455;427,455" data-composition-crossover="halo" data-composition-independent="true" d="M 236 277 L 395 277 Q 403 277 403 285 L 403 447 Q 403 455 411 455 L 427 455" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 1072 60 L 1144 60" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="indexing" data-edge-to="completed" data-edge-label="完成" data-edge-key="4" data-edge-id="t-done" data-composition-points="1072,60;1144,60" data-composition-crossover="halo" data-composition-independent="true" d="M 1072 60 L 1144 60" class="a-emphasis" data-animate="edge" style="--step:4" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 512 302 L 512 430" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="importer" data-edge-to="sources" data-edge-label="发布文件" data-edge-key="5" data-composition-points="512,302;512,430" data-composition-crossover="halo" data-composition-independent="true" d="M 512 302 L 512 430" class="a-emphasis" data-animate="edge" style="--step:5" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 263.3 102 L 263.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="queued" data-edge-to="cancelled" data-edge-label="取消" data-edge-key="5" data-edge-id="t-cancel-q" data-composition-points="263.3,102;263.3,220" data-composition-crossover="halo" data-composition-independent="true" data-composition-junction="queued+retrieving+generating" d="M 263.3 102 L 263.3 220" class="a-security" data-animate="edge" style="--step:5" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 800 302 L 800 438 Q 800 446 792 446 L 597 446" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="feeds" data-edge-to="sources" data-edge-label="保留条目" data-edge-key="6" data-composition-points="800,302;800,446;597,446" data-composition-crossover="halo" data-composition-independent="true" d="M 800 302 L 800 438 Q 800 446 792 446 L 597 446" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 263.3 102 L 263.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="retrieving" data-edge-to="cancelled" data-edge-label="取消" data-edge-key="6" data-edge-id="t-cancel-r" data-composition-points="263.3,102;263.3,220" data-composition-crossover="halo" data-composition-independent="true" data-composition-junction="queued+retrieving+generating" d="M 263.3 102 L 263.3 220" class="a-security" data-animate="edge" style="--step:6" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 427 470.05 L 236 470.05" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="sources" data-edge-to="artifacts" data-edge-label="资料和正文" data-edge-key="7" data-composition-points="427,470.05;236,470.05" data-composition-crossover="halo" data-composition-independent="true" d="M 427 470.05 L 236 470.05" class="a-emphasis" data-animate="edge" style="--step:7" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 263.3 102 L 263.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="generating" data-edge-to="cancelled" data-edge-label="取消" data-edge-key="7" data-edge-id="t-cancel-g" data-composition-points="263.3,102;263.3,220" data-composition-crossover="halo" data-composition-independent="true" data-composition-junction="queued+retrieving+generating" d="M 263.3 102 L 263.3 220" class="a-security" data-animate="edge" style="--step:7" stroke-width="1.2" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 512 494 L 512 620" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="sources" data-edge-to="foundation" data-edge-label="校验和写入" data-edge-key="8" data-composition-points="512,494;512,620" data-composition-crossover="halo" data-composition-independent="true" d="M 512 494 L 512 620" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-graph-role="automatic-crossover-underlay" d="M 400 92 L 400 114 Q 400 126 412 126 L 549.3 126 Q 561.3 126 561.3 138 L 561.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="retrieving" data-edge-to="failed" data-edge-label="超时/错" data-edge-key="8" data-edge-id="t-fail-r" data-composition-points="400,92;400,126;561.3,126;561.3,220" data-composition-crossover="halo" data-composition-independent="true" data-composition-junction="retrieving+generating" d="M 400 92 L 400 114 Q 400 126 412 126 L 549.3 126 Q 561.3 126 561.3 138 L 561.3 220" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:9">
+          <path data-graph-role="automatic-crossover-underlay" d="M 583.3 92 L 583.3 115 Q 583.3 126 572.3 126 L 572.3 126 Q 561.3 126 561.3 137 L 561.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="generating" data-edge-to="failed" data-edge-label="超时/错" data-edge-key="9" data-edge-id="t-fail-g" data-composition-points="583.3,92;583.3,126;561.3,126;561.3,220" data-composition-crossover="halo" data-composition-independent="true" data-composition-junction="retrieving+generating" d="M 583.3 92 L 583.3 115 Q 583.3 126 572.3 126 L 572.3 126 Q 561.3 126 561.3 137 L 561.3 220" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:10">
+          <path data-graph-role="automatic-crossover-underlay" d="M 742 92 L 742 114 Q 742 126 730 126 L 643.3 126 Q 631.3 126 631.3 138 L 631.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="publishing" data-edge-to="failed" data-edge-label="校验错" data-edge-key="10" data-edge-id="t-fail-p" data-composition-points="742,92;742,126;631.3,126;631.3,220" data-composition-crossover="halo" data-composition-independent="true" d="M 742 92 L 742 114 Q 742 126 730 126 L 643.3 126 Q 631.3 126 631.3 138 L 631.3 220" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:11">
+          <path data-graph-role="automatic-crossover-underlay" d="M 516 92 L 516 150 Q 516 162 504 162 L 459.3 162 Q 447.3 162 447.3 174 L 447.3 220" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="generating" data-edge-to="orphaned" data-edge-label="中断" data-edge-key="11" data-edge-id="t-orphan" data-composition-points="516,92;516,162;447.3,162;447.3,220" data-composition-crossover="halo" data-composition-independent="true" d="M 516 92 L 516 150 Q 516 162 504 162 L 459.3 162 Q 447.3 162 447.3 174 L 447.3 220" class="a-dashed" data-animate="edge" style="--step:11" stroke-width="1.2" marker-end="url(#arrowhead-dashed)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:12">
+          <path data-graph-role="automatic-crossover-underlay" d="M 351.3 220 L 351.3 138 Q 351.3 126 339.3 126 L 160 126 Q 148 126 148 114 L 148 92" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="orphaned" data-edge-to="queued" data-edge-label="重启恢复" data-edge-key="12" data-edge-id="t-reconcile" data-composition-points="351.3,220;351.3,126;148,126;148,92" data-composition-crossover="halo" data-composition-independent="true" d="M 351.3 220 L 351.3 138 Q 351.3 126 339.3 126 L 160 126 Q 148 126 148 114 L 148 92" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.2" marker-end="url(#arrowhead-dashed)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:13">
+          <path data-graph-role="automatic-crossover-underlay" d="M 535.3 220 L 535.3 156 Q 535.3 144 523.3 144 L 186 144 Q 174 144 174 132 L 174 92" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="failed" data-edge-to="queued" data-edge-label="重试" data-edge-key="13" data-edge-id="t-retry-f" data-composition-points="535.3,220;535.3,144;174,144;174,92" data-composition-crossover="halo" data-composition-independent="true" d="M 535.3 220 L 535.3 156 Q 535.3 144 523.3 144 L 186 144 Q 174 144 174 132 L 174 92" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:14">
+          <path data-graph-role="automatic-crossover-underlay" d="M 167.3 220 L 167.3 174 Q 167.3 162 155.3 162 L 134 162 Q 122 162 122 150 L 122 92" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="cancelled" data-edge-to="queued" data-edge-label="重试" data-edge-key="14" data-edge-id="t-retry-c" data-composition-points="167.3,220;167.3,162;122,162;122,92" data-composition-crossover="halo" data-composition-independent="true" d="M 167.3 220 L 167.3 174 Q 167.3 162 155.3 162 L 134 162 Q 122 162 122 150 L 122 92" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+        </g>
+        <circle cx="561.3" cy="126" r="2.6" data-lifecycle-junction="" style="fill: var(--arrow)" aria-hidden="true"/>
+
+        <!-- States -->
+        <g id="node-queued" data-node-id="queued" data-node-label="已入队" tabindex="0" role="button" aria-label="聚焦已入队，按上下文去重, 生命周期状态" aria-pressed="false" data-node-kind="start" data-node-sublabel="按上下文去重" data-node-tag="queued" data-node-context="生命周期状态">
+          <title>已入队 · 按上下文去重 · 生命周期状态 · queued</title>
+          <rect x="56" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="56" y="28" width="140" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-lifecycle-initial-marker=""><circle cx="30" cy="60" r="4.5" style="fill: var(--arrow-emphasis)"/><path d="M 34.5 60 L 49 60" class="a-emphasis" stroke-width="1.4"/><path d="M 48 56.5 L 55 60 L 48 63.5 Z" style="fill: var(--arrow-emphasis)"/></g>
+          
+          <text data-detail="fine" x="79" y="42" class="t-frontend" font-size="8" font-weight="700">01</text>
+          <text data-node-label="" data-detail-anchor="" x="126" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">已入队</text>
+          <text data-detail="context" x="126" y="68" class="t-muted" font-size="9" text-anchor="middle">按上下文去重</text>
+          <text data-detail="fine" x="126" y="83" class="t-frontend" font-size="8" text-anchor="middle">queued</text>
         </g>
 
-        <!-- Components -->
-        <g id="node-commands" data-node-id="commands" data-node-label="本地 API 与 CLI" tabindex="0" role="button" aria-label="聚焦本地 API 与 CLI，独立入口，共享领域操作, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="独立入口，共享领域操作" data-node-context="架构组件">
-          <title>本地 API 与 CLI · 独立入口，共享领域操作 · 架构组件</title>
-          <rect x="427" y="40" width="170" height="64" rx="8" class="c-mask"/>
-          <rect x="427" y="40" width="170" height="64" rx="8" class="c-backend" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(433 46) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+        <g id="node-retrieving" data-node-id="retrieving" data-node-label="子进程检索" tabindex="0" role="button" aria-label="聚焦子进程检索，回读真文件 ≤12s, 生命周期状态" aria-pressed="false" data-node-kind="active" data-node-sublabel="回读真文件 ≤12s" data-node-tag="running" data-node-context="生命周期状态">
+          <title>子进程检索 · 回读真文件 ≤12s · 生命周期状态 · running</title>
+          <rect x="268" y="28" width="154" height="64" rx="8" class="c-mask"/>
+          <rect x="268" y="28" width="154" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          
+          <text data-detail="fine" x="291" y="42" class="t-frontend" font-size="8" font-weight="700">02</text>
+          <text data-node-label="" data-detail-anchor="" x="344" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">子进程检索</text>
+          <text data-detail="context" x="345" y="68" class="t-muted" font-size="9" text-anchor="middle">回读真文件 ≤12s</text>
+          <text data-detail="fine" x="345" y="83" class="t-frontend" font-size="8" text-anchor="middle">running</text>
+        </g>
+
+        <g id="node-generating" data-node-id="generating" data-node-label="Codex 生成" tabindex="0" role="button" aria-label="聚焦Codex 生成，只读子进程 ≤600s, 生命周期状态" aria-pressed="false" data-node-kind="active" data-node-sublabel="只读子进程 ≤600s" data-node-tag="running" data-node-context="生命周期状态">
+          <title>Codex 生成 · 只读子进程 ≤600s · 生命周期状态 · running</title>
+          <rect x="494" y="28" width="154" height="64" rx="8" class="c-mask"/>
+          <rect x="494" y="28" width="154" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          
+          <text data-detail="fine" x="517" y="42" class="t-frontend" font-size="8" font-weight="700">03</text>
+          <text data-node-label="" data-detail-anchor="" x="570" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">Codex 生成</text>
+          <text data-detail="context" x="571" y="68" class="t-muted" font-size="9" text-anchor="middle">只读子进程 ≤600s</text>
+          <text data-detail="fine" x="571" y="83" class="t-frontend" font-size="8" text-anchor="middle">running</text>
+        </g>
+
+        <g id="node-publishing" data-node-id="publishing" data-node-label="原子发布" tabindex="0" role="button" aria-label="聚焦原子发布，加锁 · 不可取消, 生命周期状态" aria-pressed="false" data-node-kind="decision" data-node-sublabel="加锁 · 不可取消" data-node-tag="commit" data-node-context="生命周期状态">
+          <title>原子发布 · 加锁 · 不可取消 · 生命周期状态 · commit</title>
+          <rect x="720" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="720" y="28" width="140" height="64" rx="8" class="c-database" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-database" transform="translate(726 34) scale(0.6875)">
+            <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="512" y="70" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">本地 API 与 CLI</text>
-        <text data-detail="context" x="512" y="86" class="t-muted" font-size="9" text-anchor="middle">独立入口，共享领域操作</text>
+          <text data-detail="fine" x="743" y="42" class="t-database" font-size="8" font-weight="700">04</text>
+          <text data-node-label="" data-detail-anchor="" x="789.2" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">原子发布</text>
+          <text data-detail="context" x="790" y="68" class="t-muted" font-size="9" text-anchor="middle">加锁 · 不可取消</text>
+          <text data-detail="fine" x="790" y="83" class="t-database" font-size="8" text-anchor="middle">commit</text>
         </g>
 
-        <g id="node-capture" data-node-id="capture" data-node-label="Notes" tabindex="0" role="button" aria-label="聚焦Notes，人工笔记和 Capture, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="人工笔记和 Capture" data-node-context="架构组件">
-          <title>Notes · 人工笔记和 Capture · 架构组件</title>
-          <rect x="70" y="238" width="166" height="64" rx="8" class="c-mask"/>
-          <rect x="70" y="238" width="166" height="64" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(76 244) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+        <g id="node-indexing" data-node-id="indexing" data-node-label="刷新索引" tabindex="0" role="button" aria-label="聚焦刷新索引，失败不回滚正文, 生命周期状态" aria-pressed="false" data-node-kind="active" data-node-sublabel="失败不回滚正文" data-node-tag="sync" data-node-context="生命周期状态">
+          <title>刷新索引 · 失败不回滚正文 · 生命周期状态 · sync</title>
+          <rect x="932" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="932" y="28" width="140" height="64" rx="8" class="c-frontend" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          
+          <text data-detail="fine" x="955" y="42" class="t-frontend" font-size="8" font-weight="700">05</text>
+          <text data-node-label="" data-detail-anchor="" x="1001.2" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">刷新索引</text>
+          <text data-detail="context" x="1002" y="68" class="t-muted" font-size="9" text-anchor="middle">失败不回滚正文</text>
+          <text data-detail="fine" x="1002" y="83" class="t-frontend" font-size="8" text-anchor="middle">sync</text>
+        </g>
+
+        <g id="node-completed" data-node-id="completed" data-node-label="已完成" tabindex="0" role="button" aria-label="聚焦已完成，记录读取并通知, 生命周期状态" aria-pressed="false" data-node-kind="success" data-node-sublabel="记录读取并通知" data-node-tag="done" data-node-context="生命周期状态">
+          <title>已完成 · 记录读取并通知 · 生命周期状态 · done</title>
+          <rect x="1144" y="28" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="1144" y="28" width="140" height="64" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <rect x="1147" y="31" width="134" height="58" rx="5" class="c-backend" style="fill: none" stroke-width="1"/>
+          <g aria-hidden="true" data-semantic-sigil="success" class="semantic-sigil s-backend" transform="translate(1150 34) scale(0.6875)">
+            <circle cx="8" cy="8" r="5.3"/>
+            <path d="m5.2 8 1.8 1.8 3.8-4"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="153" y="268" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Notes</text>
-        <text data-detail="context" x="153" y="284" class="t-muted" font-size="9" text-anchor="middle">人工笔记和 Capture</text>
+          <text data-detail="fine" x="1167" y="42" class="t-backend" font-size="8" font-weight="700">06</text>
+          <text data-node-label="" data-detail-anchor="" x="1214" y="51" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">已完成</text>
+          <text data-detail="context" x="1214" y="68" class="t-muted" font-size="9" text-anchor="middle">记录读取并通知</text>
+          <text data-detail="fine" x="1214" y="83" class="t-backend" font-size="8" text-anchor="middle">done</text>
         </g>
 
-        <g id="node-importer" data-node-id="importer" data-node-label="Intake" tabindex="0" role="button" aria-label="聚焦Intake，接收、原件、排队和 QC, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="接收、原件、排队和 QC" data-node-context="架构组件">
-          <title>Intake · 接收、原件、排队和 QC · 架构组件</title>
-          <rect x="427" y="238" width="170" height="64" rx="8" class="c-mask"/>
-          <rect x="427" y="238" width="170" height="64" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(433 244) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+        <g id="node-cancelled" data-node-id="cancelled" data-node-label="已取消" tabindex="0" role="button" aria-label="聚焦已取消，终止检索或 Codex, 生命周期状态" aria-pressed="false" data-node-kind="neutral" data-node-sublabel="终止检索或 Codex" data-node-tag="stopped" data-node-context="生命周期状态">
+          <title>已取消 · 终止检索或 Codex · 生命周期状态 · stopped</title>
+          <rect x="145.27777777777777" y="220" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="145.27777777777777" y="220" width="140" height="64" rx="8" class="c-external" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          
+          <text data-node-label="" data-detail-anchor="" x="215.27777777777777" y="243" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">已取消</text>
+          <text data-detail="context" x="215.27777777777777" y="260" class="t-muted" font-size="9" text-anchor="middle">终止检索或 Codex</text>
+          <text data-detail="fine" x="215.27777777777777" y="275" class="t-muted" font-size="8" text-anchor="middle">stopped</text>
+        </g>
+
+        <g id="node-failed" data-node-id="failed" data-node-label="执行失败" tabindex="0" role="button" aria-label="聚焦执行失败，留 Source 无占位, 生命周期状态" aria-pressed="false" data-node-kind="failure" data-node-sublabel="留 Source 无占位" data-node-tag="error" data-node-context="生命周期状态">
+          <title>执行失败 · 留 Source 无占位 · 生命周期状态 · error</title>
+          <rect x="513.2777777777778" y="220" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="513.2777777777778" y="220" width="140" height="64" rx="8" class="c-security" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(519.2777777777778 226) scale(0.6875)">
+            <circle cx="8" cy="8" r="5.3"/>
+            <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="512" y="268" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Intake</text>
-        <text data-detail="context" x="512" y="284" class="t-muted" font-size="9" text-anchor="middle">接收、原件、排队和 QC</text>
+          <text data-node-label="" data-detail-anchor="" x="582.4777777777779" y="243" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">执行失败</text>
+          <text data-detail="context" x="583.2777777777778" y="260" class="t-muted" font-size="9" text-anchor="middle">留 Source 无占位</text>
+          <text data-detail="fine" x="583.2777777777778" y="275" class="t-security" font-size="8" text-anchor="middle">error</text>
         </g>
 
-        <g id="node-feeds" data-node-id="feeds" data-node-label="Feeds" tabindex="0" role="button" aria-label="聚焦Feeds，订阅、Digest 和用户决定, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="订阅、Digest 和用户决定" data-node-context="架构组件">
-          <title>Feeds · 订阅、Digest 和用户决定 · 架构组件</title>
-          <rect x="784" y="238" width="175" height="64" rx="8" class="c-mask"/>
-          <rect x="784" y="238" width="175" height="64" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(790 244) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+        <g id="node-orphaned" data-node-id="orphaned" data-node-label="孤立待恢复" tabindex="0" role="button" aria-label="聚焦孤立待恢复，Worker 异常退出, 生命周期状态" aria-pressed="false" data-node-kind="waiting" data-node-sublabel="Worker 异常退出" data-node-tag="recover" data-node-context="生命周期状态">
+          <title>孤立待恢复 · Worker 异常退出 · 生命周期状态 · recover</title>
+          <rect x="329.27777777777777" y="220" width="140" height="64" rx="8" class="c-mask"/>
+          <rect x="329.27777777777777" y="220" width="140" height="64" rx="8" class="c-cloud" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="waiting" class="semantic-sigil s-cloud" transform="translate(335.27777777777777 226) scale(0.6875)">
+            <path d="M4 2.5h8M4 13.5h8M5 3c0 2.8 2 3.2 3 5-1 1.8-3 2.2-3 5M11 3c0 2.8-2 3.2-3 5 1 1.8 3 2.2 3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="871.5" y="268" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Feeds</text>
-        <text data-detail="context" x="871.5" y="284" class="t-muted" font-size="9" text-anchor="middle">订阅、Digest 和用户决定</text>
+          <text data-node-label="" data-detail-anchor="" x="391.27777777777777" y="243" class="t-primary" font-size="12" font-weight="600" text-anchor="middle">孤立待恢复</text>
+          <text data-detail="context" x="399.27777777777777" y="260" class="t-muted" font-size="9" text-anchor="middle">Worker 异常退出</text>
+          <text data-detail="fine" x="399.27777777777777" y="275" class="t-cloud" font-size="8" text-anchor="middle">recover</text>
         </g>
 
-        <g id="node-sources" data-node-id="sources" data-node-label="Sources" tabindex="0" role="button" aria-label="聚焦Sources，身份查找、用途和成对写入, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="身份查找、用途和成对写入" data-node-context="架构组件">
-          <title>Sources · 身份查找、用途和成对写入 · 架构组件</title>
-          <rect x="427" y="430" width="170" height="64" rx="8" class="c-mask"/>
-          <rect x="427" y="430" width="170" height="64" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(433 436) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="512" y="460" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Sources</text>
-        <text data-detail="context" x="512" y="476" class="t-muted" font-size="9" text-anchor="middle">身份查找、用途和成对写入</text>
+        <!-- Transition labels -->
+        <g data-detail="context" data-edge-from="queued" data-edge-to="retrieving" data-edge-label="领取" data-edge-key="0" data-edge-id="t-claim">
+          <rect x="214" y="38" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="232" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">领取</text>
         </g>
-
-        <g id="node-artifacts" data-node-id="artifacts" data-node-label="Vault 笔记" tabindex="0" role="button" aria-label="聚焦Vault 笔记，领域内容和关系, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="领域内容和关系" data-node-context="架构组件">
-          <title>Vault 笔记 · 领域内容和关系 · 架构组件</title>
-          <rect x="70" y="430" width="166" height="64" rx="8" class="c-mask"/>
-          <rect x="70" y="430" width="166" height="64" rx="8" class="c-database" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(76 436) scale(0.6875)">
-            <ellipse cx="8" cy="4" rx="5" ry="2"/>
-            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="153" y="460" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Vault 笔记</text>
-        <text data-detail="context" x="153" y="476" class="t-muted" font-size="9" text-anchor="middle">领域内容和关系</text>
+        <g data-detail="context" data-edge-from="retrieving" data-edge-to="generating" data-edge-label="就绪" data-edge-key="1" data-edge-id="t-gen">
+          <rect x="440" y="38" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="458" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">就绪</text>
         </g>
-
-        <g id="node-foundation" data-node-id="foundation" data-node-label="Foundation" tabindex="0" role="button" aria-label="聚焦Foundation，路径、Contract 和原子写入, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="路径、Contract 和原子写入" data-node-context="架构组件">
-          <title>Foundation · 路径、Contract 和原子写入 · 架构组件</title>
-          <rect x="427" y="620" width="170" height="64" rx="8" class="c-mask"/>
-          <rect x="427" y="620" width="170" height="64" rx="8" class="c-backend" data-animate="node" style="--step:9" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(433 626) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" data-detail-anchor="" x="512" y="650" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Foundation</text>
-        <text data-detail="context" x="512" y="666" class="t-muted" font-size="9" text-anchor="middle">路径、Contract 和原子写入</text>
+        <g data-detail="context" data-edge-from="generating" data-edge-to="publishing" data-edge-label="产出" data-edge-key="2" data-edge-id="t-pub">
+          <rect x="666" y="38" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="684" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">产出</text>
         </g>
-
-        <!-- Connection labels -->
-        <g data-detail="context" data-edge-from="commands" data-edge-to="capture" data-edge-label="笔记命令" data-edge-key="0">
-          <rect x="195.8" y="143" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="220" y="153" class="t-edge-default" font-size="8" text-anchor="middle">笔记命令</text>
+        <g data-detail="context" data-edge-from="publishing" data-edge-to="indexing" data-edge-label="落盘" data-edge-key="3" data-edge-id="t-idx">
+          <rect x="878" y="38" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="896" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">落盘</text>
         </g>
-        <g data-detail="context" data-edge-from="commands" data-edge-to="importer" data-edge-label="导入命令" data-edge-key="1">
-          <rect x="457.6" y="164" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="481.8" y="174" class="t-edge-emphasis" font-size="8" text-anchor="middle">导入命令</text>
+        <g data-detail="context" data-edge-from="indexing" data-edge-to="completed" data-edge-label="完成" data-edge-key="4" data-edge-id="t-done">
+          <rect x="1090" y="38" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="1108" y="49.5" class="t-edge-emphasis" font-size="10" text-anchor="middle">完成</text>
         </g>
-        <g data-detail="context" data-edge-from="commands" data-edge-to="feeds" data-edge-label="订阅和决定" data-edge-key="2">
-          <rect x="842.5" y="135" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="871.5" y="145" class="t-edge-default" font-size="8" text-anchor="middle">订阅和决定</text>
+        <g data-detail="context" data-edge-from="queued" data-edge-to="cancelled" data-edge-label="取消" data-edge-key="5" data-edge-id="t-cancel-q">
+          <rect x="269.3" y="153" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="287.3" y="164.5" class="t-edge-security" font-size="10" text-anchor="middle">取消</text>
         </g>
-        <g data-detail="context" data-edge-from="capture" data-edge-to="artifacts" data-edge-label="保存笔记" data-edge-key="3">
-          <rect x="98.60000000000001" y="359" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="122.80000000000001" y="369" class="t-edge-default" font-size="8" text-anchor="middle">保存笔记</text>
+        <g data-detail="context" data-edge-from="retrieving" data-edge-to="failed" data-edge-label="超时/错" data-edge-key="8" data-edge-id="t-fail-r">
+          <rect x="567.3" y="165" width="54" height="16" rx="4" class="c-mask"/>
+          <text x="594.3" y="176.5" class="t-muted" font-size="10" text-anchor="middle">超时/错</text>
         </g>
-        <g data-detail="context" data-edge-from="capture" data-edge-to="sources" data-edge-label="发布网页" data-edge-key="4">
-          <rect x="378.8" y="346" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="403" y="356" class="t-edge-default" font-size="8" text-anchor="middle">发布网页</text>
+        <g data-detail="context" data-edge-from="publishing" data-edge-to="failed" data-edge-label="校验错" data-edge-key="10" data-edge-id="t-fail-p">
+          <rect x="637.3" y="165" width="48" height="16" rx="4" class="c-mask"/>
+          <text x="661.3" y="176.5" class="t-muted" font-size="10" text-anchor="middle">校验错</text>
         </g>
-        <g data-detail="context" data-edge-from="importer" data-edge-to="sources" data-edge-label="发布文件" data-edge-key="5">
-          <rect x="457.6" y="359" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="481.8" y="369" class="t-edge-emphasis" font-size="8" text-anchor="middle">发布文件</text>
+        <g data-detail="context" data-edge-from="generating" data-edge-to="orphaned" data-edge-label="中断" data-edge-key="11" data-edge-id="t-orphan">
+          <rect x="453.3" y="183" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="471.3" y="194.5" class="t-edge-dashed" font-size="10" text-anchor="middle">中断</text>
         </g>
-        <g data-detail="context" data-edge-from="feeds" data-edge-to="sources" data-edge-label="保留条目" data-edge-key="6">
-          <rect x="674.3" y="426" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="698.5" y="436" class="t-edge-default" font-size="8" text-anchor="middle">保留条目</text>
+        <g data-detail="context" data-edge-from="orphaned" data-edge-to="queued" data-edge-label="重启恢复" data-edge-key="12" data-edge-id="t-reconcile">
+          <rect x="285.3" y="175" width="60" height="16" rx="4" class="c-mask"/>
+          <text x="315.3" y="186.5" class="t-edge-dashed" font-size="10" text-anchor="middle">重启恢复</text>
         </g>
-        <g data-detail="context" data-edge-from="sources" data-edge-to="artifacts" data-edge-label="资料和正文" data-edge-key="7">
-          <rect x="302.5" y="450.05" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="331.5" y="460.05" class="t-edge-emphasis" font-size="8" text-anchor="middle">资料和正文</text>
+        <g data-detail="context" data-edge-from="failed" data-edge-to="queued" data-edge-label="重试" data-edge-key="13" data-edge-id="t-retry-f">
+          <rect x="493.29999999999995" y="174" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="511.29999999999995" y="185.5" class="t-muted" font-size="10" text-anchor="middle">重试</text>
         </g>
-        <g data-detail="context" data-edge-from="sources" data-edge-to="foundation" data-edge-label="校验和写入" data-edge-key="8">
-          <rect x="448" y="550" width="58" height="14" rx="3" class="c-mask"/>
-          <text x="477" y="560" class="t-edge-default" font-size="8" text-anchor="middle">校验和写入</text>
+        <g data-detail="context" data-edge-from="cancelled" data-edge-to="queued" data-edge-label="重试" data-edge-key="14" data-edge-id="t-retry-c">
+          <rect x="125.30000000000001" y="183" width="36" height="16" rx="4" class="c-mask"/>
+          <text x="143.3" y="194.5" class="t-muted" font-size="10" text-anchor="middle">重试</text>
         </g>
-
-        <!-- Boundary labels (foreground masks keep routes out of titles) -->
-
 
         <!-- Legend -->
         <g data-legend="" data-legend-bridge="">
-          <text x="40" y="716" class="t-primary" font-size="12" font-weight="650">图例</text>
-          <g data-legend-semantic-kind="backend" data-legend-kind="backend" data-legend-label="后端" data-legend-x="40" data-legend-baseline="736" data-legend-width="68">
-            <rect x="40" y="727" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="62" y="736" class="t-muted" font-size="10" font-weight="500">后端</text>
+          <text x="40" y="310" class="t-primary" font-size="12" font-weight="650">图例</text>
+          <g data-legend-semantic-kind="start" data-legend-kind="start" data-legend-label="起点" data-legend-x="40" data-legend-baseline="330" data-legend-width="80">
+            <circle cx="44.5" cy="326.5" r="4.5" style="fill: var(--arrow-emphasis)"/><path d="M 49 326.5 L 58 326.5" class="a-emphasis" stroke-width="1.4"/><path d="M 57 323 L 64 326.5 L 57 330 Z" style="fill: var(--arrow-emphasis)"/>
+            <text x="74" y="330" class="t-muted" font-size="10" font-weight="500">起点</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="数据库" data-legend-x="130" data-legend-baseline="736" data-legend-width="81">
-            <rect x="130" y="727" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="152" y="736" class="t-muted" font-size="10" font-weight="500">数据库</text>
+          <g data-legend-semantic-kind="active" data-legend-kind="active" data-legend-label="进行中" data-legend-x="142" data-legend-baseline="330" data-legend-width="81">
+            <rect x="142" y="322" width="14" height="9" rx="2" class="c-frontend" stroke-width="1"/>
+            <text x="164" y="330" class="t-muted" font-size="10" font-weight="500">进行中</text>
+          </g>
+          <g data-legend-semantic-kind="waiting" data-legend-kind="waiting" data-legend-label="等待" data-legend-x="245" data-legend-baseline="330" data-legend-width="68">
+            <rect x="245" y="322" width="14" height="9" rx="2" class="c-cloud" stroke-width="1"/>
+            <text x="267" y="330" class="t-muted" font-size="10" font-weight="500">等待</text>
+          </g>
+          <g data-legend-semantic-kind="decision" data-legend-kind="decision" data-legend-label="决策" data-legend-x="335" data-legend-baseline="330" data-legend-width="68">
+            <rect x="335" y="322" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
+            <text x="357" y="330" class="t-muted" font-size="10" font-weight="500">决策</text>
+          </g>
+          <g data-legend-semantic-kind="success" data-legend-kind="success" data-legend-label="成功" data-legend-x="425" data-legend-baseline="330" data-legend-width="68">
+            <rect x="425" y="322" width="14" height="9" rx="2" class="c-backend" stroke-width="1"/>
+            <text x="447" y="330" class="t-muted" font-size="10" font-weight="500">成功</text>
+          </g>
+          <g data-legend-semantic-kind="failure" data-legend-kind="failure" data-legend-label="失败 / 退出" data-legend-x="515" data-legend-baseline="330" data-legend-width="112">
+            <rect x="515" y="322" width="14" height="9" rx="2" class="c-security" stroke-width="1"/>
+            <text x="537" y="330" class="t-muted" font-size="10" font-weight="500">失败 / 退出</text>
+          </g>
+          <g data-legend-semantic-kind="neutral" data-legend-kind="neutral" data-legend-label="中性状态" data-legend-x="649" data-legend-baseline="330" data-legend-width="93">
+            <rect x="649" y="322" width="14" height="9" rx="2" class="c-external" stroke-width="1"/>
+            <text x="671" y="330" class="t-muted" font-size="10" font-weight="500">中性状态</text>
+          </g>
+          <g data-legend-semantic-kind="final" data-legend-x="764" data-legend-baseline="330" data-legend-width="49">
+            <rect x="764" y="322" width="14" height="9" rx="2" class="c-external" stroke-width="1"/><rect x="766.5" y="324.5" width="9" height="4" rx="1" class="c-external" style="fill: none" stroke-width="0.8"/>
+            <text x="788" y="330" class="t-muted" font-size="10" font-weight="500">终态</text>
           </g>
         </g>
       </svg>
@@ -5601,34 +5668,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="cards">
       <div class="card">
         <div class="card-header">
-          <div class="card-dot emerald"></div>
-          <h3>资料身份</h3>
-        </div>
-        <ul>
-          <li>导入和订阅统一通过 Sources 发布。哈希与规范 URL 决定资料身份，用户的课程和项目选择以用途保留。</li>
-          <li>Capture 成功写入长期目标后从 Inbox 移除。网页剪藏先发布资料与正文。</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
           <div class="card-dot cyan"></div>
-          <h3>检索和投影</h3>
+          <h3>心跳、阶段与取消边界</h3>
         </div>
         <ul>
-          <li>检索模块用显式路径、FTS5、可选向量和链接扩展定位候选，ContextReader 回读真实 Markdown。普通界面直接用 Vault API 生成领域视图。</li>
-          <li>内嵌 Tasks 写回源任务文件，Engine 读取导出的配置生成有限的任务投影。Apex 工作台清单独立。</li>
+          <li>心跳仅证明 Worker 存活，Operation Record 的 stage 与 stage_detail 才代表真实步骤；日志落盘于 State/logs/semantic-worker-YYYYMMDD.log。</li>
+          <li>queued / retrieving / generating 均可通过 /cancel 终止子进程；一旦进入 publishing 或 indexing 即拒绝取消，防止产出半成品。</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-dot amber"></div>
-          <h3>入口、权限与执行记录</h3>
+          <div class="card-dot emerald"></div>
+          <h3>原子发布与幂等恢复</h3>
         </div>
         <ul>
-          <li>终端和计划任务直接调用 CLI。本地 API 只监听回环，使用 Bearer token。Dashboard 配置 Vault fingerprint 后，在写入前核对身份并随请求发送。</li>
-          <li>语义操作和转换由各自 Store 持久化 JSON。SQLite 查询目录可从记录重建。Vault 回执是显示投影。</li>
+          <li>后台只替换目标允许的 ai:auto 区域，保留人工区与未知字段；无人值守生成的 Wiki 标注 generated，Study Guide 不因此被标为高风险。</li>
+          <li>重启前 reconcile_pending 会回收前任 Worker 遗留的孤立记录并核对 SQLite 目录；失败不建占位笔记，支持按原参数重试。</li>
         </ul>
       </div>
     </div>

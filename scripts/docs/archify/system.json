@@ -2,74 +2,243 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "OKF Workspace · 系统总览",
+    "title": "OKF Workspace · 系统全景与信任边界",
     "locale": "zh-CN",
     "output": "docs/architecture/visualizations/system.html",
     "quality_profile": "showcase",
-    "repository": { "url": "https://github.com/Susurrium/okf-workspace.git", "revision": "8b0e2915bff5e8274da57de49c15445e73c10487", "link_mode": "local-only" }
+    "repository": {
+      "url": "https://github.com/Susurrium/okf-workspace.git",
+      "revision": "a03d4946a154279c00f356cd0b61ed3ea47d4e55",
+      "link_mode": "local-only"
+    },
+    "views": [
+      {
+        "id": "direct-writing",
+        "label": "原生写作与工作台",
+        "focus": ["author", "native-editor", "workbench", "notes", "replica"],
+        "note": "原生编辑与简单人工操作直接读写 Vault，不依赖 Engine API，经 LiveSync 同步。"
+      },
+      {
+        "id": "engine-boundary",
+        "label": "Engine 写入与安全边界",
+        "focus": ["workbench", "terminal", "domain", "notes", "runtime-state"],
+        "note": "回环 API 校验 Bearer token 与 Vault fingerprint；运行态与索引留在本机 State。"
+      },
+      {
+        "id": "ai-collaboration",
+        "label": "AI 会话与后台生成",
+        "focus": ["author", "workbench", "conversation", "provider", "domain", "notes"],
+        "note": "Claudian 独立使用所选 Provider；Dashboard Bridge 固定交接 Codex，后台由 Engine Worker 发布。"
+      },
+      {
+        "id": "external-intake",
+        "label": "外部接入与多端同步",
+        "focus": ["clipper", "notes", "domain", "replica", "external-services"],
+        "note": "Web Clipper 直写 Capture；外部解析服务与 Feed 生产者仅由 Engine 按协议调用。"
+      }
+    ]
   },
   "components": [
-    { "id": "author", "type": "external", "icon": "person", "label": "用户", "sublabel": "编辑和明确决定用途", "pos": [40, 250], "size": [135, 64], "sources": [
-      { "path": "docs/USER-GUIDE.md", "line": 102, "end_line": 125, "label": "原生笔记编辑" },
-      { "path": "claudian/src/main.ts", "line": 161, "end_line": 172, "label": "独立打开 Claudian" }
-    ] },
-    { "id": "native-editor", "type": "frontend", "label": "Obsidian 原生编辑器", "sublabel": "直接创建、打开和编辑文件", "pos": [260, 45], "size": [172, 64], "sources": [
-      { "path": "docs/USER-GUIDE.md", "line": 102, "end_line": 125, "label": "在真实笔记中编辑" },
-      { "path": "dashboard/src/plugin/main.ts", "line": 2347, "end_line": 2369, "label": "Dashboard 观察已变更文件" }
-    ] },
-    { "id": "workbench", "type": "frontend", "label": "Obsidian 工作台", "sublabel": "Dashboard · Apex · Tasks", "pos": [260, 250], "size": [172, 64], "sources": [
-      { "path": "dashboard/src/plugin/main.ts", "line": 230, "end_line": 282, "label": "Apex 宿主与编辑适配" },
-      { "path": "dashboard/src/plugin/vault-dashboard.ts", "line": 499, "end_line": 518, "label": "读取 Vault 笔记" },
-      { "path": "dashboard/src/plugin/main.ts", "line": 2619, "end_line": 2633, "label": "内嵌 Tasks" }
-    ] },
-    { "id": "domain", "type": "backend", "label": "Engine 领域操作", "sublabel": "本地 API 与共享工作流", "pos": [550, 250], "size": [172, 64], "sources": [
-      { "path": "engine/pyproject.toml", "line": 37, "end_line": 39, "label": "命令入口" },
-      { "path": "engine/src/okf_workspace/api/app.py", "line": 383, "end_line": 452, "label": "后台执行者" },
-      { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 219, "end_line": 275, "label": "写入 Source 和正文" }
-    ] },
-    { "id": "notes", "type": "database", "label": "工作 Vault", "sublabel": "Markdown、YAML 和原件", "pos": [550, 45], "size": [172, 64], "sources": [
-      { "path": "engine/workspace/vault/system/contracts/README.md", "line": 8, "end_line": 21, "label": "笔记与执行状态边界" },
-      { "path": "dashboard/src/imports/synced-intake.ts", "line": 56, "end_line": 80, "label": "保存完整原件" }
-    ] },
-    { "id": "runtime-state", "type": "database", "label": "Engine State", "sublabel": "凭据、队列、缓存和索引", "pos": [850, 250], "size": [178, 64], "sources": [
-      { "path": "engine/src/okf_workspace/config.py", "line": 18, "end_line": 54, "label": "独立 State 和索引路径" },
-      { "path": "engine/src/okf_workspace/semantic/store.py", "line": 41, "end_line": 55, "label": "持久 JSON 任务记录" }
-    ] },
-    { "id": "replica", "type": "cloud", "label": "LiveSync", "sublabel": "跨设备同步 Vault 文件", "pos": [850, 45], "size": [178, 64], "sources": [
-      { "path": "docs/DEPLOYMENT.md", "line": 160, "end_line": 172, "label": "同步内容与排除范围" },
-      { "path": "deploy/server/compose.yml", "line": 1, "end_line": 35, "label": "Caddy 与 CouchDB" }
-    ] },
-    { "id": "conversation", "type": "frontend", "label": "Claudian", "sublabel": "会话、附件和权限模式", "pos": [260, 455], "size": [172, 64], "sources": [
-      { "path": "claudian/src/main.ts", "line": 161, "end_line": 172, "label": "Obsidian 功能区和命令" },
-      { "path": "claudian/src/integrations/okf/OkfBridge.ts", "line": 57, "end_line": 80, "label": "OKF 交接协议" },
-      { "path": "claudian/src/core/bootstrap/storagePaths.ts", "line": 3, "end_line": 19, "label": "Vault 内会话元数据" }
-    ] },
-    { "id": "provider", "type": "external", "label": "所选 Provider", "sublabel": "Codex 通过 App Server", "pos": [550, 455], "size": [172, 64], "sources": [
-      { "path": "claudian/src/providers/codex/execution/CodexExecutionSession.ts", "line": 1173, "end_line": 1195, "label": "启动 Provider 会话" },
-      { "path": "claudian/src/providers/codex/history/CodexHistoryPathResolver.ts", "line": 23, "end_line": 31, "label": "原生会话目录" }
-    ] },
-    { "id": "terminal", "type": "backend", "label": "终端与计划任务", "sublabel": "直接运行 okf CLI", "pos": [850, 455], "size": [178, 64], "sources": [
-      { "path": "engine/src/okf_workspace/cli.py", "line": 478, "end_line": 536, "label": "CLI 命令直接分派" },
-      { "path": "deploy/windows/maintenance.ps1", "line": 7, "end_line": 18, "label": "计划任务直接调用 CLI" }
-    ] }
+    {
+      "id": "author",
+      "type": "external",
+      "icon": "person",
+      "label": "用户",
+      "sublabel": "编辑、审批与价值判断",
+      "pos": [40, 336],
+      "size": [156, 66],
+      "sources": [
+        { "path": "docs/USER-GUIDE.md", "line": 102, "end_line": 125, "label": "原生笔记编辑" },
+        { "path": "claudian/src/main.ts", "line": 161, "end_line": 172, "label": "独立打开 Claudian" }
+      ]
+    },
+    {
+      "id": "native-editor",
+      "type": "frontend",
+      "label": "Obsidian 原生编辑器",
+      "sublabel": "直接创建、阅读和编辑",
+      "pos": [296, 176],
+      "size": [196, 66],
+      "sources": [
+        { "path": "docs/USER-GUIDE.md", "line": 102, "end_line": 125, "label": "真实 Markdown 编辑" },
+        { "path": "dashboard/src/plugin/main.ts", "line": 2347, "end_line": 2369, "label": "Dashboard 观察文件变更" }
+      ]
+    },
+    {
+      "id": "workbench",
+      "type": "frontend",
+      "label": "Dashboard 统一工作台",
+      "sublabel": "OKF · Apex · Tasks",
+      "pos": [296, 336],
+      "size": [196, 66],
+      "sources": [
+        { "path": "dashboard/src/plugin/main.ts", "line": 230, "end_line": 282, "label": "Apex 宿主与编辑适配" },
+        { "path": "dashboard/src/plugin/vault-dashboard.ts", "line": 499, "end_line": 518, "label": "读取 Vault 领域视图" },
+        { "path": "dashboard/src/plugin/main.ts", "line": 2619, "end_line": 2633, "label": "内嵌 Tasks 运行时" }
+      ]
+    },
+    {
+      "id": "conversation",
+      "type": "frontend",
+      "label": "Claudian 助手",
+      "sublabel": "会话、附件与权限模式",
+      "pos": [296, 496],
+      "size": [196, 66],
+      "sources": [
+        { "path": "claudian/src/main.ts", "line": 161, "end_line": 172, "label": "功能区与命令入口" },
+        { "path": "claudian/src/integrations/okf/OkfBridge.ts", "line": 57, "end_line": 80, "label": "okfBridge v1 交接" },
+        { "path": "claudian/src/core/bootstrap/storagePaths.ts", "line": 3, "end_line": 19, "label": "Vault 内会话元数据" }
+      ]
+    },
+    {
+      "id": "provider",
+      "type": "external",
+      "label": "所选 AI Provider",
+      "sublabel": "Bridge 固定走 Codex",
+      "pos": [296, 650],
+      "size": [196, 66],
+      "sources": [
+        { "path": "claudian/src/providers/codex/execution/CodexExecutionSession.ts", "line": 1173, "end_line": 1195, "label": "Codex App Server 会话" },
+        { "path": "claudian/src/providers/defaultProviderConfigs.ts", "line": 1, "end_line": 16, "label": "多 Provider 注册" }
+      ]
+    },
+    {
+      "id": "clipper",
+      "type": "external",
+      "label": "Web Clipper",
+      "sublabel": "浏览器剪藏模板（无 AI）",
+      "pos": [616, 40],
+      "size": [196, 62],
+      "sources": [
+        { "path": "docs/INTERFACES.md", "line": 402, "end_line": 413, "label": "Web Capture 输入契约" }
+      ]
+    },
+    {
+      "id": "notes",
+      "type": "database",
+      "label": "工作 Vault（同步域）",
+      "sublabel": "Markdown、原件与 Kit",
+      "pos": [616, 176],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/workspace/vault/system/contracts/README.md", "line": 8, "end_line": 21, "label": "Contracts 权威边界" },
+        { "path": "dashboard/src/imports/synced-intake.ts", "line": 56, "end_line": 80, "label": "Vault 原件归档" }
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "backend",
+      "label": "Engine 领域引擎",
+      "sublabel": "回环 API 与后台 Worker",
+      "pos": [616, 336],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/server.py", "line": 70, "end_line": 92, "label": "回环监听与宿主管道" },
+        { "path": "engine/src/okf_workspace/api/auth.py", "line": 10, "end_line": 26, "label": "Bearer token 存储" },
+        { "path": "engine/src/okf_workspace/api/app.py", "line": 383, "end_line": 452, "label": "API 与后台 Worker" }
+      ]
+    },
+    {
+      "id": "runtime-state",
+      "type": "database",
+      "label": "本机 State（不同步）",
+      "sublabel": "凭据、队列、缓存与索引",
+      "pos": [616, 496],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/config.py", "line": 18, "end_line": 54, "label": "独立 State 与索引路径" },
+        { "path": "engine/src/okf_workspace/state_index.py", "line": 27, "end_line": 60, "label": "可重建 SQLite 查询目录" }
+      ]
+    },
+    {
+      "id": "replica",
+      "type": "cloud",
+      "label": "LiveSync 同步端",
+      "sublabel": "Caddy + CouchDB 多端复制",
+      "pos": [944, 176],
+      "size": [196, 66],
+      "sources": [
+        { "path": "docs/DEPLOYMENT.md", "line": 160, "end_line": 172, "label": "同步范围与排除项" },
+        { "path": "deploy/server/compose.yml", "line": 1, "end_line": 35, "label": "Caddy 与 CouchDB 编排" }
+      ]
+    },
+    {
+      "id": "external-services",
+      "type": "cloud",
+      "label": "外部解析与 Feed",
+      "sublabel": "MinerU · MarkItDown · SSH",
+      "pos": [944, 336],
+      "size": [196, 66],
+      "sources": [
+        { "path": "docs/DEPLOYMENT.md", "line": 104, "end_line": 120, "label": "转换服务能力矩阵" },
+        { "path": "engine/src/okf_workspace/feeds/remote.py", "line": 384, "end_line": 440, "label": "forced-command SSH" }
+      ]
+    },
+    {
+      "id": "terminal",
+      "type": "backend",
+      "label": "终端与计划任务",
+      "sublabel": "直接调用 okf CLI",
+      "pos": [944, 496],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/cli.py", "line": 478, "end_line": 536, "label": "CLI 直接分派领域实现" },
+        { "path": "deploy/windows/maintenance.ps1", "line": 7, "end_line": 18, "label": "计划任务调用 CLI" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Obsidian 进程内",
+      "wraps": ["native-editor", "workbench", "conversation"],
+      "pad": 20
+    },
+    {
+      "kind": "security-group",
+      "label": "本机 Engine 与非同步 State",
+      "wraps": ["domain", "runtime-state"],
+      "pad": 20
+    },
+    {
+      "kind": "region",
+      "label": "远端同步与外部服务",
+      "wraps": ["replica", "external-services"],
+      "pad": 20
+    }
   ],
   "connections": [
     { "from": "author", "to": "native-editor", "label": "直接书写", "variant": "emphasis" },
-    { "from": "native-editor", "to": "notes", "label": "读写文件", "variant": "emphasis" },
     { "from": "author", "to": "workbench", "label": "打开工作台" },
     { "from": "author", "to": "conversation", "label": "直接开会话", "variant": "emphasis" },
-    { "from": "workbench", "to": "domain", "label": "本地命令", "variant": "emphasis" },
+    { "from": "clipper", "to": "notes", "label": "写 Web Capture" },
+    { "from": "native-editor", "to": "notes", "label": "直接读写", "variant": "emphasis" },
     { "from": "workbench", "to": "notes", "label": "Vault API" },
+    { "from": "workbench", "to": "domain", "label": "Bearer + 指纹", "variant": "security" },
+    { "from": "workbench", "to": "conversation", "label": "Bridge v1" },
+    { "from": "conversation", "to": "provider", "label": "启动或恢复", "variant": "emphasis" },
     { "from": "domain", "to": "notes", "label": "校验并发布", "variant": "emphasis" },
-    { "from": "domain", "to": "runtime-state", "label": "记录执行" },
-    { "from": "notes", "to": "replica", "label": "完整文件", "variant": "dashed" },
-    { "from": "workbench", "to": "conversation", "label": "可选交接" },
-    { "from": "conversation", "to": "provider", "label": "启动或恢复会话" },
+    { "from": "domain", "to": "runtime-state", "label": "队列、索引与缓存" },
+    { "from": "domain", "to": "external-services", "label": "解析与订阅拉取", "variant": "dashed" },
+    { "from": "notes", "to": "replica", "label": "双向同步", "variant": "dashed" },
     { "from": "terminal", "to": "domain", "label": "调用领域实现" }
   ],
   "cards": [
-    { "dot": "emerald", "title": "彼此独立的人工入口", "items": ["直接书写包括日记、课堂笔记、项目日志、知识笔记和普通任务。已有文件可直接从 Obsidian 文件树、链接和编辑器打开。", "Claudian 有自己的功能区按钮和命令。Dashboard 的 Bridge 是携带任务和上下文的另一入口，交接固定选择 Codex。"] },
-    { "dot": "cyan", "title": "执行与保存", "items": ["Dashboard 可通过本地 API 调用领域操作。用户终端及计划任务通过 okf CLI 直接执行相应入口。Vault 保存长期内容，Engine State 保存执行数据。", "LiveSync 双向同步所配置的 Vault 文件。各设备直接打开本地副本。"] },
-    { "dot": "amber", "title": "阅读范围", "items": ["查看器按源码描述可用能力。外部服务、已启用插件、同步范围和运行状态由目标环境配置决定。"] }
+    {
+      "dot": "emerald",
+      "title": "权威与边界铁律",
+      "items": [
+        "Vault Markdown/YAML 与原件是长期语义权威；State 仅存可隔离或可重建的运行态、索引与凭据，绝不经 LiveSync 同步。",
+        "Dashboard 仅做简单人工等价编辑并携带 Vault fingerprint 写入；跨资料发布、转换与后台语义操作统一由 Engine 执行。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "人类主权与环境范围",
+      "items": [
+        "兴趣、长期价值、项目类别与学习完成（studied_at）均由用户显式确认，AI 不得自动推断。",
+        "图示基于源码描述可用能力；实际启用的转换服务、计划任务与 OKF/OKF-Test 隔离由目标部署配置决定。"
+      ]
+    }
   ]
 }

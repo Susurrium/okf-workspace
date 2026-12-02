@@ -9,21 +9,27 @@
     :root {
       color-scheme: light dark;
       --paper: #f7f8f6;
+      --surface: #eef2ee;
       --ink: #17251f;
       --muted: #4b5c54;
       --rule: #ced8d0;
       --active: #dcece1;
       --accent: #007046;
+      --pill-bg: #e7efe9;
+      --pill-hover: #d5e6da;
       font-family: system-ui, "Microsoft YaHei", sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --paper: #171e1a;
+        --surface: #1d2621;
         --ink: #eff8f2;
         --muted: #bdccc2;
         --rule: #35443a;
         --active: #294737;
         --accent: #8dd7ab;
+        --pill-bg: #23332a;
+        --pill-hover: #2d4437;
       }
     }
     * { box-sizing: border-box; }
@@ -40,37 +46,131 @@
       color: var(--ink);
     }
     a { color: inherit; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-    header { flex: none; border-bottom: 1px solid var(--rule); }
-    .masthead, nav {
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    header { flex: none; border-bottom: 1px solid var(--rule); background: var(--paper); }
+    .masthead, nav, .guidebar-inner {
       max-width: 96rem;
       margin-inline: auto;
-      padding-inline: clamp(.75rem, 3vw, 2.4rem);
+      padding-inline: clamp(.75rem, 2.5vw, 2rem);
     }
     .masthead {
-      min-height: 3.55rem;
+      min-height: 2.95rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: .2rem 1rem;
-      padding-block: .55rem;
+      gap: .35rem 1rem;
+      padding-block: .4rem;
     }
-    h1 { margin: 0; font-size: clamp(1rem, 2vw, 1.26rem); font-weight: 700; }
-    .tools { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--muted); font-size: .8rem; }
-    .tools a { padding-block: .2rem; text-underline-offset: .19em; }
-    nav { display: flex; gap: .3rem; overflow-x: auto; padding-block: 0 .35rem; }
+    h1 { margin: 0; font-size: clamp(.95rem, 1.8vw, 1.15rem); font-weight: 700; letter-spacing: -.01em; }
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .3rem .75rem;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .tools a, .tool-btn {
+      padding: .22rem .45rem;
+      border-radius: .3rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .tools a:hover, .tool-btn:hover { background: var(--surface); color: var(--ink); }
+    .pager { display: inline-flex; align-items: center; gap: .2rem; }
+    .tool-btn[disabled] { opacity: .4; cursor: default; pointer-events: none; }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: .25rem;
+      overflow-x: auto;
+      padding-block: 0 .4rem;
+    }
+    .nav-group {
+      flex: none;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: .2rem .42rem;
+      border-radius: .28rem;
+      background: var(--surface);
+      margin-inline-end: .15rem;
+      user-select: none;
+    }
+    .nav-sep {
+      flex: none;
+      width: 1px;
+      height: 1.15rem;
+      background: var(--rule);
+      margin-inline: .4rem;
+    }
     nav a {
       flex: none;
       border-radius: .35rem;
-      padding: .45rem .72rem;
+      padding: .38rem .66rem;
       text-decoration: none;
       white-space: nowrap;
       color: var(--muted);
-      font-size: .84rem;
+      font-size: .82rem;
     }
     nav a:hover, nav a[aria-current="page"] { background: var(--active); color: var(--ink); }
     nav a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 -2px var(--accent); }
+    .guidebar {
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+    }
+    .guidebar[hidden] { display: none; }
+    .guidebar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .4rem 1rem;
+      padding-block: .42rem;
+      font-size: .79rem;
+    }
+    .guide-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .35rem .55rem;
+      min-width: 0;
+      color: var(--muted);
+    }
+    .guide-badge {
+      flex: none;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .guide-summary { color: var(--ink); }
+    .guide-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .35rem;
+    }
+    .guide-links-label { color: var(--muted); font-size: .74rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .2rem;
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .75rem;
+      white-space: nowrap;
+      border: 1px solid var(--rule);
+    }
+    .pill:hover { background: var(--pill-hover); border-color: var(--accent); }
     main { flex: 1; min-height: 0; }
     iframe { display: block; width: 100%; height: 100%; border: 0; }
     .skip {
@@ -91,38 +191,110 @@
     <div class="masthead">
       <h1>OKF Workspace · 架构与信息流</h1>
       <div class="tools">
-        <a href="../README.md">架构说明</a>
-        <a id="standalone" href="system.html" target="_blank" rel="noopener">独立打开当前图 ↗</a>
+        <span class="pager">
+          <button id="prev-btn" class="tool-btn" type="button" title="上一张 (Alt+←)">← 上一张</button>
+          <button id="next-btn" class="tool-btn" type="button" title="下一张 (Alt+→)">下一张 →</button>
+        </span>
+        <button id="guide-toggle" class="tool-btn" type="button" aria-expanded="true" aria-controls="guidebar">收起导读</button>
+        <a id="doc-link" href="../README.md#system-overview">架构说明</a>
+        <a id="standalone" href="system.html" target="_blank" rel="noopener">独立打开 ↗</a>
       </div>
     </div>
     <nav aria-label="架构图">
-      <a href="system.html" data-diagram="system" aria-current="page">系统总览</a>
-      <a href="writing.html" data-diagram="writing">直接写作与任务</a>
-      <a href="information.html" data-diagram="information">信息流与复用</a>
-      <a href="intake.html" data-diagram="intake">文件导入</a>
-      <a href="feeds.html" data-diagram="feeds">订阅与保留</a>
-      <a href="ai.html" data-diagram="ai">AI 执行</a>
-      <a href="modules.html" data-diagram="modules">模块与写入</a>
-      <a href="deployment.html" data-diagram="deployment">部署与同步</a>
+      <span class="nav-group">宏观</span>
+      <a href="system.html" data-diagram="system" data-group="macro" aria-current="page">系统全景</a>
+      <a href="components.html" data-diagram="components" data-group="macro">组件与模块</a>
+      <a href="information.html" data-diagram="information" data-group="macro">信息流与契约</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <span class="nav-group">聚焦</span>
+      <a href="intake.html" data-diagram="intake" data-group="focus">文件导入</a>
+      <a href="feeds.html" data-diagram="feeds" data-group="focus">订阅管理</a>
+      <a href="ai-bridge.html" data-diagram="ai-bridge" data-group="focus">AI 交接</a>
+      <a href="semantic-lifecycle.html" data-diagram="semantic-lifecycle" data-group="focus">语义状态机</a>
+      <a href="deployment.html" data-diagram="deployment" data-group="focus">部署灾备</a>
     </nav>
+    <div id="guidebar" class="guidebar" aria-label="当前图导读与关联跳转">
+      <div class="guidebar-inner">
+        <div class="guide-text">
+          <span id="guide-badge" class="guide-badge">宏观全景 · 1/8</span>
+          <span id="guide-summary" class="guide-summary"></span>
+        </div>
+        <div id="guide-links" class="guide-links"></div>
+      </div>
+    </div>
   </header>
   <main aria-label="当前架构图">
-    <iframe id="diagram" src="system.html" title="系统总览"></iframe>
+    <iframe id="diagram" src="system.html" title="系统全景"></iframe>
   </main>
   <script>
+    const META = {"system": {"group": "macro", "index": 1, "total": 8, "label": "系统全景", "summary": "总览多入口、Obsidian/Engine 进程边界、Vault 同步域与本机非同步 State 的信任划分。", "docAnchor": "system-overview", "related": [["components", "深入：组件与模块 →"], ["information", "深入：信息流与契约 →"], ["deployment", "查看：部署与灾备 →"]], "prev": null, "next": "components"}, "components": {"group": "macro", "index": 2, "total": 8, "label": "组件与模块", "summary": "展示 Dashboard（Apex+Tasks）、Claudian 隔离层与 Engine 全模块（含 Sources 与 Retrieval 底座）的职责边界。", "docAnchor": "module-boundaries", "related": [["system", "回看：系统全景"], ["information", "下游：信息流与契约 →"], ["ai-bridge", "聚焦：AI 交接时序 →"]], "prev": "system", "next": "information"}, "information": {"group": "macro", "index": 3, "total": 8, "label": "信息流与契约", "summary": "追踪笔记、Capture、原件与 Feed 如何经人工决策落入 Vault 长期内容、State 运行态及检索回读。", "docAnchor": "data-ownership", "related": [["intake", "聚焦：文件导入与转换 →"], ["feeds", "聚焦：订阅与源管理 →"], ["semantic-lifecycle", "聚焦：语义状态机 →"]], "prev": "components", "next": "intake"}, "intake": {"group": "focus", "index": 4, "total": 8, "label": "文件导入", "summary": "展开跨端原件归档、v5 申请同步核验、5 路格式转换、QC 门禁重试与 State/Vault 双持久化回执。", "docAnchor": "文件导入与多引擎转换", "related": [["information", "上游：信息流与契约"], ["semantic-lifecycle", "后续：语义状态机 →"], ["deployment", "关联：外部解析部署 →"]], "prev": "information", "next": "feeds"}, "feeds": {"group": "focus", "index": 5, "total": 8, "label": "订阅管理", "summary": "刻画双 forced-command SSH 安全边界、四流与独立游标路由、惰性 Digest 及五态人工决策。", "docAnchor": "订阅读取保留与源管理", "related": [["information", "上游：信息流与契约"], ["semantic-lifecycle", "后续：语义状态机 →"], ["deployment", "关联：计划任务与部署 →"]], "prev": "intake", "next": "ai-bridge"}, "ai-bridge": {"group": "focus", "index": 6, "total": 8, "label": "AI 交接", "summary": "对比 Dashboard 经 okfBridge v1 固定交接 Codex 的审批时序，以及 Engine 显式 AI 接口的受控写区保护。", "docAnchor": "claudian-接入", "related": [["components", "底座：组件隔离边界"], ["semantic-lifecycle", "对比：后台语义状态机 →"]], "prev": "feeds", "next": "semantic-lifecycle"}, "semantic-lifecycle": {"group": "focus", "index": 7, "total": 8, "label": "语义状态机", "summary": "呈现后台语义任务的真实阶段、子进程超时、发布前取消门禁、孤立恢复与失败重试回路。", "docAnchor": "后台语义任务状态机", "related": [["ai-bridge", "对比：AI 交互与显式接口"], ["intake", "触发源：文件导入"], ["feeds", "触发源：订阅决策"]], "prev": "ai-bridge", "next": "deployment"}, "deployment": {"group": "focus", "index": 8, "total": 8, "label": "部署灾备", "summary": "说明 OKF/OKF-Test 双环境强隔离、宿主进程管道、LiveSync、外部解析服务与三层灾备恢复。", "docAnchor": "部署多端同步与双环境隔离", "related": [["system", "回看：系统全景"], ["intake", "关联：外部解析服务"], ["feeds", "关联：计划任务与 SSH"]], "prev": "semantic-lifecycle", "next": null}};
     const tabs = [...document.querySelectorAll("nav a[data-diagram]")];
     let diagram = document.getElementById("diagram");
     const standalone = document.getElementById("standalone");
+    const docLink = document.getElementById("doc-link");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const guideBar = document.getElementById("guidebar");
+    const guideToggle = document.getElementById("guide-toggle");
+    const guideBadge = document.getElementById("guide-badge");
+    const guideSummary = document.getElementById("guide-summary");
+    const guideLinks = document.getElementById("guide-links");
     const aliases = new Map([
-      ["overview", "system"], ["engine", "modules"], ["data", "information"],
-      ["flow", "information"], ["deploy", "deployment"],
+      ["overview", "system"],
+      ["writing", "information"],
+      ["data", "information"],
+      ["flow", "information"],
+      ["modules", "components"],
+      ["engine", "components"],
+      ["ai", "ai-bridge"],
+      ["semantic", "semantic-lifecycle"],
+      ["lifecycle", "semantic-lifecycle"],
+      ["deploy", "deployment"],
     ]);
 
+    let activeId = tabs[0]?.dataset.diagram ?? "system";
+
+    function renderGuide(id) {
+      const info = META[id];
+      if (!info) return;
+      const groupTitle = info.group === "macro" ? "宏观全景" : "细节聚焦";
+      guideBadge.textContent = `${groupTitle} · ${info.index}/${info.total}`;
+      guideSummary.textContent = info.summary;
+      docLink.href = info.docAnchor ? `../README.md#${info.docAnchor}` : "../README.md";
+      prevBtn.disabled = !info.prev;
+      prevBtn.title = info.prev ? `上一张：${META[info.prev].label} (Alt+←)` : "已是第一张";
+      nextBtn.disabled = !info.next;
+      nextBtn.title = info.next ? `下一张：${META[info.next].label} (Alt+→)` : "已是最后一张";
+
+      guideLinks.replaceChildren();
+      if (info.related && info.related.length > 0) {
+        const prefix = document.createElement("span");
+        prefix.className = "guide-links-label";
+        prefix.textContent = "关联：";
+        guideLinks.append(prefix);
+        for (const [targetId, text] of info.related) {
+          const pill = document.createElement("a");
+          pill.className = "pill";
+          pill.href = `#${targetId}`;
+          pill.dataset.jump = targetId;
+          pill.textContent = text;
+          pill.title = META[targetId]?.summary ?? "";
+          pill.addEventListener("click", (event) => {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            location.hash = targetId;
+          });
+          guideLinks.append(pill);
+        }
+      }
+    }
+
     function selectDiagram() {
-      const fragment = location.hash.slice(1);
+      const fragment = decodeURIComponent(location.hash.slice(1));
       if (fragment === "diagram") return;
       const id = aliases.get(fragment) ?? fragment;
       const current = tabs.find((link) => link.dataset.diagram === id) ?? tabs[0];
+      activeId = current.dataset.diagram;
       const url = current.getAttribute("href");
       if (diagram.getAttribute("src") !== url) {
         const next = diagram.cloneNode();
@@ -136,6 +308,7 @@
         if (link === current) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
       });
+      renderGuide(activeId);
     }
 
     tabs.forEach((link) => link.addEventListener("click", (event) => {
@@ -143,6 +316,31 @@
       event.preventDefault();
       location.hash = link.dataset.diagram;
     }));
+
+    prevBtn.addEventListener("click", () => {
+      const prev = META[activeId]?.prev;
+      if (prev) location.hash = prev;
+    });
+    nextBtn.addEventListener("click", () => {
+      const next = META[activeId]?.next;
+      if (next) location.hash = next;
+    });
+    guideToggle.addEventListener("click", () => {
+      const collapsed = !guideBar.hidden;
+      guideBar.hidden = collapsed;
+      guideToggle.setAttribute("aria-expanded", String(!collapsed));
+      guideToggle.textContent = collapsed ? "显示导读" : "收起导读";
+    });
+    window.addEventListener("keydown", (event) => {
+      if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === "ArrowLeft" && META[activeId]?.prev) {
+        event.preventDefault();
+        location.hash = META[activeId].prev;
+      } else if (event.key === "ArrowRight" && META[activeId]?.next) {
+        event.preventDefault();
+        location.hash = META[activeId].next;
+      }
+    });
     window.addEventListener("hashchange", selectDiagram);
     selectDiagram();
   </script>

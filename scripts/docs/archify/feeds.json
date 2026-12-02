@@ -2,67 +2,200 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "订阅 · 拉取、阅读、保留与来源管理",
+    "title": "OKF Workspace · 订阅同步、阅读决策与源管理",
     "locale": "zh-CN",
     "output": "docs/architecture/visualizations/feeds.html",
     "quality_profile": "showcase",
-    "repository": { "url": "https://github.com/Susurrium/okf-workspace.git", "revision": "8b0e2915bff5e8274da57de49c15445e73c10487", "link_mode": "local-only" }
+    "repository": {
+      "url": "https://github.com/Susurrium/okf-workspace.git",
+      "revision": "a03d4946a154279c00f356cd0b61ed3ea47d4e55",
+      "link_mode": "local-only"
+    },
+    "views": [
+      {
+        "id": "sync-and-decide",
+        "label": "数据拉取与五态决策",
+        "focus": ["trigger", "fetch", "publishers", "cache", "reading", "digest", "decide", "source"],
+        "note": "只读拉取校验整页后推进游标；浏览保持候选，明确保留才经 Sources 复用并按需入队。"
+      },
+      {
+        "id": "source-admin",
+        "label": "远端订阅源 CAS 管理",
+        "focus": ["reading", "admin", "registry"],
+        "note": "使用独立 forced-command SSH alias，先预览缓存再凭 CAS revision 与幂等键确认变更。"
+      }
+    ]
   },
   "components": [
-    { "id": "trigger", "type": "backend", "label": "计划任务 / 手动同步", "sublabel": "Feed Sync、CLI 或 API", "pos": [40, 48], "size": [185, 66], "sources": [
-      { "path": "deploy/windows/feed-sync.ps1", "line": 1, "end_line": 14, "label": "计划任务直接运行 CLI" },
-      { "path": "engine/src/okf_workspace/cli.py", "line": 818, "end_line": 849, "label": "Feed 命令分派" }
-    ] },
-    { "id": "fetch", "type": "backend", "label": "Engine Feed 同步", "sublabel": "校验批次，更新本机数据", "pos": [357, 48], "size": [187, 66], "sources": [
-      { "path": "engine/src/okf_workspace/feeds/sync.py", "line": 830, "end_line": 900, "label": "核心 stream 增量拉取" },
-      { "path": "engine/src/okf_workspace/feeds/sync.py", "line": 924, "end_line": 984, "label": "论文周刊独立游标" }
-    ] },
-    { "id": "publishers", "type": "external", "label": "AI Daily / 树洞", "sublabel": "远端期次与树洞快照", "pos": [357, 245], "size": [187, 66], "sources": [
-      { "path": "engine/src/okf_workspace/feeds/remote.py", "line": 406, "end_line": 440, "label": "只读 feed-export.v1" },
-      { "path": "engine/src/okf_workspace/feeds/remote.py", "line": 594, "end_line": 616, "label": "树洞快照" }
-    ] },
-    { "id": "cache", "type": "database", "label": "Feed cache 与游标", "sublabel": "Vault 外的本机 State", "pos": [674, 48], "size": [187, 66], "sources": [
-      { "path": "engine/src/okf_workspace/feeds/sync.py", "line": 845, "end_line": 895, "label": "保存批次后提交游标" }
-    ] },
-    { "id": "reading", "type": "frontend", "label": "Today / Reading", "sublabel": "读本机摘要和期次历史", "pos": [674, 245], "size": [187, 66], "sources": [
-      { "path": "engine/src/okf_workspace/dashboard/feeds.py", "line": 523, "end_line": 558, "label": "各 stream 视图投影" },
-      { "path": "dashboard/src/feeds/service.ts", "line": 104, "end_line": 127, "label": "读取期次与摘要" }
-    ] },
-    { "id": "digest", "type": "database", "label": "Vault 原生 Digest", "sublabel": "打开完整期次时创建缺失页", "pos": [981, 245], "size": [199, 66], "sources": [
-      { "path": "dashboard/src/feeds/open-digest.ts", "line": 63, "end_line": 99, "label": "打开或创建 Digest" },
-      { "path": "dashboard/src/plugin/main.ts", "line": 2253, "end_line": 2278, "label": "Digest 正文内条目控件" }
-    ] },
-    { "id": "decide", "type": "backend", "label": "Engine 条目决定", "sublabel": "等待用户选择保留用途", "pos": [674, 442], "size": [187, 66], "sources": [
-      { "path": "engine/src/okf_workspace/feeds/decisions.py", "line": 360, "end_line": 418, "label": "忽略与保留分支" },
-      { "path": "engine/src/okf_workspace/api/app.py", "line": 1242, "end_line": 1261, "label": "现在生成才入队" }
-    ] },
-    { "id": "source", "type": "database", "label": "Source + Source Text", "sublabel": "规范 URL 或条目身份", "pos": [981, 442], "size": [199, 66], "sources": [
-      { "path": "engine/src/okf_workspace/feeds/decisions.py", "line": 199, "end_line": 232, "label": "查找并复用资料" },
-      { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 313, "end_line": 356, "label": "覆盖同上下文的待决定用途" }
-    ] },
-    { "id": "admin", "type": "backend", "label": "Engine 订阅管理", "sublabel": "预览、确认、启停和移除", "pos": [357, 442], "size": [187, 66], "sources": [
-      { "path": "engine/src/okf_workspace/feeds/subscriptions.py", "line": 515, "end_line": 528, "label": "调用专用管理连接" },
-      { "path": "engine/src/okf_workspace/feeds/subscriptions.py", "line": 788, "end_line": 852, "label": "确认、锁和 revision" }
-    ] },
-    { "id": "registry", "type": "external", "label": "远端来源 Registry", "sublabel": "source-admin.v1", "pos": [40, 442], "size": [185, 66], "sources": [
-      { "path": "engine/src/okf_workspace/feeds/remote.py", "line": 384, "end_line": 404, "label": "远端来源管理协议" },
-      { "path": "docs/INTERFACES.md", "line": 192, "end_line": 209, "label": "独立凭据与论文独立游标" }
-    ] }
+    {
+      "id": "trigger",
+      "type": "backend",
+      "label": "计划任务 / 手动同步",
+      "sublabel": "06:50 CLI 或 /feeds/sync",
+      "pos": [40, 48],
+      "size": [190, 66],
+      "sources": [
+        { "path": "deploy/windows/feed-sync.ps1", "line": 1, "end_line": 14, "label": "计划任务调用 CLI" },
+        { "path": "engine/src/okf_workspace/cli.py", "line": 818, "end_line": 849, "label": "Feed 命令分派" }
+      ]
+    },
+    {
+      "id": "fetch",
+      "type": "backend",
+      "label": "Engine Feed 同步",
+      "sublabel": "整页校验后再推进游标",
+      "pos": [348, 48],
+      "size": [194, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/feeds/sync.py", "line": 830, "end_line": 900, "label": "核心 stream 增量拉取" },
+        { "path": "engine/src/okf_workspace/feeds/sync.py", "line": 924, "end_line": 984, "label": "papers 独立游标同步" }
+      ]
+    },
+    {
+      "id": "publishers",
+      "type": "external",
+      "label": "AI Daily / 树洞",
+      "sublabel": "只读导出与树洞快照",
+      "pos": [348, 224],
+      "size": [194, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/feeds/remote.py", "line": 406, "end_line": 440, "label": "只读 feed-export.v1" },
+        { "path": "engine/src/okf_workspace/feeds/remote.py", "line": 594, "end_line": 616, "label": "PkuHoleObserver 快照" }
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "database",
+      "label": "Feed cache 与双游标",
+      "sublabel": "State · 主游标与 papers 隔离",
+      "pos": [664, 48],
+      "size": [198, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/feeds/sync.py", "line": 845, "end_line": 895, "label": "整页落盘后提交游标" },
+        { "path": "docs/INTERFACES.md", "line": 190, "end_line": 209, "label": "独立游标与开关回滚" }
+      ]
+    },
+    {
+      "id": "reading",
+      "type": "frontend",
+      "label": "Today / Reading",
+      "sublabel": "4 条 stream 摘要与源列表",
+      "pos": [664, 224],
+      "size": [198, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/dashboard/feeds.py", "line": 523, "end_line": 558, "label": "各 stream 视图投影" },
+        { "path": "dashboard/src/feeds/service.ts", "line": 104, "end_line": 127, "label": "读取期次与摘要" }
+      ]
+    },
+    {
+      "id": "decide",
+      "type": "backend",
+      "label": "Engine 五态决定",
+      "sublabel": "忽略、保留或显式入队生成",
+      "pos": [664, 412],
+      "size": [198, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/feeds/decisions.py", "line": 360, "end_line": 418, "label": "五态决策分支" },
+        { "path": "engine/src/okf_workspace/api/app.py", "line": 1242, "end_line": 1261, "label": "*-now 且启用时入队" }
+      ]
+    },
+    {
+      "id": "digest",
+      "type": "database",
+      "label": "Vault 惰性 Digest",
+      "sublabel": "打开完整期次时创建缺失页",
+      "pos": [976, 224],
+      "size": [196, 66],
+      "sources": [
+        { "path": "dashboard/src/feeds/open-digest.ts", "line": 63, "end_line": 99, "label": "准备并创建缺失 Digest" },
+        { "path": "dashboard/src/plugin/main.ts", "line": 2253, "end_line": 2278, "label": "Digest 内条目决策控件" }
+      ]
+    },
+    {
+      "id": "source",
+      "type": "database",
+      "label": "Source + Source Text",
+      "sublabel": "按规范 URL 与剪藏双向复用",
+      "pos": [976, 412],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/feeds/decisions.py", "line": 199, "end_line": 232, "label": "查找并复用资料" },
+        { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 313, "end_line": 356, "label": "幂等合并待决定用途" }
+      ]
+    },
+    {
+      "id": "admin",
+      "type": "backend",
+      "label": "Engine 订阅管理",
+      "sublabel": "预览缓存 + CAS revision",
+      "pos": [348, 412],
+      "size": [194, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/feeds/subscriptions.py", "line": 515, "end_line": 528, "label": "调用专用管理 alias" },
+        { "path": "engine/src/okf_workspace/feeds/subscriptions.py", "line": 788, "end_line": 852, "label": "确认锁、revision 与幂等" }
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "external",
+      "label": "远端来源 Registry",
+      "sublabel": "仅接受 source-admin.v1",
+      "pos": [40, 412],
+      "size": [190, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/feeds/remote.py", "line": 384, "end_line": 404, "label": "远端来源管理协议" },
+        { "path": "docs/INTERFACES.md", "line": 194, "end_line": 207, "label": "双 SSH alias 安全隔离" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "只读拉取通道（feed-export.v1）",
+      "wraps": ["fetch", "publishers"],
+      "pad": 20
+    },
+    {
+      "kind": "security-group",
+      "label": "源管理通道（source-admin.v1）",
+      "wraps": ["registry", "admin"],
+      "pad": 20
+    },
+    {
+      "kind": "region",
+      "label": "Vault 长期产物",
+      "wraps": ["digest", "source"],
+      "pad": 20
+    }
   ],
   "connections": [
-    { "from": "trigger", "to": "fetch", "label": "执行同步" },
-    { "from": "fetch", "to": "publishers", "label": "只读拉取" },
-    { "from": "fetch", "to": "cache", "label": "保存已校验期次", "variant": "emphasis" },
-    { "from": "cache", "to": "reading", "label": "提供投影", "variant": "emphasis" },
-    { "from": "reading", "to": "digest", "label": "打开期次" },
-    { "from": "reading", "to": "decide", "label": "选择用途" },
+    { "from": "trigger", "to": "fetch", "label": "触发增量同步" },
+    { "from": "fetch", "to": "publishers", "label": "只读 SSH 拉取", "variant": "security" },
+    { "from": "fetch", "to": "cache", "label": "校验落盘", "variant": "emphasis" },
+    { "from": "cache", "to": "reading", "label": "摘要投影", "variant": "emphasis" },
+    { "from": "reading", "to": "digest", "label": "打开完整期次" },
+    { "from": "reading", "to": "decide", "label": "提交五态动作", "variant": "emphasis" },
     { "from": "digest", "to": "decide", "label": "笔记内操作" },
-    { "from": "decide", "to": "source", "label": "明确保留", "variant": "emphasis" },
-    { "from": "reading", "to": "admin", "label": "管理来源" },
-    { "from": "admin", "to": "registry", "label": "按 revision 更新", "variant": "security" }
+    { "from": "decide", "to": "source", "label": "保留与入队", "variant": "emphasis" },
+    { "from": "reading", "to": "admin", "label": "预览与启停" },
+    { "from": "admin", "to": "registry", "label": "CAS revision", "variant": "security" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "期次、游标与失败边界", "items": ["Today 显示热点、AI 资讯和树洞。Reading 显示学习来源与期次，论文周刊启用后独立展示并使用独立游标。", "先保存整页再推进游标。拉取失败保留上次成功内容和游标，其余 stream 可继续。新增来源先预览后确认。停用或移除停止后续抓取，历史保留。"] },
-    { "dot": "emerald", "title": "条目决定", "items": ["浏览保持候选状态，忽略仅写本机决定回执。稍后学习保存 study 用途，参考保存 reference。现在学习或生成 Wiki 会先发布资料，启用语义自动化后才入队。", "Digest 可以原生阅读。Today、Reading 和 Digest 的条目操作共用决定身份，打开期次不会批量创建 Source。"] }
+    {
+      "dot": "cyan",
+      "title": "四流路由与隔离容错",
+      "items": [
+        "hotspot/news 与树洞进入 Today；learning 与独立游标的 papers 进入 Reading。任一 stream 失败均保留 last-good 与原游标。",
+        "两条 SSH alias 分别绑定远端 forced command，严禁拼接任意远端 Shell；移除来源仅停抓后续并保留历史卡片。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "五态决策不变量",
+      "items": [
+        "支持 learn-now / learn-later / wiki-now / source-only / ignore；未决策条目留在候选，打开 Digest 不批量建 Source。",
+        "Today、Reading 与 Digest 共用决策身份；仅显式选择 *-now 且启用语义自动化时才额外提交后台任务。"
+      ]
+    }
   ]
 }

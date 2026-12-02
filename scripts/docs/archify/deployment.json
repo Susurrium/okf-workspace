@@ -2,66 +2,241 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "部署 · 本机执行、同步与恢复",
+    "title": "OKF Workspace · 部署拓扑、双环境隔离与灾备",
     "locale": "zh-CN",
     "output": "docs/architecture/visualizations/deployment.html",
     "quality_profile": "showcase",
-    "repository": { "url": "https://github.com/Susurrium/okf-workspace.git", "revision": "8b0e2915bff5e8274da57de49c15445e73c10487", "link_mode": "local-only" }
+    "repository": {
+      "url": "https://github.com/Susurrium/okf-workspace.git",
+      "revision": "a03d4946a154279c00f356cd0b61ed3ea47d4e55",
+      "link_mode": "local-only"
+    },
+    "views": [
+      {
+        "id": "host-isolation",
+        "label": "本机进程与双环境隔离",
+        "focus": ["bundle", "desktop", "engine", "schedule", "cli", "state"],
+        "note": "OKF(:8765) 与 OKF-Test(:8766) 隔离目录、State、凭据、Profile、DB 与全局计划任务；API 随宿主管道退出。"
+      },
+      {
+        "id": "sync-and-ext",
+        "label": "多端 LiveSync 与外部服务",
+        "focus": ["desktop", "devices", "proxy", "couch", "engine", "cli", "ext-parsers", "ext-feeds"],
+        "note": "LiveSync 复制笔记与完整原件（排除 State/凭据/data.json）；解析与 Feed 服务仅由 Engine 按需调用。"
+      },
+      {
+        "id": "backup-recovery",
+        "label": "三层灾备与恢复演练",
+        "focus": ["schedule", "cli", "state", "local-backup", "couch", "snapshot"],
+        "note": "本机 Restic + 可选 Git checkpoint + 服务端 CouchDB 逻辑快照与 Restic，均须执行恢复演练验证。"
+      }
+    ]
   },
   "components": [
-    { "id": "bundle", "type": "external", "label": "发布包", "sublabel": "Engine wheel、插件和资源", "pos": [40, 50], "size": [178, 65], "sources": [
-      { "path": "scripts/package-workspace-deployment.ps1", "line": 28, "end_line": 47, "label": "发布包内容" },
-      { "path": "scripts/record-deployment.ps1", "line": 17, "end_line": 32, "label": "安装产物哈希" }
-    ] },
-    { "id": "desktop", "type": "frontend", "label": "桌面 Obsidian", "sublabel": "插件与本地 Vault", "pos": [40, 240], "size": [178, 65], "sources": [
-      { "path": "dashboard/src/plugin/main.ts", "line": 327, "end_line": 345, "label": "桌面端服务组装" },
-      { "path": "dashboard/src/plugin/local-service.ts", "line": 142, "end_line": 173, "label": "受 Dashboard 管理的进程" }
-    ] },
-    { "id": "devices", "type": "frontend", "label": "其他设备", "sublabel": "本地笔记与完整原件", "pos": [408, 50], "size": [178, 65], "sources": [
-      { "path": "docs/DEPLOYMENT.md", "line": 160, "end_line": 168, "label": "设备同步范围" },
-      { "path": "docs/USER-GUIDE.md", "line": 176, "end_line": 183, "label": "移动端原件阅读" }
-    ] },
-    { "id": "proxy", "type": "cloud", "label": "Caddy", "sublabel": "HTTPS 代理", "pos": [408, 240], "size": [178, 65], "sources": [
-      { "path": "deploy/server/Caddyfile", "line": 1, "end_line": 5, "label": "反向代理到 CouchDB" }
-    ] },
-    { "id": "couch", "type": "database", "label": "CouchDB", "sublabel": "容器内部网络与卷", "pos": [775, 240], "size": [180, 65], "sources": [
-      { "path": "deploy/server/compose.yml", "line": 1, "end_line": 35, "label": "同步服务与网络配置" }
-    ] },
-    { "id": "engine", "type": "backend", "label": "受管 Engine API", "sublabel": "回环 HTTP 与后台 Worker", "pos": [40, 430], "size": [178, 65], "sources": [
-      { "path": "engine/src/okf_workspace/server.py", "line": 70, "end_line": 92, "label": "回环监听和所有者管道" },
-      { "path": "engine/src/okf_workspace/api/app.py", "line": 420, "end_line": 461, "label": "线程和语义 Worker 启停" }
-    ] },
-    { "id": "state", "type": "database", "label": "本机 State", "sublabel": "Vault 外的运行数据", "pos": [408, 430], "size": [178, 65], "sources": [
-      { "path": "engine/src/okf_workspace/config.py", "line": 18, "end_line": 54, "label": "状态和索引目录" },
-      { "path": "deploy/windows/install.ps1", "line": 385, "end_line": 389, "label": "同步路径建议" }
-    ] },
-    { "id": "snapshot", "type": "database", "label": "服务器恢复点", "sublabel": "数据库快照和 Restic", "pos": [775, 430], "size": [180, 65], "sources": [
-      { "path": "docs/DEPLOYMENT.md", "line": 174, "end_line": 188, "label": "备份与恢复校验" },
-      { "path": "deploy/server/backup-server.sh", "line": 13, "end_line": 28, "label": "服务器备份入口" }
-    ] },
-    { "id": "schedule", "type": "backend", "label": "Windows 计划任务", "sublabel": "维护和 Feed 增量同步", "pos": [40, 620], "size": [178, 65], "sources": [
-      { "path": "deploy/windows/install.ps1", "line": 439, "end_line": 454, "label": "注册维护和 Feed Sync" },
-      { "path": "deploy/windows/maintenance.ps1", "line": 7, "end_line": 18, "label": "备份检查和索引更新" }
-    ] },
-    { "id": "cli", "type": "backend", "label": "独立 Engine CLI", "sublabel": "索引、Feed、备份检查", "pos": [408, 620], "size": [178, 65], "sources": [
-      { "path": "deploy/windows/maintenance.ps1", "line": 7, "end_line": 18, "label": "维护脚本运行 CLI" },
-      { "path": "deploy/windows/feed-sync.ps1", "line": 7, "end_line": 14, "label": "Feed 计划任务运行 CLI" }
-    ] }
+    {
+      "id": "bundle",
+      "type": "external",
+      "label": "版本包与安装器",
+      "sublabel": "wheel · 插件 · 哈希回执",
+      "pos": [340, 40],
+      "size": [196, 62],
+      "sources": [
+        { "path": "scripts/package-workspace-deployment.ps1", "line": 28, "end_line": 47, "label": "打包版本产物" },
+        { "path": "scripts/record-deployment.ps1", "line": 17, "end_line": 32, "label": "记录安装产物哈希" }
+      ]
+    },
+    {
+      "id": "devices",
+      "type": "frontend",
+      "label": "移动与其他设备",
+      "sublabel": "本机副本与完整原件（≥64M）",
+      "pos": [968, 40],
+      "size": [196, 62],
+      "sources": [
+        { "path": "docs/DEPLOYMENT.md", "line": 160, "end_line": 168, "label": "全量原件同步范围" },
+        { "path": "docs/USER-GUIDE.md", "line": 176, "end_line": 183, "label": "移动端原生原件阅读" }
+      ]
+    },
+    {
+      "id": "desktop",
+      "type": "frontend",
+      "label": "桌面 Obsidian",
+      "sublabel": "独立 Profile · 8765 / 8766",
+      "pos": [340, 176],
+      "size": [196, 66],
+      "sources": [
+        { "path": "dashboard/src/plugin/main.ts", "line": 327, "end_line": 345, "label": "桌面端服务装配" },
+        { "path": "dashboard/src/plugin/local-service.ts", "line": 142, "end_line": 173, "label": "持有 Engine 生命周期" }
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "受管 Engine API",
+      "sublabel": "回环 + owner_pipe + Worker",
+      "pos": [340, 344],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/server.py", "line": 70, "end_line": 92, "label": "回环绑定与管道退出" },
+        { "path": "engine/src/okf_workspace/api/app.py", "line": 420, "end_line": 461, "label": "后台 Worker 启停" }
+      ]
+    },
+    {
+      "id": "state",
+      "type": "database",
+      "label": "本机隔离 State",
+      "sublabel": "配置、凭据、索引与回执",
+      "pos": [40, 344],
+      "size": [192, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/config.py", "line": 18, "end_line": 54, "label": "独立 State 路径布局" },
+        { "path": "deploy/windows/install.ps1", "line": 385, "end_line": 389, "label": "生成 LiveSync 排除建议" }
+      ]
+    },
+    {
+      "id": "schedule",
+      "type": "backend",
+      "label": "Windows 计划任务",
+      "sublabel": "02:30 维护 · 06:50 Feed",
+      "pos": [40, 512],
+      "size": [192, 66],
+      "sources": [
+        { "path": "deploy/windows/install.ps1", "line": 439, "end_line": 454, "label": "仅正式环境注册任务" },
+        { "path": "deploy/windows/maintenance.ps1", "line": 7, "end_line": 18, "label": "每日备份检查与索引" }
+      ]
+    },
+    {
+      "id": "cli",
+      "type": "backend",
+      "label": "独立 Engine CLI",
+      "sublabel": "索引、Feed 同步与恢复校验",
+      "pos": [340, 512],
+      "size": [196, 66],
+      "sources": [
+        { "path": "deploy/windows/feed-sync.ps1", "line": 7, "end_line": 14, "label": "计划任务独立执行 CLI" },
+        { "path": "engine/src/okf_workspace/cli.py", "line": 478, "end_line": 536, "label": "CLI 领域命令执行" }
+      ]
+    },
+    {
+      "id": "local-backup",
+      "type": "database",
+      "label": "本机 Restic / Git",
+      "sublabel": "加密快照与可选检查点",
+      "pos": [340, 668],
+      "size": [196, 66],
+      "sources": [
+        { "path": "deploy/windows/backup.ps1", "line": 1, "end_line": 56, "label": "Windows Restic 加密备份" },
+        { "path": "engine/src/okf_workspace/git.py", "line": 110, "end_line": 145, "label": "可选本地 Git checkpoint" }
+      ]
+    },
+    {
+      "id": "ext-parsers",
+      "type": "cloud",
+      "label": "外部 / 自建解析服务",
+      "sublabel": "MinerU 云/SSH · MarkItDown",
+      "pos": [664, 344],
+      "size": [196, 66],
+      "sources": [
+        { "path": "services/markitdown/src/markitdown_service/worker.py", "line": 24, "end_line": 60, "label": "MarkItDown 无网络子进程" },
+        { "path": "integrations/mineru/runtime_guard.py", "line": 29, "end_line": 80, "label": "自建 MinerU GPU 与监听守卫" }
+      ]
+    },
+    {
+      "id": "ext-feeds",
+      "type": "external",
+      "label": "远端 Feed 生产者",
+      "sublabel": "AI Daily SSH · PkuHoleObserver",
+      "pos": [664, 512],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/feeds/remote.py", "line": 384, "end_line": 440, "label": "双 forced-command SSH" }
+      ]
+    },
+    {
+      "id": "proxy",
+      "type": "cloud",
+      "label": "Caddy 反向代理",
+      "sublabel": "HTTPS 入口与路由隔离",
+      "pos": [968, 176],
+      "size": [196, 66],
+      "sources": [
+        { "path": "deploy/server/Caddyfile", "line": 1, "end_line": 5, "label": "反向代理到 CouchDB" }
+      ]
+    },
+    {
+      "id": "couch",
+      "type": "database",
+      "label": "CouchDB 同步库",
+      "sublabel": "正式 / 测试独立库与账户",
+      "pos": [968, 344],
+      "size": [196, 66],
+      "sources": [
+        { "path": "deploy/server/compose.yml", "line": 1, "end_line": 35, "label": "容器内部网络与数据卷" }
+      ]
+    },
+    {
+      "id": "snapshot",
+      "type": "database",
+      "label": "服务端恢复点",
+      "sublabel": "CouchDB 逻辑快照 + Restic",
+      "pos": [968, 512],
+      "size": [196, 66],
+      "sources": [
+        { "path": "deploy/server/backup-server.sh", "line": 13, "end_line": 28, "label": "服务端定时备份" },
+        { "path": "docs/DEPLOYMENT.md", "line": 174, "end_line": 188, "label": "逻辑快照与恢复校验" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Windows 主机（OKF 正式 / OKF-Test 隔离）",
+      "wraps": ["desktop", "engine", "state", "schedule", "cli"],
+      "pad": 20
+    },
+    {
+      "kind": "security-group",
+      "label": "外部执行与订阅服务",
+      "wraps": ["ext-parsers", "ext-feeds"],
+      "pad": 20
+    },
+    {
+      "kind": "region",
+      "label": "同步服务器（LiveSync + 灾备）",
+      "wraps": ["proxy", "couch", "snapshot"],
+      "pad": 20
+    }
   ],
   "connections": [
-    { "from": "bundle", "to": "desktop", "label": "安装和回执" },
+    { "from": "bundle", "to": "desktop", "label": "安装与回执" },
+    { "from": "desktop", "to": "engine", "label": "持有进程", "variant": "emphasis" },
+    { "from": "engine", "to": "state", "label": "本机读写" },
+    { "from": "schedule", "to": "cli", "label": "定时触发", "variant": "dashed" },
+    { "from": "cli", "to": "state", "label": "维护与游标" },
+    { "from": "cli", "to": "local-backup", "label": "加密备份", "variant": "dashed" },
     { "from": "desktop", "to": "proxy", "label": "LiveSync", "variant": "emphasis" },
     { "from": "devices", "to": "proxy", "label": "LiveSync", "variant": "emphasis" },
     { "from": "proxy", "to": "couch", "label": "反向代理" },
-    { "from": "desktop", "to": "engine", "label": "持有进程" },
-    { "from": "engine", "to": "state", "label": "本机读写" },
     { "from": "couch", "to": "snapshot", "label": "逻辑快照", "variant": "dashed" },
-    { "from": "schedule", "to": "cli", "label": "直接运行", "variant": "dashed" },
-    { "from": "cli", "to": "state", "label": "维护和同步" }
+    { "from": "engine", "to": "ext-parsers", "label": "按需解析", "variant": "security" },
+    { "from": "cli", "to": "ext-feeds", "label": "SSH 拉取", "variant": "security" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "环境隔离与启停", "items": ["OKF 与 OKF-Test 使用独立的 Vault、State、凭据、端口、profile 和同步数据库。图中服务器是仓库的可部署配置。", "Dashboard 管理其启动的 API 进程。计划任务独立运行命令，无需 Obsidian 窗口。本机 State 和凭据位于 Vault 同步之外。"] },
-    { "dot": "emerald", "title": "外部执行服务", "items": ["Engine 可使用 MinerU Cloud、独立 MarkItDown API/Worker 或启用的自建 MinerU。旧 Originals 服务用于迁移与恢复。"] },
-    { "dot": "amber", "title": "发布和恢复", "items": ["安装核对产物哈希并记录回执。启用的桌面 Restic 和 Vault Git checkpoint 提供额外恢复点。同步服务器的备份需实际恢复验证。"] }
+    {
+      "dot": "cyan",
+      "title": "环境隔离与所有权校验",
+      "items": [
+        "正式环境 OKF 与固定测试环境 OKF-Test 隔离 Vault、State、凭据、端口（8765/8766）、Profile 与数据库；安装与卸载前强制核验三目录归属标记。",
+        "Dashboard 插件 data.json、State、.git/.trash 与全部密码均排除在 LiveSync 之外；旧 Originals 服务仅用于迁移前历史恢复。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "恢复演练要求",
+      "items": [
+        "本机 Restic（每日 7 / 每周 8 / 每月 12 份）与服务端 CouchDB 逻辑快照均需实际恢复验证，确保 Markdown 可读且原件 SHA-256 一致。",
+        "全文和向量索引在恢复 Markdown 后可完整重建；切换程序版本时通过 deployment-receipt.json 核验 wheel 与插件产物哈希。"
+      ]
+    }
   ]
 }

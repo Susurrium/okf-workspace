@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "OKF Workspace · 客户端宿主与 Engine 模块",
+    "locale": "zh-CN",
+    "output": "docs/architecture/visualizations/components.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Susurrium/okf-workspace.git",
+      "revision": "a03d4946a154279c00f356cd0b61ed3ea47d4e55",
+      "link_mode": "local-only"
+    },
+    "views": [
+      {
+        "id": "dash-host",
+        "label": "Dashboard 宿主与任务边界",
+        "focus": ["dash-core", "dash-apex", "dash-tasks", "dash-sync", "vault-store"],
+        "note": "Apex 与 Tasks 统一运行在 Dashboard 宿主下；简单编辑直写 Vault，复杂领域操作交由 Engine。"
+      },
+      {
+        "id": "engine-layers",
+        "label": "Engine 写入与检索底座",
+        "focus": ["eng-entry", "eng-orchestrate", "eng-ai", "eng-sources", "eng-retrieval", "eng-foundation", "vault-store", "state-store"],
+        "note": "Intake 与 Feeds 互不调用，统一经 Sources 发布；Retrieval 定位候选后始终回读真实 Markdown。"
+      },
+      {
+        "id": "claudian-isolation",
+        "label": "Claudian 隔离与 Workspace Kit",
+        "focus": ["dash-core", "claudian-okf", "claudian-core", "vault-store"],
+        "note": "Claudian 核心层零 OKF 依赖，所有适配收敛在 integrations/okf/，业务规则来自 Vault Kit。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "dash-core",
+      "type": "frontend",
+      "label": "OKF 领域与宿主层",
+      "sublabel": "编辑策略、API 与进程托管",
+      "pos": [40, 44],
+      "size": [196, 66],
+      "sources": [
+        { "path": "dashboard/src/application/artifact-edit-policy.ts", "line": 18, "end_line": 57, "label": "受管笔记编辑边界" },
+        { "path": "dashboard/src/plugin/local-service.ts", "line": 142, "end_line": 173, "label": "托管本地 Engine 进程" },
+        { "path": "dashboard/src/api/vault-identity.ts", "line": 5, "end_line": 20, "label": "Vault fingerprint 校验" }
+      ]
+    },
+    {
+      "id": "dash-sync",
+      "type": "frontend",
+      "label": "导入与索引协调",
+      "sublabel": "v5 申请 · single-flight 同步",
+      "pos": [308, 44],
+      "size": [196, 66],
+      "sources": [
+        { "path": "dashboard/src/imports/synced-intake.ts", "line": 56, "end_line": 158, "label": "原件归档与 v5 申请" },
+        { "path": "dashboard/src/plugin/index-sync.ts", "line": 1, "end_line": 37, "label": "single-flight 增量索引" },
+        { "path": "dashboard/src/plugin/semantic-monitor.ts", "line": 10, "end_line": 48, "label": "后台任务状态监控" }
+      ]
+    },
+    {
+      "id": "dash-apex",
+      "type": "frontend",
+      "label": "内嵌 Apex 工作台",
+      "sublabel": "沉浸网格、便签与原生组件",
+      "pos": [40, 200],
+      "size": [196, 66],
+      "sources": [
+        { "path": "dashboard/src/adapters/apex-host.ts", "line": 158, "end_line": 236, "label": "组件服务与便签转 Capture" },
+        { "path": "dashboard/UPSTREAM.md", "line": 19, "end_line": 45, "label": "采用范围与明确排除项" }
+      ]
+    },
+    {
+      "id": "dash-tasks",
+      "type": "frontend",
+      "label": "内嵌 Tasks 引擎",
+      "sublabel": "直写笔记并单向导出配置",
+      "pos": [308, 200],
+      "size": [196, 66],
+      "sources": [
+        { "path": "dashboard/apex/src/alltasks-scan.ts", "line": 389, "end_line": 428, "label": "勾选写回任务原笔记" },
+        { "path": "engine/src/okf_workspace/projections/tasks.py", "line": 95, "end_line": 132, "label": "Engine 读取导出 Tasks.md" }
+      ]
+    },
+    {
+      "id": "claudian-okf",
+      "type": "security",
+      "label": "integrations/okf/",
+      "sublabel": "Bridge v1 与 PromptPolicy",
+      "pos": [40, 384],
+      "size": [196, 66],
+      "sources": [
+        { "path": "claudian/src/integrations/okf/OkfBridge.ts", "line": 57, "end_line": 105, "label": "固定 Codex 交接与校验" },
+        { "path": "claudian/src/integrations/okf/OkfPromptPolicy.ts", "line": 1, "end_line": 51, "label": "三种提示模式与策略" }
+      ]
+    },
+    {
+      "id": "claudian-core",
+      "type": "frontend",
+      "label": "Claudian 通用核心",
+      "sublabel": "多 Provider、会话与内联编辑",
+      "pos": [308, 384],
+      "size": [196, 66],
+      "sources": [
+        { "path": "claudian/UPSTREAM.md", "line": 12, "end_line": 31, "label": "上游核心零 OKF 依赖" },
+        { "path": "claudian/src/providers/codex/execution/CodexExecutionSession.ts", "line": 1885, "end_line": 1927, "label": "执行沙盒与权限映射" }
+      ]
+    },
+    {
+      "id": "eng-entry",
+      "type": "security",
+      "label": "API 与 CLI 入口",
+      "sublabel": "回环鉴权、指纹与命令分派",
+      "pos": [636, 44],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/api/app.py", "line": 364, "end_line": 420, "label": "FastAPI 路由与鉴权装配" },
+        { "path": "engine/src/okf_workspace/cli.py", "line": 436, "end_line": 477, "label": "CLI 领域命令入口" }
+      ]
+    },
+    {
+      "id": "eng-orchestrate",
+      "type": "backend",
+      "label": "业务编排层",
+      "sublabel": "Notes · Intake · Feeds · 投影",
+      "pos": [908, 44],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/notes/web_captures.py", "line": 303, "end_line": 328, "label": "Web Capture 发布" },
+        { "path": "engine/src/okf_workspace/importers/publish.py", "line": 113, "end_line": 152, "label": "文档导入与发布" },
+        { "path": "engine/src/okf_workspace/feeds/decisions.py", "line": 199, "end_line": 232, "label": "Feed 决定与复用" }
+      ]
+    },
+    {
+      "id": "eng-ai",
+      "type": "backend",
+      "label": "AI 与 Semantic Worker",
+      "sublabel": "显式工作流与后台队列生成",
+      "pos": [636, 200],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/ai/answer.py", "line": 62, "end_line": 93, "label": "检索问答与读取追踪" },
+        { "path": "engine/src/okf_workspace/semantic/worker.py", "line": 59, "end_line": 124, "label": "后台领取、生成与发布" }
+      ]
+    },
+    {
+      "id": "eng-sources",
+      "type": "backend",
+      "label": "Sources 独占发布",
+      "sublabel": "身份去重、用途与成对写入",
+      "pos": [908, 200],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 219, "end_line": 275, "label": "Source 与正文成对写入" },
+        { "path": "engine/src/okf_workspace/sources/publisher.py", "line": 280, "end_line": 356, "label": "按上下文幂等合并用途" }
+      ]
+    },
+    {
+      "id": "eng-retrieval",
+      "type": "backend",
+      "label": "Retrieval 检索底座",
+      "sublabel": "FTS5 · Links · 向量 · 回读",
+      "pos": [636, 356],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/retrieval/schema.py", "line": 1, "end_line": 46, "label": "FTS5 与双链索引结构" },
+        { "path": "engine/src/okf_workspace/retrieval/context.py", "line": 38, "end_line": 76, "label": "回读真实 Markdown" },
+        { "path": "engine/src/okf_workspace/retrieval/vector.py", "line": 65, "end_line": 87, "label": "可选 FastEmbed 向量" }
+      ]
+    },
+    {
+      "id": "eng-foundation",
+      "type": "backend",
+      "label": "Foundation（okf/）",
+      "sublabel": "Contracts、无损 YAML 与原子写",
+      "pos": [908, 356],
+      "size": [196, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/okf/validator.py", "line": 555, "end_line": 577, "label": "Profile v3 发布前校验" },
+        { "path": "engine/workspace/vault/system/contracts/README.md", "line": 8, "end_line": 21, "label": "受管 Contract 规范" }
+      ]
+    },
+    {
+      "id": "vault-store",
+      "type": "database",
+      "label": "Vault 与 Workspace Kit",
+      "sublabel": "笔记、原件、AGENTS 与 Skills",
+      "pos": [636, 536],
+      "size": [206, 66],
+      "sources": [
+        { "path": "engine/workspace/vault/AGENTS.md", "line": 1, "end_line": 46, "label": "Vault 根工作规则" },
+        { "path": "engine/pyproject.toml", "line": 44, "end_line": 58, "label": "随 Engine 打包的 Kit" }
+      ]
+    },
+    {
+      "id": "state-store",
+      "type": "database",
+      "label": "Engine 本机 State",
+      "sublabel": "权威 JSON、SQLite 目录与索引",
+      "pos": [908, 536],
+      "size": [206, 66],
+      "sources": [
+        { "path": "engine/src/okf_workspace/state_index.py", "line": 27, "end_line": 60, "label": "可重建 SQLite 查询目录" },
+        { "path": "engine/src/okf_workspace/semantic/store.py", "line": 41, "end_line": 55, "label": "权威 JSON 任务存储" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Dashboard 统一宿主（okf-workspace-dashboard）",
+      "wraps": ["dash-core", "dash-sync", "dash-apex", "dash-tasks"],
+      "pad": 20
+    },
+    {
+      "kind": "security-group",
+      "label": "Claudian 适配边界（okf-claudian）",
+      "wraps": ["claudian-okf", "claudian-core"],
+      "pad": 20
+    },
+    {
+      "kind": "region",
+      "label": "Engine 领域引擎（okf_workspace）",
+      "wraps": ["eng-entry", "eng-orchestrate", "eng-ai", "eng-sources", "eng-retrieval", "eng-foundation"],
+      "pad": 20
+    }
+  ],
+  "connections": [
+    { "from": "dash-core", "to": "dash-apex", "label": "托管生命周期" },
+    { "from": "dash-core", "to": "dash-sync", "label": "导入与同步" },
+    { "from": "dash-sync", "to": "eng-entry", "label": "回环 HTTP", "variant": "security" },
+    { "from": "dash-core", "to": "claudian-okf", "label": "okfBridge v1" },
+    { "from": "claudian-okf", "to": "claudian-core", "label": "固定 Codex 会话", "variant": "emphasis" },
+    { "from": "dash-tasks", "to": "vault-store", "label": "回写任务与导出" },
+    { "from": "claudian-core", "to": "vault-store", "label": "读 Kit 与授权写" },
+    { "from": "eng-entry", "to": "eng-orchestrate", "label": "领域分派", "variant": "emphasis" },
+    { "from": "eng-entry", "to": "eng-ai", "label": "AI 与入队" },
+    { "from": "eng-orchestrate", "to": "eng-sources", "label": "统一发布资料", "variant": "emphasis" },
+    { "from": "eng-ai", "to": "eng-retrieval", "label": "召回与回读", "variant": "emphasis" },
+    { "from": "eng-sources", "to": "eng-foundation", "label": "校验与原子写", "variant": "emphasis" },
+    { "from": "eng-retrieval", "to": "vault-store", "label": "回读真实正文" },
+    { "from": "eng-retrieval", "to": "state-store", "label": "更新 FTS5/向量", "variant": "dashed" },
+    { "from": "eng-foundation", "to": "vault-store", "label": "原子写入笔记", "variant": "emphasis" },
+    { "from": "eng-foundation", "to": "state-store", "label": "记录与目录" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "上游融合与排除边界",
+      "items": [
+        "Dashboard 内嵌 Apex（3.6.5 基线 + 3.8.5 沉浸网格等），明确排除上游 RSS、独立 PM 模型、技能库与外部调度入口。",
+        "Claudian 核心与共享模块严禁导入 OKF 代码；业务规则全部来自部署到 Vault 的 AGENTS.md、Contracts 与受管 Skills。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "单向依赖与单源发布",
+      "items": [
+        "Engine 内 Intake 与 Feeds 不互相调用，统一汇聚到 Sources 完成身份去重与成对写入，再经 Foundation 校验落盘。",
+        "默认检索索引排除 dashboard: true 工作台与 .dashboard-backup/；问答与后台生成必须通过 Retrieval 回读磁盘真文件。"
+      ]
+    }
+  ]
+}

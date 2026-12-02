@@ -2,71 +2,194 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "文件导入 · 设备申请、转换与回执",
+    "title": "OKF Workspace · 文件导入与多引擎转换管线",
     "locale": "zh-CN",
     "output": "docs/architecture/visualizations/intake.html",
     "quality_profile": "showcase",
-    "repository": { "url": "https://github.com/Susurrium/okf-workspace.git", "revision": "8b0e2915bff5e8274da57de49c15445e73c10487", "link_mode": "local-only" }
+    "repository": {
+      "url": "https://github.com/Susurrium/okf-workspace.git",
+      "revision": "a03d4946a154279c00f356cd0b61ed3ea47d4e55",
+      "link_mode": "local-only"
+    },
+    "views": [
+      {
+        "id": "synced-intake",
+        "label": "跨端原件归档与核验",
+        "focus": ["save", "submit", "wait", "verify"],
+        "note": "先按 SHA-256 存主文件与附件再写 v5 申请，桌面接收器等待文件到齐后复验字节与幂等。"
+      },
+      {
+        "id": "convert-qc",
+        "label": "5 路转换、QC 与重试",
+        "focus": ["action", "route-convert", "qc-publish", "retry-wait", "receipt"],
+        "note": "支持原生 Markdown、MinerU 云端/自建、MarkItDown 与 Codex AI 直转；QC 通过才发布。"
+      },
+      {
+        "id": "store-reuse",
+        "label": "仅保存与已有正文复用",
+        "focus": ["action", "reuse", "receipt"],
+        "note": "store 仅登记原件与 Source 不建空白正文；已有匹配正文直接复用并合并用途。"
+      }
+    ]
   },
   "lanes": [
-    { "id": "device", "label": "Obsidian 设备" },
-    { "id": "intake", "label": "桌面 Engine" },
-    { "id": "result", "label": "结果与回执" }
+    { "id": "device", "label": "提交入口（设备 / CLI / API）" },
+    { "id": "intake", "label": "桌面 Engine 核验与转换" },
+    { "id": "result", "label": "恢复分支、资料与回执" }
   ],
-  "mainPath": ["save", "submit", "verify", "action", "convert", "publish"],
+  "mainPath": ["save", "submit", "verify", "action", "route-convert", "qc-publish", "receipt"],
   "nodes": [
-    { "id": "save", "lane": "device", "col": 0, "type": "database", "label": "保存原件", "sublabel": "含关联附件", "sources": [
-      { "path": "dashboard/src/imports/synced-intake.ts", "line": 56, "end_line": 80, "label": "哈希归档原件" },
-      { "path": "dashboard/src/imports/synced-intake.ts", "line": 100, "end_line": 114, "label": "先写主文件与附件" }
-    ] },
-    { "id": "submit", "lane": "device", "col": 1, "type": "frontend", "label": "写入 v5 申请", "sublabel": "路径、用途和动作", "sources": [
-      { "path": "dashboard/src/plugin/document-import-modal.ts", "line": 601, "end_line": 607, "label": "常规窗口传入相对路径" },
-      { "path": "dashboard/src/imports/synced-intake.ts", "line": 139, "end_line": 158, "label": "写入申请格式" }
-    ] },
-    { "id": "wait", "lane": "device", "col": 3, "type": "security", "label": "继续等待同步", "sublabel": "文件可能乱序到达", "sources": [
-      { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 143, "end_line": 180, "label": "主文件或附件尚未到齐" },
-      { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 217, "end_line": 224, "label": "等待与申请错误" }
-    ] },
-    { "id": "verify", "lane": "intake", "col": 2, "type": "security", "label": "核验申请与字节", "sublabel": "长度、哈希和幂等绑定", "sources": [
-      { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 125, "end_line": 137, "label": "重复请求只刷新回执" },
-      { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 166, "end_line": 181, "label": "附件和主文件快照" }
-    ] },
-    { "id": "action", "lane": "intake", "col": 3, "type": "backend", "label": "决定处理方式", "sublabel": "仅保存、复用或转换", "sources": [
-      { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 191, "end_line": 215, "label": "按 action 保存或入队" },
-      { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 489, "end_line": 550, "label": "查找已发布正文并复用" }
-    ] },
-    { "id": "convert", "lane": "intake", "col": 4, "type": "backend", "label": "执行选定转换", "sublabel": "原生、AI 或解析服务", "sources": [
-      { "path": "engine/src/okf_workspace/importers/routing.py", "line": 12, "end_line": 42, "label": "格式与方式路由" },
-      { "path": "engine/src/okf_workspace/importers/ai_direct.py", "line": 48, "end_line": 87, "label": "本地 Codex 转换" },
-      { "path": "engine/src/okf_workspace/importers/markdown_native.py", "line": 11, "end_line": 29, "label": "原生 Markdown 读取" }
-    ] },
-    { "id": "publish", "lane": "intake", "col": 5, "type": "backend", "label": "检查并发布", "sublabel": "QC、正文和引用附件", "sources": [
-      { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 419, "end_line": 442, "label": "QC 通过才发布" },
-      { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 251, "end_line": 314, "label": "发布并持久化成功记录" }
-    ] },
-    { "id": "reuse", "lane": "result", "col": 4, "type": "database", "label": "登记或复用资料", "sublabel": "仅保存可没有正文", "sources": [
-      { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 465, "end_line": 486, "label": "存原件并登记 Source" },
-      { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 518, "end_line": 550, "label": "复用记录与用途" }
-    ] },
-    { "id": "receipt", "lane": "result", "col": 5, "type": "database", "label": "刷新 Vault 回执", "sublabel": "同步接收器写入", "sources": [
-      { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 125, "end_line": 137, "label": "从绑定与执行记录刷新" },
-      { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 388, "end_line": 421, "label": "写入 receipt.md" }
-    ] }
+    {
+      "id": "save",
+      "lane": "device",
+      "col": 0,
+      "type": "database",
+      "label": "归档原件与附件",
+      "sublabel": "按 SHA-256 存 Vault（≤64 MiB）",
+      "sources": [
+        { "path": "dashboard/src/imports/synced-intake.ts", "line": 56, "end_line": 80, "label": "哈希归档原件" },
+        { "path": "dashboard/src/imports/synced-intake.ts", "line": 100, "end_line": 114, "label": "先写主文件与附件" }
+      ]
+    },
+    {
+      "id": "submit",
+      "lane": "device",
+      "col": 1,
+      "type": "frontend",
+      "label": "写入 v5 申请或直传",
+      "sublabel": "相对路径、用途、动作或 CLI/API",
+      "sources": [
+        { "path": "dashboard/src/imports/synced-intake.ts", "line": 139, "end_line": 158, "label": "写入 v5 request.md" },
+        { "path": "dashboard/src/plugin/document-import-modal.ts", "line": 601, "end_line": 607, "label": "常规窗口带相对路径" }
+      ]
+    },
+    {
+      "id": "wait",
+      "lane": "device",
+      "col": 2,
+      "type": "security",
+      "label": "继续等待同步",
+      "sublabel": "主文件或附件乱序未齐",
+      "sources": [
+        { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 143, "end_line": 180, "label": "检测主文件与附件完整" },
+        { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 217, "end_line": 224, "label": "等待与申请报错" }
+      ]
+    },
+    {
+      "id": "verify",
+      "lane": "intake",
+      "col": 1,
+      "type": "security",
+      "label": "核验字节与幂等",
+      "sublabel": "长度、SHA-256 与重复请求绑定",
+      "sources": [
+        { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 125, "end_line": 137, "label": "重复请求仅刷新回执" },
+        { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 166, "end_line": 181, "label": "核验文件快照" }
+      ]
+    },
+    {
+      "id": "action",
+      "lane": "intake",
+      "col": 2,
+      "type": "backend",
+      "label": "动作与复用判断",
+      "sublabel": "store、复用正文或 convert",
+      "sources": [
+        { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 191, "end_line": 215, "label": "按 action 保存或入队" },
+        { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 489, "end_line": 550, "label": "查找并复用已发布正文" }
+      ]
+    },
+    {
+      "id": "route-convert",
+      "lane": "intake",
+      "col": 3,
+      "type": "backend",
+      "label": "5 路转换分发",
+      "sublabel": "原生 · MinerU · MarkItDown · AI",
+      "sources": [
+        { "path": "engine/src/okf_workspace/importers/routing.py", "line": 12, "end_line": 42, "label": "格式与方法路由" },
+        { "path": "engine/src/okf_workspace/importers/adaptive_ocr.py", "line": 84, "end_line": 125, "label": "云端页/图自适应 OCR" },
+        { "path": "engine/src/okf_workspace/importers/ai_direct.py", "line": 48, "end_line": 87, "label": "Codex 沙盒直转" }
+      ]
+    },
+    {
+      "id": "qc-publish",
+      "lane": "intake",
+      "col": 4,
+      "type": "backend",
+      "label": "QC 校验并原子发布",
+      "sublabel": "Source、正文与仅引用附件",
+      "sources": [
+        { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 222, "end_line": 314, "label": "QC 通过发布并持久化" },
+        { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 419, "end_line": 442, "label": "发布前质量门禁" }
+      ]
+    },
+    {
+      "id": "reuse",
+      "lane": "result",
+      "col": 2,
+      "type": "database",
+      "label": "登记或复用 Source",
+      "sublabel": "仅存原件不创建空白正文",
+      "sources": [
+        { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 464, "end_line": 486, "label": "保存原件并登记 Source" },
+        { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 518, "end_line": 550, "label": "复用正文与合并用途" }
+      ]
+    },
+    {
+      "id": "retry-wait",
+      "lane": "result",
+      "col": 3,
+      "type": "security",
+      "label": "延迟等待 / 失败重跑",
+      "sublabel": "限流待恢复 · 换方式新 rev",
+      "sources": [
+        { "path": "engine/src/okf_workspace/importers/cloud_mineru.py", "line": 39, "end_line": 42, "label": "可重试远端错误" },
+        { "path": "docs/INTERFACES.md", "line": 126, "end_line": 131, "label": "恢复原任务与换方式重转" }
+      ]
+    },
+    {
+      "id": "receipt",
+      "lane": "result",
+      "col": 4,
+      "type": "database",
+      "label": "State 归档与回执",
+      "sublabel": "保留 export · 刷新 receipt.md",
+      "sources": [
+        { "path": "engine/src/okf_workspace/importers/pipeline.py", "line": 315, "end_line": 334, "label": "清理工作副本留 export" },
+        { "path": "engine/src/okf_workspace/importers/synced_intake.py", "line": 388, "end_line": 421, "label": "写入 Vault receipt.md" }
+      ]
+    }
   ],
   "edges": [
-    { "id": "saved-submit", "from": "save", "to": "submit", "variant": "emphasis" },
-    { "id": "submit-verify", "from": "submit", "to": "verify", "label": "LiveSync", "variant": "emphasis" },
+    { "id": "save-submit", "from": "save", "to": "submit", "variant": "emphasis" },
+    { "id": "submit-verify", "from": "submit", "to": "verify", "label": "LiveSync / 直传", "variant": "emphasis" },
     { "id": "verify-wait", "from": "verify", "to": "wait", "label": "文件未齐", "role": "branch" },
     { "id": "verify-action", "from": "verify", "to": "action", "label": "校验通过", "variant": "emphasis" },
-    { "id": "action-convert", "from": "action", "to": "convert", "label": "需要转档", "variant": "emphasis" },
-    { "id": "action-reuse", "from": "action", "to": "reuse", "label": "仅存或复用", "role": "branch" },
-    { "id": "convert-publish", "from": "convert", "to": "publish", "variant": "emphasis" },
-    { "id": "publish-receipt", "from": "publish", "to": "receipt", "label": "State 结果", "variant": "dashed" },
-    { "id": "reuse-receipt", "from": "reuse", "to": "receipt", "variant": "dashed" }
+    { "id": "action-reuse", "from": "action", "to": "reuse", "label": "store 或复用", "role": "branch" },
+    { "id": "action-convert", "from": "action", "to": "route-convert", "label": "需转换", "variant": "emphasis" },
+    { "id": "convert-retry", "from": "route-convert", "to": "retry-wait", "label": "限流/失败", "role": "branch" },
+    { "id": "convert-qc", "from": "route-convert", "to": "qc-publish", "label": "生成 export", "variant": "emphasis" },
+    { "id": "qc-retry", "from": "qc-publish", "to": "retry-wait", "label": "QC 未过", "role": "branch" },
+    { "id": "qc-receipt", "from": "qc-publish", "to": "receipt", "label": "发布成功", "variant": "emphasis" },
+    { "id": "reuse-receipt", "from": "reuse", "to": "receipt", "label": "刷新回执", "variant": "dashed" }
   ],
   "cards": [
-    { "dot": "cyan", "title": "设备申请与直接入口", "items": ["图中是 Obsidian 设备提交的离线路径。设备先写 Vault 原件和关联附件，再写申请。接收器兼容历史 v4 单文件申请，设备未同步齐全时继续等待。", "终端 okf import 和本地文档上传 API 可直接提交给 Engine，沿用原件存储、转换和发布规则。直接调用的响应与设备同步申请的 receipt.md 分别记录。"] },
-    { "dot": "amber", "title": "方式与恢复", "items": ["Markdown 直接读取并保留原 YAML。其他格式可选择 AI 直接转换、默认云端 MinerU、独立 MarkItDown 或已启用的自建 MinerU。质量设置影响 QC。", "暂时不可用时延迟重试。转换、QC 或发布失败时保留恢复依据。通过 QC 的同方式 export 可继续发布，更换方式须明确操作。"] },
-    { "dot": "emerald", "title": "两个持久化位置", "items": ["转换器先发布资料并持久化 State 结果，再清理工作副本。接收器另行刷新 Vault 的 receipt.md。原件与完整 export 保留，仅最终正文引用的附件随成果发布。", "回执和成果随 Vault 同步。各设备等完整副本到达后，再用 Obsidian 原生打开受支持的原件。"] }
+    {
+      "dot": "cyan",
+      "title": "五种转换后端与格式能力",
+      "items": [
+        "Markdown 自动走原生读取（原 YAML 进正文代码块）；其他格式可选默认 MinerU 云端（含 ≤40 页×4 图自适应 OCR）、独立 MarkItDown、显式启用的自建 MinerU 或 ai-direct（Codex 沙盒）。",
+        "旧 DOC/PPT 在 Windows 端经 Office COM 派生 OOXML 后提交，原件始终保留在 sources/originals/。"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "重试边界与双持久化",
+      "items": [
+        "限流/网络中断进入 waiting-for-mineru 或 waiting-for-parser 延迟重试；仅 QC 通过且发布失败可继续保存，更换 method 产生新 revision。",
+        "成功持久化 State（保留 export 与 QC，清理 working）后，同步接收器另行刷新 Vault 的 receipt.md 供各设备查看。"
+      ]
+    }
   ]
 }

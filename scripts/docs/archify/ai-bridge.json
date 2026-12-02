@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "OKF Workspace · AI 交接、显式接口与权限沙盒",
+    "locale": "zh-CN",
+    "output": "docs/architecture/visualizations/ai-bridge.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Susurrium/okf-workspace.git",
+      "revision": "a03d4946a154279c00f356cd0b61ed3ea47d4e55",
+      "link_mode": "local-only"
+    },
+    "views": [
+      {
+        "id": "bridge-handoff",
+        "label": "Claudian 与 okfBridge v1 交接",
+        "focus": ["user", "dashboard", "claudian", "codex", "vault"],
+        "note": "Dashboard 经冻结 Bridge v1 交接固定 Codex，去重双角色 Chip 并预填等待用户确认后执行。"
+      },
+      {
+        "id": "explicit-api",
+        "label": "Engine 显式 AI API 同步流",
+        "focus": ["dashboard", "engine", "codex", "vault"],
+        "note": "Engine 刷新索引并回读真实 Markdown，写入经快照版本校验（409）且仅限 ai:auto 区域。"
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "用户",
+      "sublabel": "触发、确认与审批",
+      "sources": [
+        { "path": "claudian/src/main.ts", "line": 161, "end_line": 172, "label": "独立打开 Claudian 或 Inline edit" }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "type": "frontend",
+      "label": "Dashboard",
+      "sublabel": "工作台与 API 客户端",
+      "sources": [
+        { "path": "dashboard/src/plugin/main.ts", "line": 695, "end_line": 727, "label": "组装并发送 Bridge 请求" },
+        { "path": "dashboard/src/api/vault-identity.ts", "line": 5, "end_line": 20, "label": "随写入附带 Vault fingerprint" }
+      ]
+    },
+    {
+      "id": "claudian",
+      "type": "security",
+      "label": "Claudian / Bridge",
+      "sublabel": "OkfBridge · PromptPolicy",
+      "sources": [
+        { "path": "claudian/src/integrations/okf/OkfBridge.ts", "line": 57, "end_line": 105, "label": "固定 Codex 与路径校验" },
+        { "path": "claudian/src/integrations/okf/OkfPromptPolicy.ts", "line": 1, "end_line": 51, "label": "三种提示模式策略" }
+      ]
+    },
+    {
+      "id": "codex",
+      "type": "external",
+      "label": "Codex / Provider",
+      "sublabel": "App Server 与沙盒",
+      "sources": [
+        { "path": "claudian/src/providers/codex/execution/CodexExecutionSession.ts", "line": 1173, "end_line": 1195, "label": "Codex App Server 会话" },
+        { "path": "claudian/src/providers/codex/execution/CodexExecutionSession.ts", "line": 1885, "end_line": 1927, "label": "read/write/plan 沙盒映射" }
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Engine AI API",
+      "sublabel": "检索回读与写区保护",
+      "sources": [
+        { "path": "engine/src/okf_workspace/ai/answer.py", "line": 62, "end_line": 93, "label": "检索问答与 actual_reads" },
+        { "path": "engine/src/okf_workspace/ai/writer.py", "line": 43, "end_line": 92, "label": "保留人工区与版本校验" }
+      ]
+    },
+    {
+      "id": "vault",
+      "type": "database",
+      "label": "当前 Vault",
+      "sublabel": "Kit、笔记与 ai:auto",
+      "sources": [
+        { "path": "engine/workspace/vault/AGENTS.md", "line": 8, "end_line": 41, "label": "写入授权与区域规则" }
+      ]
+    }
+  ],
+  "segments": [
+    { "from": 144, "to": 402, "label": "路径 A · Dashboard 经 okfBridge v1 交接 Codex（默认预填）" },
+    { "from": 422, "to": 606, "label": "路径 B · Engine 显式 AI API（问答 / 自测 / 受控编辑）" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "user", "to": "dashboard", "y": 170, "label": "点击整理/学习动作", "variant": "default" },
+    { "id": "m2", "from": "dashboard", "to": "claudian", "y": 204, "label": "handoff(prompt, paths, mode, skill)", "variant": "emphasis" },
+    { "id": "m3", "from": "claudian", "to": "vault", "y": 238, "label": "校验相对路径 · 读 AGENTS/Skill", "variant": "security" },
+    { "id": "m4", "from": "claudian", "to": "user", "y": 272, "label": "固定 Codex · 去重 Chip · 预填待发", "variant": "return" },
+    { "id": "m5", "from": "user", "to": "claudian", "y": 306, "label": "确认并发送消息", "variant": "emphasis" },
+    { "id": "m6", "from": "claudian", "to": "codex", "y": 340, "label": "注入 PromptMode + 沙盒权限", "variant": "security" },
+    { "id": "m7", "from": "codex", "to": "vault", "y": 374, "label": "经审批读写目标笔记", "variant": "emphasis" },
+    { "id": "m8", "from": "dashboard", "to": "engine", "y": 450, "label": "POST /ai/*（Bearer + 指纹）", "variant": "security" },
+    { "id": "m9", "from": "engine", "to": "vault", "y": 484, "label": "增量索引后回读真实 Markdown", "variant": "emphasis" },
+    { "id": "m10", "from": "engine", "to": "codex", "y": 518, "label": "调用已配置 Provider 生成", "variant": "dashed" },
+    { "id": "m11", "from": "engine", "to": "vault", "y": 552, "label": "快照校验(409) · 仅写 ai:auto", "variant": "security" },
+    { "id": "m12", "from": "engine", "to": "dashboard", "y": 586, "label": "返回内容、actual_reads 或 /undo", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "claudian", "from": 198, "to": 348, "type": "security" },
+    { "participant": "codex", "from": 334, "to": 382, "type": "external" },
+    { "participant": "engine", "from": 444, "to": 592, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "交接与独立会话边界",
+      "items": [
+        "用户直接打开 Claudian 可使用任意已配置 Provider 及 Inline edit；Bridge 交接固定走 Codex，不可用时明确报错绝不回退 Claude。",
+        "Source 与 Source Text 同名时以 type/title 或父目录区分 Chip；Prompt 模式（okf-native / claudian-full / custom-replace）仅影响新会话。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "受控写入与安全不变量",
+      "items": [
+        "read 仅问答比较、plan 仅制定方案、write 须在用户授权与沙盒审批下修改；Engine 受控写入保留人工区并支持 /changes/latest 与 /undo。",
+        "问答与自测返回 actual_reads 证明真实回读；任何路径都不会自动推断或写入 studied_at。"
+      ]
+    }
+  ]
+}

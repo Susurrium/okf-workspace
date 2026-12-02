@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="generator" content="archify 3.2.0">
   <meta name="archify-reader-contract" content="declared-wide-v1">
-  <title>信息流 · 收集、归档与资料复用</title>
+  <title>OKF Workspace · 信息流与 Vault/State 数据契约</title>
   <script>
     // Resolve the theme before first paint so light-preference users don't
     // see a dark flash. The toolbar script below re-applies with UI state.
@@ -5194,17 +5194,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
            data-preset-badge-blueprint="蓝图 / 修订 01"
            data-preset-badge-editorial="编辑风格 / 现场笔记">
         <div class="pulse-dot"></div>
-        <h1>信息流 · 收集、归档与资料复用</h1>
+        <h1>OKF Workspace · 信息流与 Vault/State 数据契约</h1>
       </div>
     </div>
 
-    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/Susurrium/okf-workspace","revision":"8b0e2915bff5e8274da57de49c15445e73c10487","shortRevision":"8b0e291","label":"Susurrium/okf-workspace","linkMode":"local-only"},"referenceCount":20,"nodes":{"capture":[{"path":"dashboard/src/plugin/vault-note-service.ts","line":127,"endLine":157,"label":"快速记录保存"},{"path":"docs/INTERFACES.md","line":402,"endLine":413,"label":"Web Clipper 输入与身份"}],"files":[{"path":"dashboard/src/imports/synced-intake.ts","line":56,"endLine":80,"label":"按 SHA-256 保存"},{"path":"dashboard/src/imports/synced-intake.ts","line":139,"endLine":158,"label":"提交处理选择"}],"feed":[{"path":"engine/src/okf_workspace/feeds/sync.py","line":830,"endLine":899,"label":"校验并持久化期次"}],"organize":[{"path":"engine/src/okf_workspace/notes/captures.py","line":298,"endLine":389,"label":"选目标后处理 Capture"},{"path":"engine/src/okf_workspace/notes/web_captures.py","line":303,"endLine":328,"label":"网页发布并消费 Capture"}],"intake":[{"path":"engine/src/okf_workspace/importers/publish.py","line":113,"endLine":152,"label":"资料写入入口"}],"cache":[{"path":"engine/src/okf_workspace/feeds/decisions.py","line":360,"endLine":418,"label":"用户保留与忽略"},{"path":"dashboard/src/feeds/open-digest.ts","line":63,"endLine":99,"label":"用户打开完整期次"}],"domain-notes":[{"path":"engine/src/okf_workspace/notes/create.py","line":65,"endLine":91,"label":"写入受管笔记"},{"path":"engine/src/okf_workspace/semantic/worker.py","line":209,"endLine":253,"label":"发布学习材料和 Wiki"}],"source":[{"path":"engine/src/okf_workspace/sources/publisher.py","line":219,"endLine":275,"label":"成对写入"},{"path":"engine/src/okf_workspace/sources/publisher.py","line":280,"endLine":356,"label":"用途按上下文合并"}],"digest":[{"path":"dashboard/src/feeds/open-digest.ts","line":63,"endLine":99,"label":"准备与创建缺失文件"}],"views":[{"path":"dashboard/src/plugin/vault-dashboard.ts","line":392,"endLine":451,"label":"从真实内容投影视图"}],"retrieval":[{"path":"engine/src/okf_workspace/retrieval/search.py","line":139,"endLine":211,"label":"显式、词法和向量候选"},{"path":"engine/src/okf_workspace/retrieval/context.py","line":38,"endLine":76,"label":"实际回读 Markdown"}],"reading":[{"path":"dashboard/src/feeds/service.ts","line":104,"endLine":127,"label":"期次与阅读摘要"},{"path":"dashboard/src/feeds/open-digest.ts","line":63,"endLine":99,"label":"原生打开汇总"}]}}</script>
+    <script id="archify-source-evidence-data" type="application/json">{"schemaVersion":1,"verified":true,"repository":{"url":"https://github.com/Susurrium/okf-workspace","revision":"a03d4946a154279c00f356cd0b61ed3ea47d4e55","shortRevision":"a03d494","label":"Susurrium/okf-workspace","linkMode":"local-only"},"referenceCount":29,"nodes":{"direct-capture":[{"path":"docs/USER-GUIDE.md","line":102,"endLine":125,"label":"原生日记、笔记与任务"},{"path":"dashboard/src/plugin/vault-note-service.ts","line":127,"endLine":157,"label":"快速记录保存"},{"path":"docs/INTERFACES.md","line":402,"endLine":413,"label":"Web Clipper 模板输入"}],"file-input":[{"path":"dashboard/src/imports/synced-intake.ts","line":56,"endLine":80,"label":"按哈希归档原件"},{"path":"dashboard/src/imports/synced-intake.ts","line":139,"endLine":158,"label":"写入 v5 导入申请"}],"feed-input":[{"path":"engine/src/okf_workspace/feeds/sync.py","line":830,"endLine":899,"label":"校验并落盘期次"}],"ops-input":[{"path":"engine/src/okf_workspace/semantic/service.py","line":48,"endLine":112,"label":"语义任务去重入队"},{"path":"engine/src/okf_workspace/importers/synced_intake.py","line":191,"endLine":215,"label":"导入转换入队"}],"edit-organize":[{"path":"dashboard/src/application/artifact-edit-policy.ts","line":18,"endLine":57,"label":"人工等价编辑边界"},{"path":"engine/src/okf_workspace/notes/captures.py","line":298,"endLine":389,"label":"整理后删除 Capture"},{"path":"engine/src/okf_workspace/notes/web_captures.py","line":303,"endLine":328,"label":"网页确定性发布"}],"intake-route":[{"path":"engine/src/okf_workspace/importers/publish.py","line":113,"endLine":152,"label":"文档入库与发布入口"}],"feed-decide":[{"path":"engine/src/okf_workspace/feeds/decisions.py","line":360,"endLine":418,"label":"五态人工决策"},{"path":"dashboard/src/feeds/open-digest.ts","line":63,"endLine":99,"label":"按需打开完整期次"}],"state-json":[{"path":"engine/src/okf_workspace/semantic/store.py","line":41,"endLine":55,"label":"语义任务 JSON 持久化"},{"path":"engine/src/okf_workspace/importers/pipeline.py","line":251,"endLine":314,"label":"保留完整 export 与 QC"}],"domain-notes":[{"path":"engine/workspace/vault/system/contracts/README.md","line":8,"endLine":21,"label":"ai:auto 与人工区边界"},{"path":"engine/src/okf_workspace/notes/create.py","line":65,"endLine":91,"label":"按 Contract 写入笔记"}],"source-pair":[{"path":"engine/src/okf_workspace/sources/publisher.py","line":219,"endLine":275,"label":"成对原子写入"},{"path":"engine/src/okf_workspace/sources/publisher.py","line":280,"endLine":356,"label":"用途幂等合并"}],"digest-note":[{"path":"dashboard/src/feeds/open-digest.ts","line":63,"endLine":99,"label":"创建缺失 Digest 文件"}],"state-catalog":[{"path":"engine/src/okf_workspace/state_index.py","line":27,"endLine":60,"label":"中断核对与损坏重建"},{"path":"engine/src/okf_workspace/retrieval/schema.py","line":1,"endLine":46,"label":"FTS5 与双链索引表"}],"views":[{"path":"dashboard/src/plugin/vault-dashboard.ts","line":392,"endLine":451,"label":"实时投影领域视图"}],"retrieval":[{"path":"engine/src/okf_workspace/retrieval/scanner.py","line":16,"endLine":35,"label":"扫描与工作台排除"},{"path":"engine/src/okf_workspace/retrieval/context.py","line":38,"endLine":76,"label":"回读磁盘真实 Markdown"}],"reading":[{"path":"dashboard/src/feeds/service.ts","line":104,"endLine":127,"label":"期次摘要与订阅阅读"}],"bg-monitor":[{"path":"dashboard/src/api/record-cache.ts","line":1,"endLine":40,"label":"快照版本分页缓存"},{"path":"engine/src/okf_workspace/importers/synced_intake.py","line":388,"endLine":421,"label":"投影 Vault receipt.md"}]}}</script>
     <script id="archify-i18n-data" type="application/json">{"locale":"zh-CN","messages":{"viewer.kind.frontend":"前端","viewer.kind.backend":"后端","viewer.kind.database":"数据库","viewer.kind.cloud":"云服务","viewer.kind.security":"安全","viewer.kind.messagebus":"消息总线","viewer.kind.external":"外部系统","viewer.kind.neutral":"中性","viewer.kind.node":"节点","viewer.kind.start":"开始","viewer.kind.active":"活动","viewer.kind.waiting":"等待","viewer.kind.decision":"决策","viewer.kind.success":"成功","viewer.kind.failure":"失败","viewer.toolbar.actions":"图表操作","viewer.theme.toggle.title":"切换主题（T）","viewer.theme.toggle":"切换颜色主题","viewer.theme.dark":"深色","viewer.theme.light":"浅色","viewer.preset.choose.title":"选择视觉风格（S 循环切换）","viewer.preset.choose":"选择视觉风格","viewer.preset.style":"风格","viewer.preset.menu":"视觉风格","viewer.preset.identity":"视觉表达","viewer.preset.cycles":"循环切换","viewer.preset.classic":"经典","viewer.preset.classic.short":"经典","viewer.preset.classic.hint":"稳定的技术默认风格","viewer.preset.flow":"信号流","viewer.preset.flow.short":"流动","viewer.preset.flow.hint":"突出动态流向","viewer.preset.blueprint":"蓝图","viewer.preset.blueprint.hint":"工程评审","viewer.preset.editorial":"编辑风格","viewer.preset.editorial.hint":"适合发布与上线说明","viewer.preset.badge.signalFlow":"信号流","viewer.preset.badge.blueprint":"蓝图 / 修订 01","viewer.preset.badge.editorial":"编辑风格 / 现场笔记","viewer.preset.badge.editorialPlate":"ARCHIFY / 图版 04","viewer.preset.current":"当前视觉风格：{style}。选择视觉风格","viewer.motion.live":"动态","viewer.motion.still":"静态","viewer.motion.pause":"暂停动效","viewer.motion.resume":"恢复动效","viewer.motion.reduced":"已根据减少动态效果偏好暂停动效","viewer.motion.hidden":"页面不可见时已暂停动效","viewer.motion.yielding":"暂停动效；当前让位于{owner}","viewer.motion.yielding.title":"动态预览已启用 · 正在让位于{owner}","viewer.owner.route":"路径探测","viewer.owner.lens":"语义透镜","viewer.owner.relationship":"关系预览","viewer.owner.intent":"意图追踪","viewer.owner.focus":"语义聚焦","viewer.owner.legend":"图例预览","viewer.owner.reader":"读者交互","viewer.present.enter":"进入演示模式","viewer.present.enter.title":"演示模式（F）","viewer.present.exit":"退出演示模式","viewer.present.exit.title":"退出演示模式（F 或 Escape）","viewer.present.present":"演示","viewer.present.exit.label":"退出","viewer.export.button":"导出","viewer.export.button.title":"导出图表（E）","viewer.export.diagram":"导出图表","viewer.export.menu":"导出","viewer.export.subtitle":"便携、整洁的输出","viewer.export.share":"分享","viewer.export.shareCard":"分享卡片","viewer.export.routeShareCard":"路径分享卡片","viewer.export.reachShareCard":"可达范围分享卡片","viewer.export.copyDiagram":"复制图表","viewer.export.clipboardPng":"复制 PNG 到剪贴板","viewer.export.raster":"位图","viewer.export.image":"图像","viewer.export.lossless":"无损图像","viewer.export.compact":"紧凑图像","viewer.export.modern":"现代图像格式","viewer.export.vectorMotion":"矢量与动效","viewer.export.vectorMotion.heading":"矢量与动效","viewer.export.editable":"可编辑矢量图","viewer.export.svg.auto":"SVG · 自动","viewer.export.svg.auto.hint":"匹配宿主主题","viewer.export.svg.light":"SVG · 浅色","viewer.export.svg.light.hint":"始终浅色","viewer.export.svg.dark":"SVG · 深色","viewer.export.svg.dark.hint":"始终深色","viewer.export.motion6s":"6 秒动效","viewer.export.unsupported":"当前浏览器不支持","viewer.export.clipboardUnsupported":"当前浏览器不支持写入图片剪贴板","viewer.export.clipboardUnsupported.short":"此浏览器不支持写入图片剪贴板。","viewer.export.motionUnavailable":"当前浏览器无法录制动效","viewer.export.webmUnavailable":"当前浏览器不支持 WebM","viewer.export.failed":"导出失败：{message}","viewer.export.unknownVariant":"未知的分享卡片类型：{variant}","viewer.export.routeRequired":"请先追踪路径，再导出路径分享卡片","viewer.export.reachRequired":"请先追踪编写可达范围，再导出可达范围分享卡片","viewer.export.unknown":"未知错误","viewer.export.routeFailed":"路径分享卡片导出失败：{message}","viewer.export.reachFailed":"可达范围分享卡片导出失败：{message}","viewer.export.copyFailed":"复制失败：{message}","viewer.export.copiedPng":"已将 PNG 复制到剪贴板","viewer.export.downloadedRoute":"已下载路径分享卡片","viewer.export.downloadedReach":"已下载可达范围分享卡片","viewer.export.downloadedWebm":"已下载 WebM","viewer.export.recording":"正在录制 6 秒动效…","viewer.export.card.routeSummary.one":"路径：{source} → {target} · {count} 步","viewer.export.card.routeSummary.other":"路径：{source} → {target} · {count} 步","viewer.export.card.reachSummary":"从{origin}开始的编写{direction} · {nodes} · {links} · 最深 {hops}","viewer.export.card.node.one":"{count} 个节点","viewer.export.card.node.other":"{count} 个节点","viewer.export.card.link.one":"{count} 条连接","viewer.export.card.link.other":"{count} 条连接","viewer.export.card.hop.one":"{count} 跳","viewer.export.card.hop.other":"{count} 跳","viewer.export.card.routeBadge":"ARCHIFY · 路径 · {hops}","viewer.export.card.reachBadge":"ARCHIFY · {direction}可达范围","viewer.export.direction.upstream":"上游","viewer.export.direction.downstream":"下游","viewer.export.error.canvasUnavailable":"无法为{label}使用画布","viewer.export.error.contextUnavailable":"无法为{label}创建二维画布上下文","viewer.export.error.toBlobUnavailable":"{label}无法使用 canvas.toBlob","viewer.export.error.toBlobNull":"{label}的 canvas.toBlob 未返回数据","viewer.export.error.variantsCombined":"无法同时组合多种分享卡片类型","viewer.export.error.viewerState":"分享卡片导出无法移除临时 Viewer 状态","viewer.export.error.routeState":"路径卡片导出无法安全保留已解析路径","viewer.export.error.reachState":"可达范围卡片导出无法安全保留编写的可达范围","viewer.export.error.webmRequirements":"WebM 动效导出需要追踪动画及浏览器 MediaRecorder 支持","viewer.export.error.mediaRecorder":"MediaRecorder 录制失败","viewer.export.error.emptyWebm":"MediaRecorder 生成了空的 WebM","viewer.export.error.webmBackground":"无法为 WebM 导出加载 SVG 背景","viewer.guide.title":"探索此系统","viewer.focus.selectedNodes":"已选择 {count} 个节点","viewer.guide.eyebrow":"图表指南","viewer.guide.close":"关闭图表指南","viewer.guide.inspecting":"正在检查已编译语义","viewer.guide.actions":"图表探索操作","viewer.guide.find":"查找任意节点","viewer.guide.find.hint":"搜索标签、职责、类型和稳定 ID。","viewer.guide.route":"追踪路径","viewer.guide.route.aria":"追踪有向路径","viewer.guide.route.hint":"查看两个语义节点如何按编写方向连接。","viewer.guide.map":"查看完整系统","viewer.guide.map.hint":"打开带实时视口和稳定节点的语义雷达。","viewer.guide.lens":"比较语义类型","viewer.guide.lens.hint":"统计角色、显示流量并比较直接编写的连接。","viewer.guide.present":"进入演示模式","viewer.guide.present.hint":"让实时图表占满视口，同时不改变导出。","viewer.guide.shortcuts":"其他键盘快捷键","viewer.guide.shortcut.export":"导出","viewer.guide.shortcut.theme":"主题","viewer.guide.shortcut.style":"风格","viewer.guide.shortcut.reset":"重置","viewer.guide.shortcut.zoomIn":"放大","viewer.guide.shortcut.zoomOut":"缩小","viewer.guide.shortcut.close":"关闭","viewer.guide.credit":"觉得好用？在 GitHub 给 Archify 点个 Star","viewer.guide.star":"Star","viewer.guide.facts":"{nodes} · {relationships}","viewer.guide.fact.node.one":"{count} 个语义节点","viewer.guide.fact.node.other":"{count} 个语义节点","viewer.guide.fact.relationship.one":"{count} 条关系","viewer.guide.fact.relationship.other":"{count} 条关系","viewer.guide.open":"打开图表指南","viewer.finder.title":"查找节点","viewer.finder.close":"关闭节点查找器","viewer.finder.placeholder":"搜索标签或 ID","viewer.finder.search":"搜索图表节点","viewer.finder.results":"图表节点","viewer.finder.empty":"没有匹配的节点","viewer.finder.result.focus":"聚焦{label}","viewer.finder.result.routeStart":"选择{label}作为路径起点","viewer.finder.result.routeTarget":"选择{label}作为路径终点，{links}","viewer.finder.status.empty":"没有匹配的节点","viewer.finder.status.count.one":"{count} 个匹配节点","viewer.finder.status.count.other":"{count} 个匹配节点","viewer.finder.noun.nodes":"个节点","viewer.finder.link.one":"{count} 条连接","viewer.finder.link.other":"{count} 条连接","viewer.finder.result.focus.one":"聚焦{label}，{count} 条相关连接","viewer.finder.result.focus.other":"聚焦{label}，{count} 条相关连接","viewer.finder.status.filtered":"{visible}/{available} {noun}","viewer.finder.status.all":"{available} {noun}","viewer.passport.eyebrow":"语义护照","viewer.passport.metadata":"节点元数据","viewer.passport.evidence":"已验证的源代码证据","viewer.passport.verified":"已验证来源","viewer.passport.verificationScope":"已按固定修订版本验证本地 Git 证据，未检查远程访问权限。","viewer.passport.reach":"编写可达范围","viewer.passport.reach.trace":"追踪编写的可达性","viewer.passport.upstream":"上游","viewer.passport.downstream":"下游","viewer.passport.upstream.trace":"追踪上游编写可达性","viewer.passport.downstream.trace":"追踪下游编写可达性","viewer.passport.close":"关闭语义护照","viewer.passport.move":"移动语义护照。可拖动、使用方向键移动，或按 Home 恢复自动位置。","viewer.passport.copy":"复制链接","viewer.passport.copy.focus":"复制聚焦节点的链接","viewer.passport.relations":"关系","viewer.passport.relations.show":"显示关联关系","viewer.passport.relations.hide":"隐藏关联关系","viewer.passport.relations.list":"关联关系","viewer.passport.copyRelation":"复制关系","viewer.passport.copyNode":"复制节点","viewer.passport.copyPinned":"复制固定关系的链接","viewer.passport.copySource":"复制来源节点的链接","viewer.passport.copy.focused.success":"已复制聚焦节点链接","viewer.passport.copy.pinned.success":"已复制固定关系链接","viewer.passport.copy.focused.failed":"无法复制聚焦节点链接","viewer.passport.copy.pinned.failed":"无法复制固定关系链接","viewer.passport.relationship.none":"没有关联关系","viewer.passport.relationship.count.one":"{count} 条关系","viewer.passport.relationship.count.other":"{count} 条关系","viewer.passport.relationship.show.one":"显示 {count} 条关联关系","viewer.passport.relationship.show.other":"显示 {count} 条关联关系","viewer.passport.relationship.summary":"{out} 条出向 · {in} 条入向{loops}","viewer.passport.relationship.loops":" · {count} 条自环","viewer.passport.relationship.explorer":"直接关系浏览器","viewer.passport.relationship.help":"使用方向键浏览关系。按 Enter 或空格键固定详情；按 Escape 清除。","viewer.passport.relationship.loopsBack":"回环","viewer.passport.relationship.connectsTo":"连接到","viewer.passport.relationship.connectsFrom":"连接自","viewer.passport.relationship.pinned":"已固定关系 · {from} → {to} · {label}","viewer.passport.relationship.inspect":"检查第 {index}/{total} 条关系：{from} 到 {to}，{label}。按 Enter 查看详情。","viewer.passport.relationship.group.out":"出向","viewer.passport.relationship.group.in":"入向","viewer.passport.relationship.group.loop":"自环","viewer.passport.relationship.row":"{group}：{relationship}，{neighbor}","viewer.passport.relationship.direction.out":"出 →","viewer.passport.relationship.direction.in":"← 入","viewer.passport.relationship.direction.loop":"自环","viewer.passport.sourceCount.one":"{count} 个已验证来源引用","viewer.passport.sourceCount.other":"{count} 个已验证来源引用","viewer.passport.repository.open":"打开已验证的仓库修订版本 {revision}","viewer.passport.source.open":"打开修订版本 {revision} 中已验证的来源 {path}","viewer.passport.source.openLink":"打开 ↗","viewer.passport.reach.upstream.one":"追踪 {count} 个上游编写节点","viewer.passport.reach.upstream.other":"追踪 {count} 个上游编写节点","viewer.passport.reach.downstream.one":"追踪 {count} 个下游编写节点","viewer.passport.reach.downstream.other":"追踪 {count} 个下游编写节点","viewer.passport.reach.noUpstream":"没有上游编写节点","viewer.passport.reach.noDownstream":"没有下游编写节点","viewer.passport.reach.status":"{direction} · {nodes} 个节点 · {links} 条连接 · 最深 {hops} 跳","viewer.route.eyebrow":"路径","viewer.route.start":"点击路径的起点","viewer.route.start.find":"查找起点","viewer.route.start.find.aria":"查找路径起点","viewer.route.copy":"复制链接","viewer.route.copy.aria":"复制已追踪路径的链接","viewer.route.clear":"清除","viewer.route.clear.aria":"清除路径探测","viewer.route.traced":"路径","viewer.route.pickTwo":"在图上点两个节点","viewer.route.pickOne":"在图上点一个节点","viewer.route.controls":"路径旅程控制","viewer.route.previous":"上一个路径位置","viewer.route.play":"播放路径旅程","viewer.route.pause":"暂停路径旅程","viewer.route.replay":"重播路径旅程","viewer.route.next":"下一个路径位置","viewer.route.journey":"旅程","viewer.route.pause.label":"暂停","viewer.route.replay.label":"重播","viewer.route.overview":"总览","viewer.route.overview.aria":"显示完整路径总览","viewer.route.instructions":"先点起点，再点终点，沿箭头方向找路。","viewer.route.destination":"从{label}出发，走到哪里？","viewer.route.destination.find":"查找目标","viewer.route.destination.find.aria":"查找可达的路径目标","viewer.route.differentDestination":"选择其他目标","viewer.route.distinct":"请选两个不同的节点。","viewer.route.unreachable":"走不到{label}","viewer.route.unreachable.detail":"沿箭头方向，从{source}走不到{target}。请选一个高亮节点。","viewer.route.start.instructions":"接着选终点，能走到的节点会亮起。","viewer.route.copy.success":"已复制路径链接","viewer.route.copy.failed":"无法复制路径链接","viewer.route.position":"路径位置 {index}/{total}：{label}","viewer.route.step":"第 {index}/{total} 步 · {phase} · {label}","viewer.route.motionRequired":"自动旅程需要动态模式","viewer.route.trigger.clear":"清除已追踪路径","viewer.route.overview.status":"{nodes} · {hops} · 最短路径","viewer.route.overview.node.one":"{count} 个节点","viewer.route.overview.node.other":"{count} 个节点","viewer.route.overview.hop.one":"{count} 步","viewer.route.overview.hop.other":"{count} 步","viewer.route.phase.playing":"播放中","viewer.route.phase.complete":"已完成","viewer.route.phase.inspecting":"检查中","viewer.route.destination.count.one":"有 {count} 个能走到的节点已高亮，点一下。","viewer.route.destination.count.other":"有 {count} 个能走到的节点已高亮，点一个。","viewer.route.noOutgoing":"这个节点没有向外的箭头。清除后换一个起点。","viewer.route.result.title":"{source} 到 {target}","viewer.route.finder.source.title":"选择路径起点","viewer.route.finder.source.placeholder":"搜索路径来源","viewer.route.finder.source.empty":"没有匹配的路径来源","viewer.route.finder.source.results":"可作为路径起点的节点","viewer.route.finder.source.noun":"个路径来源","viewer.route.finder.source.badge":"起点","viewer.route.finder.target.title":"从{label}出发的目标","viewer.route.finder.target.placeholder":"搜索可达目标","viewer.route.finder.target.empty":"没有匹配的可达目标","viewer.route.finder.target.results":"可达路径目标","viewer.route.finder.target.noun":"个可达目标","viewer.route.hop.one":"{count} 跳","viewer.route.hop.other":"{count} 跳","viewer.lens.eyebrow":"语义透镜","viewer.lens.title":"比较系统角色","viewer.lens.close":"关闭语义透镜","viewer.lens.instruction":"最多选择两种语义类型。选择一种可显示其真实流量；选择两种只比较直接编写的关系。","viewer.lens.kinds":"语义类型","viewer.lens.choose":"选择一种类型以检查其节点和相连关系。","viewer.lens.copy":"复制语义透镜链接","viewer.lens.clear":"清除语义透镜","viewer.lens.open":"打开语义透镜","viewer.lens.openActive":"打开当前语义透镜","viewer.lens.legend":"语义图例","viewer.lens.legend.inspect.one":"检查{label}，{count} 个节点","viewer.lens.legend.inspect.other":"检查{label}，{count} 个节点","viewer.lens.kind.count.one":"{label}，{count} 个节点","viewer.lens.kind.count.other":"{label}，{count} 个节点","viewer.lens.compare.one":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 条直接关系","viewer.lens.compare.other":"{first} → {second}：{forward} · {second} → {first}：{reverse} · 共 {count} 条直接关系","viewer.lens.single":"{nodes} · {relationships} · 已连接节点保持可见","viewer.lens.node.one":"{count} 个{label}节点","viewer.lens.node.other":"{count} 个{label}节点","viewer.lens.relationship.one":"{count} 条相连关系","viewer.lens.relationship.other":"{count} 条相连关系","viewer.radar.title":"语义雷达","viewer.radar.building":"正在构建总览","viewer.radar.openFull":"打开完整语义雷达","viewer.radar.open":"打开雷达","viewer.radar.close":"关闭语义雷达","viewer.radar.surface":"图表总览。点击节点进行聚焦，或使用方向键平移。","viewer.radar.click":"点击节点","viewer.radar.drag":"拖动平移","viewer.radar.space":"语义雷达需要更多地图可见空间。","viewer.radar.nodes":"语义图表雷达节点","viewer.radar.focus":"从语义雷达聚焦{label}","viewer.radar.status":"{count} 个节点 · {viewport}","viewer.radar.fullMap":"{count} 个节点 · 完整地图","viewer.radar.compacted":"已收紧雷达，避免遮挡语义护照或地图控件。","viewer.radar.cancelWaiting":"取消等待更多地图空间的语义雷达","viewer.radar.needsSpace":"语义雷达需要更多可见地图空间","viewer.radar.viewport.full":"完整地图","viewer.radar.viewport.width":"宽度 {percent}%","viewer.radar.viewport.scale":"视口 {percent}%","viewer.nav.controls":"图表视图控制","viewer.nav.route":"追踪有向路径","viewer.nav.route.title":"追踪路径（R）","viewer.nav.route.short":"路径","viewer.nav.radar":"打开语义雷达","viewer.nav.radar.title":"语义雷达（M）","viewer.nav.radar.short":"地图","viewer.nav.lens":"打开语义透镜","viewer.nav.lens.title":"语义透镜（L）","viewer.nav.lens.short":"透镜","viewer.nav.find":"查找节点","viewer.nav.find.title":"查找节点（/）","viewer.outline.title":"节点索引","viewer.rail.show":"要点与索引","viewer.rail.controls":"侧栏","viewer.rail.collapse":"收起侧栏","viewer.rail.bottom":"移到图下方","viewer.rail.right":"移到图右侧","viewer.nav.guide":"打开图表指南","viewer.nav.guide.title":"图表指南（?）","viewer.nav.zoomOut":"缩小","viewer.nav.zoomOut.title":"缩小（-）","viewer.nav.reset":"重置图表视图","viewer.nav.reset.title":"重置视图（0）","viewer.nav.read":"阅读","viewer.nav.zoomIn":"放大","viewer.nav.zoomIn.title":"放大（+）","viewer.nav.camera":"{hint}。重置图表视图","viewer.nav.camera.title":"{semantic}{hint} · 重置视图（0）","viewer.nav.camera.semantic":"语义相机已启用 · ","viewer.nav.level.map":"概览","viewer.nav.level.read":"阅读","viewer.nav.level.full":"完整","viewer.nav.level.auto":"自动","viewer.nav.detail.map":"放大以显示关系标签和节点上下文","viewer.nav.detail.read":"再次放大以显示标签和注释","viewer.nav.detail.full":"完整图表详情","viewer.intent.summary":"{label}。{out} 条出向，{in} 条入向{loops}。共 {total} 条连接。按 Enter 查看详情。","viewer.intent.loops":"，{count} 条自环","viewer.common.copied":"已复制","viewer.common.copyFailed":"复制失败","viewer.common.copyLink":"复制链接","viewer.common.clear":"清除","viewer.common.close":"关闭"}}</script>
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / 图版 04">
       <svg viewBox="0 0 853 720" data-reader-fit="intrinsic-height" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="stream">
-        <title id="archify-diagram-title">信息流 · 收集、归档与资料复用</title>
+        <title id="archify-diagram-title">OKF Workspace · 信息流与 Vault/State 数据契约</title>
         <desc id="archify-diagram-description">由 Archify 生成的数据流图。</desc>
         <!-- Definitions -->
         <defs>
@@ -5230,226 +5230,293 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         <!-- Data Stages -->
         <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="0" x="16" y="46" width="168" height="600" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="100" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">01 / 输入</text>
+        <text x="100" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">01 / 输入来源</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="1" x="231" y="46" width="168" height="600" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="315" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">02 / 接收与决定</text>
+        <text x="315" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">02 / 核验与决策</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="2" x="446" y="46" width="168" height="600" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="530" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">03 / 长期内容</text>
+        <text x="530" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">03 / 权威存储</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="3" x="661" y="46" width="168" height="600" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="745" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">04 / 展示与检索</text>
+        <text x="745" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">04 / 消费与回读</text>
 
         <!-- Flow paths -->
-        <path data-edge-from="capture" data-edge-to="organize" data-edge-label="记录与意图" data-edge-key="0" data-composition-points="163,157;252,157" d="M 163 157 L 252 157" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="files" data-edge-to="intake" data-edge-label="文件和申请" data-edge-key="1" data-composition-points="163,271;252,271" d="M 163 271 L 252 271" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="feed" data-edge-to="cache" data-edge-label="期次和条目" data-edge-key="2" data-composition-points="163,385;252,385" d="M 163 385 L 252 385" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="organize" data-edge-to="domain-notes" data-edge-label="人工归档" data-edge-key="3" data-composition-points="378,157;462,157" d="M 378 157 L 462 157" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="organize" data-edge-to="source" data-edge-label="保留网页" data-edge-key="4" data-composition-points="315,186;315,210;438,210;438,258;462,258" d="M 315 186 L 315 210 L 438 210 L 438 258 L 462 258" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="intake" data-edge-to="source" data-edge-label="入库" data-edge-key="5" data-composition-points="378,271;462,271" d="M 378 271 L 462 271" class="a-emphasis" data-animate="edge" style="--step:5" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="cache" data-edge-to="source" data-edge-label="确认保留" data-edge-key="6" data-composition-points="315,356;315,332;438,332;438,284;462,284" d="M 315 356 L 315 332 L 438 332 L 438 284 L 462 284" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="cache" data-edge-to="digest" data-edge-label="打开期次" data-edge-key="7" data-composition-points="378,385;462,385" d="M 378 385 L 462 385" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="source" data-edge-to="domain-notes" data-edge-label="明确生成" data-edge-key="8" data-composition-points="530,242;530,186" d="M 530 242 L 530 186" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="domain-notes" data-edge-to="views" data-edge-label="真实笔记" data-edge-key="9" data-composition-points="598,157;675,157" d="M 598 157 L 675 157" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="source" data-edge-to="retrieval" data-edge-label="资料与正文" data-edge-key="10" data-composition-points="598,271;675,271" d="M 598 271 L 675 271" class="a-emphasis" data-animate="edge" style="--step:10" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="digest" data-edge-to="reading" data-edge-label="完整内容" data-edge-key="11" data-composition-points="598,385;675,385" d="M 598 385 L 675 385" class="a-default" data-animate="edge" style="--step:11" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="direct-capture" data-edge-to="edit-organize" data-edge-label="内容与意图" data-edge-key="0" data-composition-points="167,157;248,157" d="M 167 157 L 248 157" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="file-input" data-edge-to="intake-route" data-edge-label="原件与申请" data-edge-key="1" data-composition-points="167,271;248,271" d="M 167 271 L 248 271" class="a-emphasis" data-animate="edge" style="--step:1" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="feed-input" data-edge-to="feed-decide" data-edge-label="期次条目" data-edge-key="2" data-composition-points="167,385;248,385" d="M 167 385 L 248 385" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="ops-input" data-edge-to="state-json" data-edge-label="持久化记录" data-edge-key="3" data-composition-points="167,499;248,499" d="M 167 499 L 248 499" class="a-dashed" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="edit-organize" data-edge-to="domain-notes" data-edge-label="保存与归档" data-edge-key="4" data-composition-points="382,157;460,157" d="M 382 157 L 460 157" class="a-emphasis" data-animate="edge" style="--step:4" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="edit-organize" data-edge-to="source-pair" data-edge-label="保留网页" data-edge-key="5" data-composition-points="315,186;315,210;436,210;436,258;460,258" d="M 315 186 L 315 210 L 436 210 L 436 258 L 460 258" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="intake-route" data-edge-to="source-pair" data-edge-label="入库" data-edge-key="6" data-composition-points="382,271;460,271" d="M 382 271 L 460 271" class="a-emphasis" data-animate="edge" style="--step:6" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="feed-decide" data-edge-to="source-pair" data-edge-label="确认保留" data-edge-key="7" data-composition-points="315,356;315,332;436,332;436,284;460,284" d="M 315 356 L 315 332 L 436 332 L 436 284 L 460 284" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="feed-decide" data-edge-to="digest-note" data-edge-label="打开期次" data-edge-key="8" data-composition-points="382,385;460,385" d="M 382 385 L 460 385" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="state-json" data-edge-to="state-catalog" data-edge-label="派生更新" data-edge-key="9" data-composition-points="382,499;460,499" d="M 382 499 L 460 499" class="a-dashed" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="source-pair" data-edge-to="domain-notes" data-edge-label="明确生成" data-edge-key="10" data-composition-points="530,242;530,186" d="M 530 242 L 530 186" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="domain-notes" data-edge-to="views" data-edge-label="实时投影" data-edge-key="11" data-composition-points="600,157;674,157" d="M 600 157 L 674 157" class="a-emphasis" data-animate="edge" style="--step:11" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="source-pair" data-edge-to="retrieval" data-edge-label="资料与正文" data-edge-key="12" data-composition-points="600,271;674,271" d="M 600 271 L 674 271" class="a-emphasis" data-animate="edge" style="--step:12" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="digest-note" data-edge-to="reading" data-edge-label="完整汇总" data-edge-key="13" data-composition-points="600,385;674,385" d="M 600 385 L 674 385" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="state-catalog" data-edge-to="bg-monitor" data-edge-label="分页与回执" data-edge-key="14" data-composition-points="600,499;674,499" d="M 600 499 L 674 499" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
 
         <!-- Nodes -->
-        <g id="node-capture" data-node-id="capture" data-node-label="Capture" tabindex="0" role="button" aria-label="聚焦Capture，随手记或网页剪藏, 01 / 输入" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="随手记或网页剪藏" data-node-context="01 / 输入">
-          <title>Capture · 随手记或网页剪藏 · 01 / 输入</title>
-          <rect x="37" y="128" width="126" height="58" rx="6" class="c-mask"/>
-          <rect x="37" y="128" width="126" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(43 134) scale(0.6875)">
+        <g id="node-direct-capture" data-node-id="direct-capture" data-node-label="写作、任务与剪藏" tabindex="0" role="button" aria-label="聚焦写作、任务与剪藏，原生笔记、Capture、网页, 01 / 输入来源" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="原生笔记、Capture、网页" data-node-context="01 / 输入来源">
+          <title>写作、任务与剪藏 · 原生笔记、Capture、网页 · 01 / 输入来源</title>
+          <rect x="33" y="128" width="134" height="58" rx="6" class="c-mask"/>
+          <rect x="33" y="128" width="134" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(39 134) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="100" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Capture</text>
-          <text data-detail="context" x="100" y="165" class="t-muted" font-size="7" text-anchor="middle">随手记或网页剪藏</text>
+          <text data-node-label="" data-detail-anchor="" x="100" y="161" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">写作、任务与剪藏</text>
+          <text data-detail="context" x="100" y="174.4" class="t-muted" font-size="7" text-anchor="middle">原生笔记、Capture、网页</text>
         </g>
 
-        <g id="node-files" data-node-id="files" data-node-label="文件与申请" tabindex="0" role="button" aria-label="聚焦文件与申请，Vault 原件和动作, 01 / 输入" aria-pressed="false" data-node-kind="database" data-node-sublabel="Vault 原件和动作" data-node-context="01 / 输入">
-          <title>文件与申请 · Vault 原件和动作 · 01 / 输入</title>
-          <rect x="37" y="242" width="126" height="58" rx="6" class="c-mask"/>
-          <rect x="37" y="242" width="126" height="58" rx="6" class="c-database" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(43 248) scale(0.6875)">
+        <g id="node-file-input" data-node-id="file-input" data-node-label="原件与 v5 申请" tabindex="0" role="button" aria-label="聚焦原件与 v5 申请，SHA-256 归档与附件, 01 / 输入来源" aria-pressed="false" data-node-kind="database" data-node-sublabel="SHA-256 归档与附件" data-node-context="01 / 输入来源">
+          <title>原件与 v5 申请 · SHA-256 归档与附件 · 01 / 输入来源</title>
+          <rect x="33" y="242" width="134" height="58" rx="6" class="c-mask"/>
+          <rect x="33" y="242" width="134" height="58" rx="6" class="c-database" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(39 248) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="91" y="263" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">文件与申请</text>
-          <text data-detail="context" x="100" y="279" class="t-muted" font-size="7" text-anchor="middle">Vault 原件和动作</text>
+          <text data-node-label="" data-detail-anchor="" x="100" y="275" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">原件与 v5 申请</text>
+          <text data-detail="context" x="100" y="288.4" class="t-muted" font-size="7" text-anchor="middle">SHA-256 归档与附件</text>
         </g>
 
-        <g id="node-feed" data-node-id="feed" data-node-label="Feed cache" tabindex="0" role="button" aria-label="聚焦Feed cache，本机 State 的期次, 01 / 输入" aria-pressed="false" data-node-kind="database" data-node-sublabel="本机 State 的期次" data-node-context="01 / 输入">
-          <title>Feed cache · 本机 State 的期次 · 01 / 输入</title>
-          <rect x="37" y="356" width="126" height="58" rx="6" class="c-mask"/>
-          <rect x="37" y="356" width="126" height="58" rx="6" class="c-database" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(43 362) scale(0.6875)">
+        <g id="node-feed-input" data-node-id="feed-input" data-node-label="Feed cache" tabindex="0" role="button" aria-label="聚焦Feed cache，本机 State 期次快照, 01 / 输入来源" aria-pressed="false" data-node-kind="database" data-node-sublabel="本机 State 期次快照" data-node-context="01 / 输入来源">
+          <title>Feed cache · 本机 State 期次快照 · 01 / 输入来源</title>
+          <rect x="33" y="356" width="134" height="58" rx="6" class="c-mask"/>
+          <rect x="33" y="356" width="134" height="58" rx="6" class="c-database" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(39 362) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="91" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Feed cache</text>
-          <text data-detail="context" x="100" y="393" class="t-muted" font-size="7" text-anchor="middle">本机 State 的期次</text>
+          <text data-node-label="" data-detail-anchor="" x="95" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Feed cache</text>
+          <text data-detail="context" x="100" y="393" class="t-muted" font-size="7" text-anchor="middle">本机 State 期次快照</text>
         </g>
 
-        <g id="node-organize" data-node-id="organize" data-node-label="明确归档" tabindex="0" role="button" aria-label="聚焦明确归档，指定笔记或保留网页, 02 / 接收与决定" aria-pressed="false" data-node-kind="backend" data-node-sublabel="指定笔记或保留网页" data-node-context="02 / 接收与决定">
-          <title>明确归档 · 指定笔记或保留网页 · 02 / 接收与决定</title>
-          <rect x="252" y="128" width="126" height="58" rx="6" class="c-mask"/>
-          <rect x="252" y="128" width="126" height="58" rx="6" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(258 134) scale(0.6875)">
+        <g id="node-ops-input" data-node-id="ops-input" data-node-label="任务与同步请求" tabindex="0" role="button" aria-label="聚焦任务与同步请求，转换、语义生成与游标, 01 / 输入来源" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="转换、语义生成与游标" data-node-context="01 / 输入来源">
+          <title>任务与同步请求 · 转换、语义生成与游标 · 01 / 输入来源</title>
+          <rect x="33" y="470" width="134" height="58" rx="6" class="c-mask"/>
+          <rect x="33" y="470" width="134" height="58" rx="6" class="c-messagebus" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(39 476) scale(0.6875)">
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+            <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
+            <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
+            <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="100" y="503" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">任务与同步请求</text>
+          <text data-detail="context" x="100" y="516.4" class="t-muted" font-size="7" text-anchor="middle">转换、语义生成与游标</text>
+        </g>
+
+        <g id="node-edit-organize" data-node-id="edit-organize" data-node-label="编辑、归档与剪藏" tabindex="0" role="button" aria-label="聚焦编辑、归档与剪藏，直写笔记或消费 Capture, 02 / 核验与决策" aria-pressed="false" data-node-kind="backend" data-node-sublabel="直写笔记或消费 Capture" data-node-context="02 / 核验与决策">
+          <title>编辑、归档与剪藏 · 直写笔记或消费 Capture · 02 / 核验与决策</title>
+          <rect x="248" y="128" width="134" height="58" rx="6" class="c-mask"/>
+          <rect x="248" y="128" width="134" height="58" rx="6" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(254 134) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="312" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">明确归档</text>
-          <text data-detail="context" x="315" y="165" class="t-muted" font-size="7" text-anchor="middle">指定笔记或保留网页</text>
+          <text data-node-label="" data-detail-anchor="" x="315" y="161" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">编辑、归档与剪藏</text>
+          <text data-detail="context" x="315" y="174.4" class="t-muted" font-size="7" text-anchor="middle">直写笔记或消费 Capture</text>
         </g>
 
-        <g id="node-intake" data-node-id="intake" data-node-label="文件导入" tabindex="0" role="button" aria-label="聚焦文件导入，登记或转换, 02 / 接收与决定" aria-pressed="false" data-node-kind="backend" data-node-sublabel="登记或转换" data-node-context="02 / 接收与决定">
-          <title>文件导入 · 登记或转换 · 02 / 接收与决定</title>
-          <rect x="252" y="242" width="126" height="58" rx="6" class="c-mask"/>
-          <rect x="252" y="242" width="126" height="58" rx="6" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(258 248) scale(0.6875)">
+        <g id="node-intake-route" data-node-id="intake-route" data-node-label="文件核验与转换" tabindex="0" role="button" aria-label="聚焦文件核验与转换，仅存原件、复用或 QC 发布, 02 / 核验与决策" aria-pressed="false" data-node-kind="backend" data-node-sublabel="仅存原件、复用或 QC 发布" data-node-context="02 / 核验与决策">
+          <title>文件核验与转换 · 仅存原件、复用或 QC 发布 · 02 / 核验与决策</title>
+          <rect x="248" y="242" width="134" height="58" rx="6" class="c-mask"/>
+          <rect x="248" y="242" width="134" height="58" rx="6" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(254 248) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="312" y="263" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">文件导入</text>
-          <text data-detail="context" x="315" y="279" class="t-muted" font-size="7" text-anchor="middle">登记或转换</text>
+          <text data-node-label="" data-detail-anchor="" x="315" y="275" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">文件核验与转换</text>
+          <text data-detail="context" x="315" y="288.4" class="t-muted" font-size="7" text-anchor="middle">仅存原件、复用或 QC 发布</text>
         </g>
 
-        <g id="node-cache" data-node-id="cache" data-node-label="打开或保留" tabindex="0" role="button" aria-label="聚焦打开或保留，Engine Feed 工作流, 02 / 接收与决定" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Engine Feed 工作流" data-node-context="02 / 接收与决定">
-          <title>打开或保留 · Engine Feed 工作流 · 02 / 接收与决定</title>
-          <rect x="252" y="356" width="126" height="58" rx="6" class="c-mask"/>
-          <rect x="252" y="356" width="126" height="58" rx="6" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(258 362) scale(0.6875)">
+        <g id="node-feed-decide" data-node-id="feed-decide" data-node-label="打开或五态决定" tabindex="0" role="button" aria-label="聚焦打开或五态决定，忽略、保留或现在生成, 02 / 核验与决策" aria-pressed="false" data-node-kind="backend" data-node-sublabel="忽略、保留或现在生成" data-node-context="02 / 核验与决策">
+          <title>打开或五态决定 · 忽略、保留或现在生成 · 02 / 核验与决策</title>
+          <rect x="248" y="356" width="134" height="58" rx="6" class="c-mask"/>
+          <rect x="248" y="356" width="134" height="58" rx="6" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(254 362) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="306" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">打开或保留</text>
-          <text data-detail="context" x="315" y="393" class="t-muted" font-size="7" text-anchor="middle">Engine Feed 工作流</text>
+          <text data-node-label="" data-detail-anchor="" x="315" y="389" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">打开或五态决定</text>
+          <text data-detail="context" x="315" y="402.4" class="t-muted" font-size="7" text-anchor="middle">忽略、保留或现在生成</text>
         </g>
 
-        <g id="node-domain-notes" data-node-id="domain-notes" data-node-label="领域笔记" tabindex="0" role="button" aria-label="聚焦领域笔记，日记、课程、项目和 Wiki, 03 / 长期内容" aria-pressed="false" data-node-kind="database" data-node-sublabel="日记、课程、项目和 Wiki" data-node-context="03 / 长期内容">
-          <title>领域笔记 · 日记、课程、项目和 Wiki · 03 / 长期内容</title>
-          <rect x="462" y="128" width="136" height="58" rx="6" class="c-mask"/>
-          <rect x="462" y="128" width="136" height="58" rx="6" class="c-database" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(468 134) scale(0.6875)">
+        <g id="node-state-json" data-node-id="state-json" data-node-label="权威 JSON（State）" tabindex="0" role="button" aria-label="聚焦权威 JSON（State），队列、转换导出与回执, 02 / 核验与决策" aria-pressed="false" data-node-kind="database" data-node-sublabel="队列、转换导出与回执" data-node-context="02 / 核验与决策">
+          <title>权威 JSON（State） · 队列、转换导出与回执 · 02 / 核验与决策</title>
+          <rect x="248" y="470" width="134" height="58" rx="6" class="c-mask"/>
+          <rect x="248" y="470" width="134" height="58" rx="6" class="c-database" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(254 476) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">领域笔记</text>
-          <text data-detail="context" x="530" y="165" class="t-muted" font-size="7" text-anchor="middle">日记、课程、项目和 Wiki</text>
+          <text data-node-label="" data-detail-anchor="" x="315" y="503" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">权威 JSON（State）</text>
+          <text data-detail="context" x="315" y="516.4" class="t-muted" font-size="7" text-anchor="middle">队列、转换导出与回执</text>
         </g>
 
-        <g id="node-source" data-node-id="source" data-node-label="Source / 正文" tabindex="0" role="button" aria-label="聚焦Source / 正文，身份、用途及 Source Text, 03 / 长期内容" aria-pressed="false" data-node-kind="database" data-node-sublabel="身份、用途及 Source Text" data-node-context="03 / 长期内容">
-          <title>Source / 正文 · 身份、用途及 Source Text · 03 / 长期内容</title>
-          <rect x="462" y="242" width="136" height="58" rx="6" class="c-mask"/>
-          <rect x="462" y="242" width="136" height="58" rx="6" class="c-database" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(468 248) scale(0.6875)">
+        <g id="node-domain-notes" data-node-id="domain-notes" data-node-label="领域笔记（Vault）" tabindex="0" role="button" aria-label="聚焦领域笔记（Vault），Profile v3 与写区隔离, 03 / 权威存储" aria-pressed="false" data-node-kind="database" data-node-sublabel="Profile v3 与写区隔离" data-node-context="03 / 权威存储">
+          <title>领域笔记（Vault） · Profile v3 与写区隔离 · 03 / 权威存储</title>
+          <rect x="460" y="128" width="140" height="58" rx="6" class="c-mask"/>
+          <rect x="460" y="128" width="140" height="58" rx="6" class="c-database" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(466 134) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="275" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Source / 正文</text>
-          <text data-detail="context" x="530" y="288.4" class="t-muted" font-size="7" text-anchor="middle">身份、用途及 Source Text</text>
+          <text data-node-label="" data-detail-anchor="" x="530" y="161" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">领域笔记（Vault）</text>
+          <text data-detail="context" x="530" y="174.4" class="t-muted" font-size="7" text-anchor="middle">Profile v3 与写区隔离</text>
         </g>
 
-        <g id="node-digest" data-node-id="digest" data-node-label="Digest" tabindex="0" role="button" aria-label="聚焦Digest，按需生成原生汇总, 03 / 长期内容" aria-pressed="false" data-node-kind="database" data-node-sublabel="按需生成原生汇总" data-node-context="03 / 长期内容">
-          <title>Digest · 按需生成原生汇总 · 03 / 长期内容</title>
-          <rect x="462" y="356" width="136" height="58" rx="6" class="c-mask"/>
-          <rect x="462" y="356" width="136" height="58" rx="6" class="c-database" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(468 362) scale(0.6875)">
+        <g id="node-source-pair" data-node-id="source-pair" data-node-label="Source/正文（Vault）" tabindex="0" role="button" aria-label="聚焦Source/正文（Vault），身份、用途与引用附件, 03 / 权威存储" aria-pressed="false" data-node-kind="database" data-node-sublabel="身份、用途与引用附件" data-node-context="03 / 权威存储">
+          <title>Source/正文（Vault） · 身份、用途与引用附件 · 03 / 权威存储</title>
+          <rect x="460" y="242" width="140" height="58" rx="6" class="c-mask"/>
+          <rect x="460" y="242" width="140" height="58" rx="6" class="c-database" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(466 248) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="530" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Digest</text>
-          <text data-detail="context" x="530" y="393" class="t-muted" font-size="7" text-anchor="middle">按需生成原生汇总</text>
+          <text data-node-label="" data-detail-anchor="" x="530" y="275" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Source/正文（Vault）</text>
+          <text data-detail="context" x="530" y="288.4" class="t-muted" font-size="7" text-anchor="middle">身份、用途与引用附件</text>
         </g>
 
-        <g id="node-views" data-node-id="views" data-node-label="领域视图" tabindex="0" role="button" aria-label="聚焦领域视图，Learning、Projects 等, 04 / 展示与检索" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Learning、Projects 等" data-node-context="04 / 展示与检索">
-          <title>领域视图 · Learning、Projects 等 · 04 / 展示与检索</title>
-          <rect x="675" y="128" width="140" height="58" rx="6" class="c-mask"/>
-          <rect x="675" y="128" width="140" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:10" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(681 134) scale(0.6875)">
+        <g id="node-digest-note" data-node-id="digest-note" data-node-label="Digest（Vault）" tabindex="0" role="button" aria-label="聚焦Digest（Vault），打开时惰性创建汇总, 03 / 权威存储" aria-pressed="false" data-node-kind="database" data-node-sublabel="打开时惰性创建汇总" data-node-context="03 / 权威存储">
+          <title>Digest（Vault） · 打开时惰性创建汇总 · 03 / 权威存储</title>
+          <rect x="460" y="356" width="140" height="58" rx="6" class="c-mask"/>
+          <rect x="460" y="356" width="140" height="58" rx="6" class="c-database" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(466 362) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="530" y="389" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Digest（Vault）</text>
+          <text data-detail="context" x="530" y="402.4" class="t-muted" font-size="7" text-anchor="middle">打开时惰性创建汇总</text>
+        </g>
+
+        <g id="node-state-catalog" data-node-id="state-catalog" data-node-label="SQLite 目录（State）" tabindex="0" role="button" aria-label="聚焦SQLite 目录（State），可重建查询目录与索引, 03 / 权威存储" aria-pressed="false" data-node-kind="database" data-node-sublabel="可重建查询目录与索引" data-node-context="03 / 权威存储">
+          <title>SQLite 目录（State） · 可重建查询目录与索引 · 03 / 权威存储</title>
+          <rect x="460" y="470" width="140" height="58" rx="6" class="c-mask"/>
+          <rect x="460" y="470" width="140" height="58" rx="6" class="c-database" data-animate="node" style="--step:10" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(466 476) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="530" y="503" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">SQLite 目录（State）</text>
+          <text data-detail="context" x="530" y="516.4" class="t-muted" font-size="7" text-anchor="middle">可重建查询目录与索引</text>
+        </g>
+
+        <g id="node-views" data-node-id="views" data-node-label="Dashboard 视图" tabindex="0" role="button" aria-label="聚焦Dashboard 视图，直读真实 Markdown, 04 / 消费与回读" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="直读真实 Markdown" data-node-context="04 / 消费与回读">
+          <title>Dashboard 视图 · 直读真实 Markdown · 04 / 消费与回读</title>
+          <rect x="674" y="128" width="142" height="58" rx="6" class="c-mask"/>
+          <rect x="674" y="128" width="142" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(680 134) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="745" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">领域视图</text>
-          <text data-detail="context" x="745" y="165" class="t-muted" font-size="7" text-anchor="middle">Learning、Projects 等</text>
+          <text data-node-label="" data-detail-anchor="" x="745" y="161" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Dashboard 视图</text>
+          <text data-detail="context" x="745" y="174.4" class="t-muted" font-size="7" text-anchor="middle">直读真实 Markdown</text>
         </g>
 
-        <g id="node-retrieval" data-node-id="retrieval" data-node-label="检索与复用" tabindex="0" role="button" aria-label="聚焦检索与复用，定位候选后回读正文, 04 / 展示与检索" aria-pressed="false" data-node-kind="backend" data-node-sublabel="定位候选后回读正文" data-node-context="04 / 展示与检索">
-          <title>检索与复用 · 定位候选后回读正文 · 04 / 展示与检索</title>
-          <rect x="675" y="242" width="140" height="58" rx="6" class="c-mask"/>
-          <rect x="675" y="242" width="140" height="58" rx="6" class="c-backend" data-animate="node" style="--step:11" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(681 248) scale(0.6875)">
+        <g id="node-retrieval" data-node-id="retrieval" data-node-label="检索与真文件回读" tabindex="0" role="button" aria-label="聚焦检索与真文件回读，FTS5 · 向量 · 排除工作台, 04 / 消费与回读" aria-pressed="false" data-node-kind="backend" data-node-sublabel="FTS5 · 向量 · 排除工作台" data-node-context="04 / 消费与回读">
+          <title>检索与真文件回读 · FTS5 · 向量 · 排除工作台 · 04 / 消费与回读</title>
+          <rect x="674" y="242" width="142" height="58" rx="6" class="c-mask"/>
+          <rect x="674" y="242" width="142" height="58" rx="6" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(680 248) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="743" y="263" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">检索与复用</text>
-          <text data-detail="context" x="745" y="279" class="t-muted" font-size="7" text-anchor="middle">定位候选后回读正文</text>
+          <text data-node-label="" data-detail-anchor="" x="745" y="275" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">检索与真文件回读</text>
+          <text data-detail="context" x="745" y="288.4" class="t-muted" font-size="7" text-anchor="middle">FTS5 · 向量 · 排除工作台</text>
         </g>
 
-        <g id="node-reading" data-node-id="reading" data-node-label="Today / Reading" tabindex="0" role="button" aria-label="聚焦Today / Reading，摘要和完整期次, 04 / 展示与检索" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="摘要和完整期次" data-node-context="04 / 展示与检索">
-          <title>Today / Reading · 摘要和完整期次 · 04 / 展示与检索</title>
-          <rect x="675" y="356" width="140" height="58" rx="6" class="c-mask"/>
-          <rect x="675" y="356" width="140" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(681 362) scale(0.6875)">
+        <g id="node-reading" data-node-id="reading" data-node-label="Today / Reading" tabindex="0" role="button" aria-label="聚焦Today / Reading，缓存摘要与原生期次, 04 / 消费与回读" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="缓存摘要与原生期次" data-node-context="04 / 消费与回读">
+          <title>Today / Reading · 缓存摘要与原生期次 · 04 / 消费与回读</title>
+          <rect x="674" y="356" width="142" height="58" rx="6" class="c-mask"/>
+          <rect x="674" y="356" width="142" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(680 362) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="745" y="389" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Today / Reading</text>
-          <text data-detail="context" x="745" y="402.4" class="t-muted" font-size="7" text-anchor="middle">摘要和完整期次</text>
+          <text data-detail="context" x="745" y="402.4" class="t-muted" font-size="7" text-anchor="middle">缓存摘要与原生期次</text>
+        </g>
+
+        <g id="node-bg-monitor" data-node-id="bg-monitor" data-node-label="进度分页与回执" tabindex="0" role="button" aria-label="聚焦进度分页与回执，快照分页与 receipt.md, 04 / 消费与回读" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="快照分页与 receipt.md" data-node-context="04 / 消费与回读">
+          <title>进度分页与回执 · 快照分页与 receipt.md · 04 / 消费与回读</title>
+          <rect x="674" y="470" width="142" height="58" rx="6" class="c-mask"/>
+          <rect x="674" y="470" width="142" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(680 476) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="745" y="503" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">进度分页与回执</text>
+          <text data-detail="context" x="745" y="516.4" class="t-muted" font-size="7" text-anchor="middle">快照分页与 receipt.md</text>
         </g>
 
         <!-- Flow labels -->
-        <g data-detail="context" data-edge-from="capture" data-edge-to="organize" data-edge-label="记录与意图" data-edge-key="0">
+        <g data-detail="context" data-edge-from="direct-capture" data-edge-to="edit-organize" data-edge-label="内容与意图" data-edge-key="0">
           <rect x="177" y="136" width="61" height="16" rx="4" class="c-mask"/>
-          <text x="207.5" y="147" class="t-edge-default" font-size="8" text-anchor="middle">记录与意图</text>
+          <text x="207.5" y="147" class="t-edge-emphasis" font-size="8" text-anchor="middle">内容与意图</text>
         </g>
-        <g data-detail="context" data-edge-from="files" data-edge-to="intake" data-edge-label="文件和申请" data-edge-key="1">
+        <g data-detail="context" data-edge-from="file-input" data-edge-to="intake-route" data-edge-label="原件与申请" data-edge-key="1">
           <rect x="177" y="250" width="61" height="16" rx="4" class="c-mask"/>
-          <text x="207.5" y="261" class="t-edge-emphasis" font-size="8" text-anchor="middle">文件和申请</text>
+          <text x="207.5" y="261" class="t-edge-emphasis" font-size="8" text-anchor="middle">原件与申请</text>
         </g>
-        <g data-detail="context" data-edge-from="feed" data-edge-to="cache" data-edge-label="期次和条目" data-edge-key="2">
-          <rect x="177" y="364" width="61" height="16" rx="4" class="c-mask"/>
-          <text x="207.5" y="375" class="t-edge-default" font-size="8" text-anchor="middle">期次和条目</text>
+        <g data-detail="context" data-edge-from="feed-input" data-edge-to="feed-decide" data-edge-label="期次条目" data-edge-key="2">
+          <rect x="181.9" y="364" width="51.2" height="16" rx="4" class="c-mask"/>
+          <text x="207.5" y="375" class="t-edge-default" font-size="8" text-anchor="middle">期次条目</text>
         </g>
-        <g data-detail="context" data-edge-from="organize" data-edge-to="domain-notes" data-edge-label="人工归档" data-edge-key="3">
-          <rect x="394.4" y="136" width="51.2" height="16" rx="4" class="c-mask"/>
-          <text x="420" y="147" class="t-edge-default" font-size="8" text-anchor="middle">人工归档</text>
+        <g data-detail="context" data-edge-from="ops-input" data-edge-to="state-json" data-edge-label="持久化记录" data-edge-key="3">
+          <rect x="177" y="478" width="61" height="16" rx="4" class="c-mask"/>
+          <text x="207.5" y="489" class="t-edge-dashed" font-size="8" text-anchor="middle">持久化记录</text>
         </g>
-        <g data-detail="context" data-edge-from="organize" data-edge-to="source" data-edge-label="保留网页" data-edge-key="4">
-          <rect x="350.9" y="189" width="51.2" height="16" rx="4" class="c-mask"/>
-          <text x="376.5" y="200" class="t-edge-default" font-size="8" text-anchor="middle">保留网页</text>
+        <g data-detail="context" data-edge-from="edit-organize" data-edge-to="domain-notes" data-edge-label="保存与归档" data-edge-key="4">
+          <rect x="390.5" y="136" width="61" height="16" rx="4" class="c-mask"/>
+          <text x="421" y="147" class="t-edge-emphasis" font-size="8" text-anchor="middle">保存与归档</text>
         </g>
-        <g data-detail="context" data-edge-from="intake" data-edge-to="source" data-edge-label="入库" data-edge-key="5">
-          <rect x="388" y="250" width="34" height="16" rx="4" class="c-mask"/>
-          <text x="405" y="261" class="t-edge-emphasis" font-size="8" text-anchor="middle">入库</text>
+        <g data-detail="context" data-edge-from="edit-organize" data-edge-to="source-pair" data-edge-label="保留网页" data-edge-key="5">
+          <rect x="349.9" y="189" width="51.2" height="16" rx="4" class="c-mask"/>
+          <text x="375.5" y="200" class="t-edge-default" font-size="8" text-anchor="middle">保留网页</text>
         </g>
-        <g data-detail="context" data-edge-from="cache" data-edge-to="source" data-edge-label="确认保留" data-edge-key="6">
-          <rect x="350.9" y="311" width="51.2" height="16" rx="4" class="c-mask"/>
-          <text x="376.5" y="322" class="t-edge-default" font-size="8" text-anchor="middle">确认保留</text>
+        <g data-detail="context" data-edge-from="intake-route" data-edge-to="source-pair" data-edge-label="入库" data-edge-key="6">
+          <rect x="389" y="250" width="34" height="16" rx="4" class="c-mask"/>
+          <text x="406" y="261" class="t-edge-emphasis" font-size="8" text-anchor="middle">入库</text>
         </g>
-        <g data-detail="context" data-edge-from="cache" data-edge-to="digest" data-edge-label="打开期次" data-edge-key="7">
-          <rect x="394.4" y="364" width="51.2" height="16" rx="4" class="c-mask"/>
-          <text x="420" y="375" class="t-edge-default" font-size="8" text-anchor="middle">打开期次</text>
+        <g data-detail="context" data-edge-from="feed-decide" data-edge-to="source-pair" data-edge-label="确认保留" data-edge-key="7">
+          <rect x="349.9" y="311" width="51.2" height="16" rx="4" class="c-mask"/>
+          <text x="375.5" y="322" class="t-edge-default" font-size="8" text-anchor="middle">确认保留</text>
         </g>
-        <g data-detail="context" data-edge-from="source" data-edge-to="domain-notes" data-edge-label="明确生成" data-edge-key="8">
+        <g data-detail="context" data-edge-from="feed-decide" data-edge-to="digest-note" data-edge-label="打开期次" data-edge-key="8">
+          <rect x="395.4" y="364" width="51.2" height="16" rx="4" class="c-mask"/>
+          <text x="421" y="375" class="t-edge-default" font-size="8" text-anchor="middle">打开期次</text>
+        </g>
+        <g data-detail="context" data-edge-from="state-json" data-edge-to="state-catalog" data-edge-label="派生更新" data-edge-key="9">
+          <rect x="395.4" y="478" width="51.2" height="16" rx="4" class="c-mask"/>
+          <text x="421" y="489" class="t-edge-dashed" font-size="8" text-anchor="middle">派生更新</text>
+        </g>
+        <g data-detail="context" data-edge-from="source-pair" data-edge-to="domain-notes" data-edge-label="明确生成" data-edge-key="10">
           <rect x="504.4" y="221" width="51.2" height="16" rx="4" class="c-mask"/>
           <text x="530" y="232" class="t-edge-default" font-size="8" text-anchor="middle">明确生成</text>
         </g>
-        <g data-detail="context" data-edge-from="domain-notes" data-edge-to="views" data-edge-label="真实笔记" data-edge-key="9">
-          <rect x="610.9" y="136" width="51.2" height="16" rx="4" class="c-mask"/>
-          <text x="636.5" y="147" class="t-edge-default" font-size="8" text-anchor="middle">真实笔记</text>
+        <g data-detail="context" data-edge-from="domain-notes" data-edge-to="views" data-edge-label="实时投影" data-edge-key="11">
+          <rect x="611.4" y="136" width="51.2" height="16" rx="4" class="c-mask"/>
+          <text x="637" y="147" class="t-edge-emphasis" font-size="8" text-anchor="middle">实时投影</text>
         </g>
-        <g data-detail="context" data-edge-from="source" data-edge-to="retrieval" data-edge-label="资料与正文" data-edge-key="10">
-          <rect x="606" y="250" width="61" height="16" rx="4" class="c-mask"/>
-          <text x="636.5" y="261" class="t-edge-emphasis" font-size="8" text-anchor="middle">资料与正文</text>
+        <g data-detail="context" data-edge-from="source-pair" data-edge-to="retrieval" data-edge-label="资料与正文" data-edge-key="12">
+          <rect x="606.5" y="250" width="61" height="16" rx="4" class="c-mask"/>
+          <text x="637" y="261" class="t-edge-emphasis" font-size="8" text-anchor="middle">资料与正文</text>
         </g>
-        <g data-detail="context" data-edge-from="digest" data-edge-to="reading" data-edge-label="完整内容" data-edge-key="11">
-          <rect x="610.9" y="364" width="51.2" height="16" rx="4" class="c-mask"/>
-          <text x="636.5" y="375" class="t-edge-default" font-size="8" text-anchor="middle">完整内容</text>
+        <g data-detail="context" data-edge-from="digest-note" data-edge-to="reading" data-edge-label="完整汇总" data-edge-key="13">
+          <rect x="611.4" y="364" width="51.2" height="16" rx="4" class="c-mask"/>
+          <text x="637" y="375" class="t-edge-default" font-size="8" text-anchor="middle">完整汇总</text>
+        </g>
+        <g data-detail="context" data-edge-from="state-catalog" data-edge-to="bg-monitor" data-edge-label="分页与回执" data-edge-key="14">
+          <rect x="606.5" y="478" width="61" height="16" rx="4" class="c-mask"/>
+          <text x="637" y="489" class="t-edge-dashed" font-size="8" text-anchor="middle">分页与回执</text>
         </g>
 
         <!-- Legend -->
@@ -5459,13 +5526,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path d="M 40 681 L 74 681" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
             <text x="83" y="684" class="t-muted" font-size="10" font-weight="500">主要数据</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="数据存储" data-legend-x="155" data-legend-baseline="684" data-legend-width="93">
-            <rect x="155" y="676" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
-            <text x="177" y="684" class="t-muted" font-size="10" font-weight="500">数据存储</text>
+          <g data-legend-semantic-kind="dashed" data-legend-x="155" data-legend-baseline="684" data-legend-width="105">
+            <path d="M 155 681 L 189 681" class="a-dashed" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+            <text x="198" y="684" class="t-muted" font-size="10" font-weight="500">异步批处理</text>
           </g>
-          <g data-legend-semantic-kind="default" data-legend-x="270" data-legend-baseline="684" data-legend-width="81">
-            <path d="M 270 681 L 304 681" class="a-default" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-            <text x="313" y="684" class="t-muted" font-size="10" font-weight="500">数据流</text>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="数据存储" data-legend-x="282" data-legend-baseline="684" data-legend-width="93">
+            <rect x="282" y="676" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
+            <text x="304" y="684" class="t-muted" font-size="10" font-weight="500">数据存储</text>
+          </g>
+          <g data-legend-semantic-kind="default" data-legend-x="397" data-legend-baseline="684" data-legend-width="81">
+            <path d="M 397 681 L 431 681" class="a-default" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+            <text x="440" y="684" class="t-muted" font-size="10" font-weight="500">数据流</text>
           </g>
         </g>
       </svg>
@@ -5647,34 +5718,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="cards">
       <div class="card">
         <div class="card-header">
-          <div class="card-dot cyan"></div>
-          <h3>Capture 的三种结局</h3>
-        </div>
-        <ul>
-          <li>留待处理时 Capture 仍在 Inbox。明确丢弃时移动到本地回收站。普通 Capture 归档时把原文存到 Reflection、Wiki、Study Guide、Lesson 或项目日志。目标成功保存后才移除 Capture。</li>
-          <li>Web Capture 保留时先按规范 URL 发布或复用 Source 与 Source Text。网页图片可稍后镜像，失败保留原链接。</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
           <div class="card-dot emerald"></div>
-          <h3>资料身份与生成选择</h3>
+          <h3>写区与身份契约</h3>
         </div>
         <ul>
-          <li>Source 按原件哈希或规范 URL 识别。Source Text 保存可读正文。用途按目的、课程和项目合并。明确暂存文件可进入 Inbox，Feed 未决定只留在候选。</li>
-          <li>稍后学习只记录用途，参考只保留资料。明确生成后才产生 Study Guide 或 Wiki。读已有笔记、直接写作和工作台数据见直接写作视图。</li>
+          <li>后台 AI 仅写 Contract 允许的 ai:auto 区域，保留 human:notes 与未知 YAML 字段；无人审阅的后台 Wiki 写 generated 标记。</li>
+          <li>dashboard: true 工作台与 .dashboard-backup/ 独立于默认检索索引与普通任务统计；Capture 整理成功后删除，丢弃进本地回收站。</li>
         </ul>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-dot amber"></div>
-          <h3>复用成果</h3>
+          <div class="card-dot cyan"></div>
+          <h3>State 双层存储与容错</h3>
         </div>
         <ul>
-          <li>待学资料进入 Learning，用户可继续整理 Guide 或形成 Wiki，并明确确认核验或学习完成。可索引文件进入候选库，问答最终回读实际文件。</li>
-          <li>Today 和 Reading 可浏览缓存摘要，用户打开完整期次时才创建缺失 Digest。完整订阅决策见订阅视图。</li>
+          <li>语义与转换记录以 JSON 为执行权威，SQLite 查询目录可中断核对或损坏重建，不改写 Vault。</li>
+          <li>Source 按原件哈希或规范 URL 去重，用途按 purpose + course + project 幂等合并；稍后学习不创建空白目标笔记。</li>
         </ul>
       </div>
     </div>
