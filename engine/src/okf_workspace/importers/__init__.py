@@ -3,6 +3,7 @@
 from .models import (
     ConversionMethod,
     ConversionStatus,
+    ImportAttachment,
     ImportIntent,
     ImportQuality,
     ImportRequest,
@@ -17,6 +18,7 @@ __all__ = [
     "ConversionStatus",
     "DocumentImportWorker",
     "DocumentImporter",
+    "ImportAttachment",
     "ImportIntent",
     "ImportQuality",
     "ImportRequest",

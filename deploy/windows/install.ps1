@@ -9,7 +9,7 @@ param(
     [int]$ApiPort = 8765,
     [string]$MinerUTokenFile = '',
     [ValidateSet('vlm', 'pipeline')][string]$MinerUModel = 'vlm',
-    [ValidateSet('mineru-cloud', 'markitdown-service', 'mineru-self-hosted')]
+    [ValidateSet('mineru-cloud', 'markitdown-service', 'mineru-self-hosted', 'ai-direct')]
     [string]$DefaultConversionMethod = 'mineru-cloud',
     [string]$MarkItDownUrl = 'http://127.0.0.1:18010',
     [string]$MarkItDownTokenFile = '',
@@ -21,6 +21,7 @@ param(
     [ValidateSet('codex', 'provider')][string]$AIMode = 'codex',
     [string]$CodexCommand = '',
     [string]$CodexModel = '',
+    [ValidateRange(1, 2147483647)][int]$AIConversionTimeoutSeconds = 900,
     [int]$SemanticTimeoutSeconds = 600,
     [int]$SemanticRetrievalTimeoutSeconds = 12,
     [string]$AIBaseUrl = '',
@@ -134,6 +135,9 @@ if (Test-Path -LiteralPath $configPath -PathType Leaf) {
     }
     if (-not $PSBoundParameters.ContainsKey('SemanticTimeoutSeconds') -and $existingConfig.PSObject.Properties.Name -contains 'semantic_timeout_seconds') {
         $SemanticTimeoutSeconds = [int]$existingConfig.semantic_timeout_seconds
+    }
+    if (-not $PSBoundParameters.ContainsKey('AIConversionTimeoutSeconds') -and $existingConfig.PSObject.Properties.Name -contains 'ai_conversion_timeout_seconds') {
+        $AIConversionTimeoutSeconds = [int]$existingConfig.ai_conversion_timeout_seconds
     }
     if (-not $PSBoundParameters.ContainsKey('SemanticRetrievalTimeoutSeconds') -and $existingConfig.PSObject.Properties.Name -contains 'semantic_retrieval_timeout_seconds') {
         $SemanticRetrievalTimeoutSeconds = [int]$existingConfig.semantic_retrieval_timeout_seconds
@@ -291,6 +295,7 @@ $config = [ordered]@{
     ai_mode = $AIMode
     codex_command = $(if ($CodexCommand) { Resolve-OkfPath $CodexCommand } else { '' })
     codex_model = $CodexModel.Trim()
+    ai_conversion_timeout_seconds = $AIConversionTimeoutSeconds
     ai_base_url = $AIBaseUrl.Trim()
     ai_model = $AIModel.Trim()
     ai_api_key_file = $(if ($AIApiKeyFile) { Resolve-OkfPath $AIApiKeyFile } else { '' })

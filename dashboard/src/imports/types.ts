@@ -1,12 +1,14 @@
 export type ImportIntent = "learn" | "wiki" | "source" | "later";
 export type ImportQuality = "high" | "quick";
 export type ImportParser = "auto" | "mineru" | "markitdown";
-export type ConversionMethod = "mineru-cloud" | "markitdown-service" | "mineru-self-hosted";
+export type ConversionMethod = "mineru-cloud" | "markitdown-service" | "mineru-self-hosted"
+  | "markdown-native" | "ai-direct";
+export type ImportParserName = "mineru" | "markitdown" | "markdown" | "ai";
 
 export interface ConversionMethodInfo {
   id: ConversionMethod;
   label: string;
-  parser: "mineru" | "markitdown";
+  parser: ImportParserName;
   enabled: boolean;
   configured: boolean;
   status: "configured" | "not-configured";
@@ -27,9 +29,13 @@ export const methodLabels: Record<ConversionMethod, string> = {
   "mineru-cloud": "MinerU 云解析",
   "markitdown-service": "MarkItDown",
   "mineru-self-hosted": "MinerU 自建服务",
+  "markdown-native": "Markdown 原文",
+  "ai-direct": "AI 直接转换",
 };
 
 export interface DocumentImportOptions {
+  relativePath?: string;
+  attachments?: { file: File; relativePath: string }[];
   /** Missing only on legacy requests, whose meaning remains conversion. */
   action?: "store" | "convert";
   intent: ImportIntent;
@@ -46,7 +52,7 @@ export interface DocumentImportOptions {
 export interface DocumentImportResult {
   conversion_id: string;
   status: "queued" | "converting" | "waiting-for-mineru" | "waiting-for-parser" | "ready" | "imported" | "failed";
-  parser: "mineru" | "markitdown";
+  parser: ImportParserName;
   method?: ConversionMethod;
   reused_existing?: boolean;
   source?: string;

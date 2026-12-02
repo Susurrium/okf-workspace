@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import threading
 import uuid
@@ -78,9 +79,10 @@ from okf_workspace.importers import (
     ImportRequest,
     ParserName,
 )
+from okf_workspace.importers.archive_paths import safe_relative_path
 from okf_workspace.importers.export import load_export_contract
 from okf_workspace.importers.methods import method_catalogue
-from okf_workspace.importers.models import ConversionMethod
+from okf_workspace.importers.models import ConversionMethod, ImportAttachment
 from okf_workspace.importers.publish import route_existing_import
 from okf_workspace.importers.state import ConversionBusyError, ConversionStore
 from okf_workspace.importers.synced_intake import SyncedDocumentIntake
@@ -116,6 +118,21 @@ from .auth import LocalTokenStore
 from .originals import original_routes
 
 MAX_DOCUMENT_UPLOAD_BYTES = 64 * 1024 * 1024
+
+
+def _save_document_upload(file: UploadFile, target: Path) -> None:
+    if file.size is not None and file.size > MAX_DOCUMENT_UPLOAD_BYTES:
+        raise HTTPException(413, "单个文件不得超过 64 MiB")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    total = 0
+    with target.open("wb") as output:
+        while chunk := file.file.read(1024 * 1024):
+            total += len(chunk)
+            if total > MAX_DOCUMENT_UPLOAD_BYTES:
+                raise HTTPException(413, "单个文件不得超过 64 MiB")
+            output.write(chunk)
+    if total == 0:
+        raise ValueError("上传文件为空")
 
 
 class CaptureRequest(BaseModel):
@@ -268,7 +285,7 @@ class SubscriptionRemoveRequest(SubscriptionMutationRequest):
 
 class RetryRequest(BaseModel):
     parser: Literal["mineru", "markitdown"] | None = None
-    method: Literal["mineru-cloud", "markitdown-service", "mineru-self-hosted"] | None = None
+    method: ConversionMethod | None = None
 
 
 class SemanticCreateRequest(BaseModel):
@@ -314,7 +331,8 @@ def _safe_checkpoint(repository: Path, message: str) -> None:
 
 def _conversion_public(record: dict[str, object], vault: Path) -> dict[str, object]:
     result = {
-        key: value for key, value in record.items() if key not in {"original_path", "source_sha256"}
+        key: value for key, value in record.items()
+        if key not in {"original_path", "source_sha256", "attachments", "ai_prompt"}
     }
     outputs_value = result.get("outputs")
     if not isinstance(result.get("stages"), dict) and isinstance(outputs_value, dict):
@@ -434,7 +452,7 @@ def create_app(
         if synced_intake_thread is not None:
             synced_intake_thread.join(timeout=2)
         if document_worker_thread is not None:
-            document_worker_thread.join(timeout=2)
+            document_worker_thread.join(timeout=10)
         if injected_worker_stop is not None:
             injected_worker_stop.set()
         if injected_worker_thread is not None:
@@ -945,32 +963,36 @@ def create_app(
         course: Annotated[str | None, Form()] = None,
         project: Annotated[str | None, Form()] = None,
         generate: Annotated[bool, Form()] = False,
+        relative_path: Annotated[str | None, Form()] = None,
+        attachments: Annotated[list[UploadFile] | None, File()] = None,
+        attachment_paths: Annotated[str, Form()] = "[]",
     ) -> dict[str, object]:
         filename = Path(file.filename or "upload.bin").name
         upload = configured.state / "uploads" / f"{uuid.uuid4()}-{filename}"
+        additional_uploads: list[Path] = []
         try:
-            if file.size is not None and file.size > MAX_DOCUMENT_UPLOAD_BYTES:
-                raise HTTPException(
-                    status_code=413,
-                    detail=f"document upload exceeds {MAX_DOCUMENT_UPLOAD_BYTES} bytes",
-                )
-            upload.parent.mkdir(parents=True, exist_ok=True)
-            total_bytes = 0
-            with upload.open("wb") as target:
-                while chunk := file.file.read(1024 * 1024):
-                    total_bytes += len(chunk)
-                    if total_bytes > MAX_DOCUMENT_UPLOAD_BYTES:
-                        raise HTTPException(
-                            status_code=413,
-                            detail=f"document upload exceeds {MAX_DOCUMENT_UPLOAD_BYTES} bytes",
-                        )
-                    target.write(chunk)
+            _save_document_upload(file, upload)
+            paths = cast(object, json.loads(attachment_paths))
+            if not isinstance(paths, list) or any(
+                not isinstance(item, str) for item in cast(list[object], paths)
+            ):
+                raise ValueError("attachment_paths 必须是相对路径列表")
+            if len(cast(list[str], paths)) != len(attachments or []):
+                raise ValueError("附件文件与相对路径数量不一致")
+            inputs: list[ImportAttachment] = []
+            for path, attached in zip(cast(list[str], paths), attachments or [], strict=True):
+                safe = safe_relative_path(path).as_posix()
+                target = upload.parent / f"{uuid.uuid4()}-{Path(safe).name}"
+                additional_uploads.append(target)
+                _save_document_upload(attached, target)
+                inputs.append(ImportAttachment(safe, target))
             if action not in {"store", "convert"}:
                 raise ValueError("不支持的导入操作")
             if action == "store":
                 saved = configured_importer.save_original(ImportRequest(
                     source=upload, source_filename=filename, intent=ImportIntent(intent),
                     course=course, project=project, generate=generate,
+                    relative_path=relative_path, attachments=tuple(inputs),
                 ))
                 return _conversion_public(saved, configured.vault)
             import_request = ImportRequest(
@@ -983,6 +1005,7 @@ def create_app(
                 course=course,
                 project=project,
                 generate=generate,
+                relative_path=relative_path, attachments=tuple(inputs),
             )
             if document_worker is not None:
                 queued = configured_importer.enqueue(import_request)
@@ -990,6 +1013,8 @@ def create_app(
             result = configured_importer.import_document(import_request)
         finally:
             upload.unlink(missing_ok=True)
+            for attached in additional_uploads:
+                attached.unlink(missing_ok=True)
         semantic_operation = DocumentImportWorker(
             configured_importer, semantic_service=semantic_service,
         ).enqueue_semantic(result.conversion_id)

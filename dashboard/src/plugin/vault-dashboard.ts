@@ -505,7 +505,8 @@ export class VaultDashboardReader {
   private async performScan(cache: DashboardCache): Promise<ScannedNote[]> {
     const current = localDate();
     const files = this.app.vault.getMarkdownFiles().filter((file) => {
-      if (file.path.startsWith("inbox/uploads/") || file.path.startsWith("system/imports/")) return false;
+      if (file.path.startsWith("inbox/uploads/") || file.path.startsWith("system/imports/")
+        || file.path.startsWith("sources/originals/")) return false;
       const root = file.path.split("/")[0] ?? "";
       return USER_ROOTS.has(root) && !["index.md", "log.md"].includes(file.name);
     });

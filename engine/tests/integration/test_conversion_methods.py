@@ -75,6 +75,10 @@ def test_selected_method_is_independent_of_quality(
     tmp_path: Path, method: ConversionMethod, quality: ImportQuality
 ) -> None:
     importer, request, clients = setup(tmp_path)
+    if method is ConversionMethod.MARKDOWN_NATIVE:
+        source = tmp_path / "document.md"
+        source.write_text("# Document\n\nUseful document body.", encoding="utf-8")
+        request = replace(request, source=source)
     result = importer.import_document(replace(request, method=method, quality=quality))
     record = cast(dict[str, Any], importer.store.load(result.conversion_id))
     assert record["method"] == method.value
@@ -299,6 +303,44 @@ def test_api_catalogue_legacy_aliases_and_format_validation(tmp_path: Path) -> N
         files={"file": ("image.png", b"image", "image/png")},
     )
     assert invalid.status_code == 400
+
+
+@pytest.mark.parametrize("method", [ConversionMethod.AI_DIRECT, ConversionMethod.MARKDOWN_NATIVE])
+def test_api_reconversion_accepts_new_methods(tmp_path: Path, method: ConversionMethod) -> None:
+    importer, request, clients = setup(tmp_path)
+    if method is ConversionMethod.MARKDOWN_NATIVE:
+        source = tmp_path / "note.md"
+        source.write_text("# Document\n\nUseful complete document content.", encoding="utf-8")
+        request = replace(request, source=source)
+    result = importer.import_document(replace(request, method=method))
+    paths = BrainPaths(importer.vault, importer.original_store.root, importer.state_root)
+    token = LocalTokenStore(paths.state).ensure()
+    client = cast(Any, TestClient(create_app(paths, document_importer=importer)))
+    response = client.post(
+        f"/documents/conversions/{result.conversion_id}/retry",
+        headers={"Authorization": f"Bearer {token}"}, json={"method": method.value},
+    )
+    assert response.status_code == 200, response.text
+    assert response.json()["method"] == method.value
+    assert clients[method].calls == 2
+
+
+def test_existing_text_reuse_requires_no_ai_converter(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    importer, request, _ = setup(tmp_path)
+    first = importer.import_document(request)
+    importer.method_clients.pop(ConversionMethod.AI_DIRECT)
+
+    def unavailable() -> Any:
+        raise RuntimeError("Codex is unavailable")
+
+    monkeypatch.setattr("okf_workspace.importers.pipeline.CodexSettings.from_env", unavailable)
+    reused = importer.enqueue(replace(
+        request, intent=ImportIntent.LATER, method=ConversionMethod.AI_DIRECT,
+    ))
+    assert reused["status"] == "imported"
+    assert cast(dict[str, str], reused["outputs"])["source_text"] == str(first.source_text)
 
 
 def test_deployment_preserves_method_settings_and_clears_empty_token(

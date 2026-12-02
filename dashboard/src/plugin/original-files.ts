@@ -43,8 +43,10 @@ export class OriginalFiles {
     try {
       const directory = originalDirectory(reference.digest);
       const direct = reference.path ? this.app.vault.getAbstractFileByPath(reference.path) : null;
+      const extension = "." + reference.filename.split(".").at(-1)!.toLowerCase();
       const file = direct instanceof TFile ? direct
-        : this.app.vault.getFiles().find((item) => item.path.startsWith(`${directory}/`) && isSupportedDocument(item));
+        : this.app.vault.getFiles().find((item) => item.path.startsWith(`${directory}/`)
+          && item.path.toLowerCase().endsWith(extension) && isSupportedDocument(item));
       if (!(file instanceof TFile)) {
         new Notice("原件尚未同步到本机，请等待 LiveSync 同步完成后再打开", 10_000);
         return;

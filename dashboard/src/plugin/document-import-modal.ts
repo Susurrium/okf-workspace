@@ -7,9 +7,11 @@ import {
   bindDocumentDropTarget,
   importFilesFromPicker,
   isSupportedDocument,
+  isMarkdownDocument,
   MAX_DOCUMENT_BYTES,
   type ImportFile,
 } from "../imports/drop.js";
+import { batchAttachments } from "../imports/batch-files.js";
 import { VaultNoteService } from "./vault-note-service.js";
 
 export type ImportOrigin = "today" | "inbox" | "learning" | "context" | "command";
@@ -33,6 +35,11 @@ export class DocumentImportModal extends Modal {
   private files: ImportFile[];
   private readonly relation: Relation;
   private running = false;
+  private preparingFiles = false;
+  private filesVersion = 0;
+  private attachmentError?: string;
+  private attachments = new Map<ImportFile, ImportFile[]>();
+  private companions = new Set<ImportFile>();
   private hadFailures = false;
   private closed = false;
   private readonly fileStates = new Map<ImportFile, string>();
@@ -100,7 +107,7 @@ export class DocumentImportModal extends Modal {
     this.titleEl.setText(this.reuseText ? "生成笔记" : "添加资料");
     const zone = this.contentEl.createDiv({ cls: "okf-document-import__drop okf-document-drop" });
     zone.createEl("strong", { text: Platform.isMobile ? "选择要导入的资料" : "把文件或整个文件夹拖到这里" });
-    zone.createDiv({ text: "支持 PDF、Word、PowerPoint 和图片；导入前可检查清单和归属。" });
+    zone.createDiv({ text: "支持 Markdown、PDF、Word、PowerPoint 和图片；可同时选择正文引用的附件。" });
     if (!this.reuseText) this.unbindDrop = bindDocumentDropTarget(zone, (files) => this.addFiles(files), this.showError);
     const pickers = zone.createDiv({ cls: "okf-document-import__pickers" });
     if (!this.reuseText) this.picker(pickers, "选择文件", false);
@@ -116,7 +123,7 @@ export class DocumentImportModal extends Modal {
         this.generate = false;
         this.skipUnsupported = false;
         this.renderProcessing();
-        if (this.action === "convert" && this.loadConverters && !this.catalogue && !this.loadingMethods) void this.fetchConverters();
+        if (this.needsConverter() && this.loadConverters && !this.catalogue && !this.loadingMethods) void this.fetchConverters();
       });
     this.processingContainer = settings.createDiv();
     this.renderProcessing();
@@ -132,8 +139,36 @@ export class DocumentImportModal extends Modal {
     this.submitButton = actions.createEl("button", { cls: "mod-cta", text: "保存原件", attr: { type: "button" } });
     this.submitButton.addEventListener("click", () => void this.submit());
     this.updateSubmit();
-    if (this.action === "convert" && this.loadConverters) void this.fetchConverters();
+    if (this.needsConverter() && this.loadConverters) void this.fetchConverters();
     else this.renderMethod();
+    if (this.files.some(item => isMarkdownDocument(item.file))) void this.prepareFiles();
+  }
+
+  private needsConverter(): boolean {
+    return this.action === "convert" && !this.reuseText && this.files.some(item =>
+      isSupportedDocument(item.file) && !isMarkdownDocument(item.file) && !this.companions.has(item));
+  }
+
+  private async prepareFiles(): Promise<void> {
+    const version = ++this.filesVersion;
+    this.preparingFiles = true;
+    this.updateSubmit();
+    try {
+      const attachments = await batchAttachments(this.files);
+      if (this.closed || version !== this.filesVersion) return;
+      this.attachments = attachments;
+      this.companions = new Set([...attachments.values()].flat().filter(item => !isMarkdownDocument(item.file)));
+      this.attachmentError = undefined;
+    } catch (error) {
+      if (this.closed || version !== this.filesVersion) return;
+      this.attachmentError = error instanceof Error ? error.message : String(error);
+    } finally {
+      if (!this.closed && version === this.filesVersion) {
+        this.preparingFiles = false;
+        this.renderProcessing();
+        if (this.needsConverter() && this.loadConverters && !this.catalogue && !this.loadingMethods) void this.fetchConverters();
+      }
+    }
   }
 
   private generationContainer?: HTMLElement;
@@ -152,13 +187,18 @@ export class DocumentImportModal extends Modal {
       parent.createDiv({ text: "使用已有正文生成笔记，保留原件和正文，不重新转换。" });
       this.generationContainer = parent.createDiv();
       this.renderGeneration();
+    } else if (!this.needsConverter() && this.files.some(item => isMarkdownDocument(item.file))) {
+      parent.createDiv({ text: "自动识别 Markdown，直接使用原文作为资料正文。" });
+      this.generationContainer = parent.createDiv();
+      this.renderGeneration();
     } else {
       parent.createDiv({ text: "保留原件并提取 Markdown 正文。电脑未运行时，转换请求会等待处理。" });
+      this.methodSelect = this.select(parent, "转换方式", [["auto", "使用默认方式"],
+        ...Object.entries(methodLabels).filter(([key]) => key !== "markdown-native")],
+        this.method, (value) => { this.method = value as ConversionMethod | "auto"; this.skipUnsupported = false; this.renderMethod(); });
+      this.methodDetail = parent.createDiv({ cls: "okf-dashboard__muted" });
       const advanced = parent.createEl("details");
       advanced.createEl("summary", { text: "转换设置" });
-      this.methodSelect = this.select(advanced, "转换方式", [["auto", "使用默认方式"], ...Object.entries(methodLabels)],
-        this.method, (value) => { this.method = value as ConversionMethod | "auto"; this.skipUnsupported = false; this.renderMethod(); });
-      this.methodDetail = advanced.createDiv({ cls: "okf-dashboard__muted" });
       this.select(advanced, "转换结果检查", [["quick", "标准检查"], ["high", "严格检查图片"]],
         this.quality, (value) => { this.quality = value as DocumentImportOptions["quality"]; });
       advanced.createDiv({ text: "严格检查会拦截图片缺失等问题，不会提高文字识别精度。" });
@@ -177,7 +217,13 @@ export class DocumentImportModal extends Modal {
   }
 
   private persistDraft(): void {
-    const files = this.files.filter(item => !["已提交", "已保存到本机"].includes(this.fileStates.get(item) ?? ""));
+    const pending = this.files.filter(item => !this.companions.has(item)
+      && !["已提交", "已保存到本机"].includes(this.fileStates.get(item) ?? ""));
+    const relatedFiles = pending.flatMap(item => {
+      const related = this.attachments.get(item) ?? item.attachments ?? [];
+      return related.filter(entry => this.files.includes(entry) || item.attachments?.includes(entry));
+    });
+    const files = [...new Set([...pending, ...relatedFiles])];
     this.saveDraft?.(files.length ? { files, relation: { ...this.relation }, action: this.action,
       intent: this.intent, generate: this.generate, generationKind: this.generationKind, quality: this.quality, method: this.method } : undefined);
   }
@@ -187,7 +233,7 @@ export class DocumentImportModal extends Modal {
     const input = parent.createEl("input", { attr: { type: "file", multiple: "" } });
     input.hidden = true;
     if (directory) input.setAttribute("webkitdirectory", "");
-    else input.accept = ".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.bmp,.gif";
+    else input.accept = ".md,.pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.webp,.bmp,.gif,.svg,.avif,.tif,.tiff,.txt,.csv";
     button.addEventListener("click", () => input.click());
     input.addEventListener("change", () => {
       if (input.files) this.addFiles(importFilesFromPicker(input.files));
@@ -462,8 +508,12 @@ export class DocumentImportModal extends Modal {
   }
 
   private unsupportedReason(item: ImportFile): string | undefined {
+    if (this.companions.has(item)) return undefined;
     if (!isSupportedDocument(item.file)) return "不支持的文件格式";
-    const info = this.action === "convert" ? this.catalogue?.methods.find((entry) => entry.id === this.method) : undefined;
+    const info = this.action === "convert" && !isMarkdownDocument(item.file)
+      ? this.catalogue?.methods.find((entry) => entry.id === this.method) : undefined;
+    if (!item.file.size) return "文件为空";
+    if ((this.attachments.get(item) ?? []).some(entry => !entry.file.size || entry.file.size > MAX_DOCUMENT_BYTES)) return "关联附件大小无效";
     if (item.file.size > (info?.max_upload_bytes ?? MAX_DOCUMENT_BYTES)) return "文件超过上传大小限制";
     const extension = "." + item.file.name.split(".").pop()!.toLowerCase();
     if (info && !info.extensions.includes(extension)) return `${info.label} 不支持 ${extension}`;
@@ -473,21 +523,37 @@ export class DocumentImportModal extends Modal {
   private addFiles(incoming: ImportFile[]): void {
     if (this.running) return;
     this.files.push(...incoming);
-    this.renderMethod();
+    void this.prepareFiles();
   }
 
   private renderFiles(): void {
     if (!this.fileList) return;
     this.fileList.empty();
     const accepted = this.files.filter((item) => this.isPending(item));
+    if (this.attachmentError) this.fileList.createDiv({ text: this.attachmentError, attr: { role: "alert" } });
     this.fileList.createDiv({
       text: `待保存 ${accepted.length} 个；${this.files.filter((item) => this.unsupportedReason(item)).length} 个文件不符合${this.action === "store" ? "保存" : "转换"}要求`,
     });
     const list = this.fileList.createEl("ul");
-    for (const item of this.files.slice(0, 200)) {
-      list.createEl("li", { text: `${this.unsupportedReason(item) ?? this.fileStates.get(item) ?? "待提交"} · ${item.relativePath}` });
+    const displayed = [...new Set([...this.files,
+      ...this.files.flatMap(item => this.attachments.get(item) ?? item.attachments ?? [])])];
+    for (const item of displayed.slice(0, 200)) {
+      const state = this.companions.has(item) || !this.files.includes(item) ? "关联附件" : this.unsupportedReason(item)
+        ?? this.fileStates.get(item) ?? (this.action === "convert" && isMarkdownDocument(item.file)
+          ? "直接使用 Markdown 正文" : this.action === "convert" ? `使用${this.method === "auto" ? "默认方式" : methodLabels[this.method]}转换` : "待保存");
+      const row = list.createEl("li", { text: `${state} · ${item.relativePath}` });
+      const remove = row.createEl("button", { text: "移出清单", attr: { type: "button", "aria-label": `移出 ${item.relativePath}` } });
+      remove.disabled = this.running || this.preparingFiles;
+      remove.addEventListener("click", () => {
+        if (remove.disabled) return;
+        this.files = this.files.filter(entry => entry !== item);
+        for (const parent of this.files) {
+          if (parent.attachments) parent.attachments = parent.attachments.filter(entry => entry !== item);
+        }
+        void this.prepareFiles();
+      });
     }
-    if (this.files.length > 200) this.fileList.createDiv({ text: `另有 ${this.files.length - 200} 个文件未展开显示` });
+    if (displayed.length > 200) this.fileList.createDiv({ text: `另有 ${displayed.length - 200} 个文件未展开显示` });
   }
 
   private updateSubmit(): void {
@@ -499,14 +565,15 @@ export class DocumentImportModal extends Modal {
     if (this.submitButton) this.submitButton.setText(this.running ? "正在保存…" : this.hadFailures ? "重试失败项" : this.reuseText ? "生成笔记" : this.action === "store"
       ? "保存原件" : this.generate ? "保存、转换并生成笔记" : "保存并转换正文");
     if (this.submitButton) this.submitButton.disabled = this.running || this.creatingRelation
-      || this.action === "convert" && (this.loadingMethods || Boolean(this.catalogueError)
+      || this.preparingFiles || Boolean(this.attachmentError)
+      || this.needsConverter() && (this.loadingMethods || Boolean(this.catalogueError)
       || Boolean(this.catalogue && this.method !== "auto" && (!info || !info.configured)))
       || !this.files.some((item) => this.isPending(item))
       || !this.skipUnsupported && this.files.some((item) => this.unsupportedReason(item));
   }
 
   private isPending(item: ImportFile): boolean {
-    return !this.unsupportedReason(item)
+    return !this.companions.has(item) && !this.unsupportedReason(item)
       && !["已提交", "已保存到本机"].includes(this.fileStates.get(item) ?? "");
   }
 
@@ -533,7 +600,11 @@ export class DocumentImportModal extends Modal {
         this.renderFiles();
         if (this.status) this.status.setText(`已提交 ${completed}/${files.length}；正在上传 ${item.relativePath}`);
         try {
-          await this.importFile(item.file, options);
+          await this.importFile(item.file, {
+            ...options, relativePath: item.relativePath,
+            method: isMarkdownDocument(item.file) ? "auto" : options.method,
+            attachments: this.attachments.get(item) ?? item.attachments,
+          });
           this.fileStates.set(item, this.synced ? "已保存到本机" : "已提交");
           completed++;
         } catch (error) {
@@ -567,7 +638,7 @@ export class DocumentReconversionModal extends Modal {
   public onOpen(): void {
     this.titleEl.setText("重新转换资料");
     this.contentEl.createDiv({ text: this.filename });
-    this.contentEl.createDiv({ text: "沿用原件和资料身份；已有正文包含人工修改时会保留正文，新结果可单独查看。" });
+    this.contentEl.createDiv({ text: "从原文件重新转换，成功后更新这份资料的正文。" });
     const choices = this.contentEl.createDiv();
     choices.createDiv({ text: "正在读取转换方式…" });
     void this.loadConverters().then((catalogue) => {
@@ -575,6 +646,7 @@ export class DocumentReconversionModal extends Modal {
       choices.empty();
       const extension = "." + this.filename.split(".").pop()!.toLowerCase();
       for (const method of catalogue.methods) {
+        if ((extension === ".md") !== (method.id === "markdown-native")) continue;
         const supported = method.extensions.includes(extension);
         const row = choices.createDiv();
         const button = row.createEl("button", { text: `使用 ${method.label} 重新转换` });

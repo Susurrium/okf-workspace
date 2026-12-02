@@ -10,23 +10,35 @@ from pathlib import Path
 class ParserName(StrEnum):
     MINERU = "mineru"
     MARKITDOWN = "markitdown"
+    MARKDOWN = "markdown"
+    AI = "ai"
 
 
 class ConversionMethod(StrEnum):
     MINERU_CLOUD = "mineru-cloud"
     MARKITDOWN_SERVICE = "markitdown-service"
     MINERU_SELF_HOSTED = "mineru-self-hosted"
+    MARKDOWN_NATIVE = "markdown-native"
+    AI_DIRECT = "ai-direct"
 
     @property
     def parser(self) -> ParserName:
-        return (
-            ParserName.MARKITDOWN
-            if self is ConversionMethod.MARKITDOWN_SERVICE else ParserName.MINERU
-        )
+        return {
+            self.MINERU_CLOUD: ParserName.MINERU,
+            self.MINERU_SELF_HOSTED: ParserName.MINERU,
+            self.MARKITDOWN_SERVICE: ParserName.MARKITDOWN,
+            self.MARKDOWN_NATIVE: ParserName.MARKDOWN,
+            self.AI_DIRECT: ParserName.AI,
+        }[self]
 
     @classmethod
     def from_parser(cls, parser: ParserName) -> ConversionMethod:
-        return cls.MARKITDOWN_SERVICE if parser is ParserName.MARKITDOWN else cls.MINERU_CLOUD
+        return {
+            ParserName.MINERU: cls.MINERU_CLOUD,
+            ParserName.MARKITDOWN: cls.MARKITDOWN_SERVICE,
+            ParserName.MARKDOWN: cls.MARKDOWN_NATIVE,
+            ParserName.AI: cls.AI_DIRECT,
+        }[parser]
 
 
 class ImportQuality(StrEnum):
@@ -59,6 +71,14 @@ class ConversionStatus(StrEnum):
 
 
 @dataclass(frozen=True, slots=True)
+class ImportAttachment:
+    relative_path: str
+    source: Path
+    sha256: str | None = None
+    size_bytes: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class ImportRequest:
     source: Path
     intent: ImportIntent
@@ -69,6 +89,11 @@ class ImportRequest:
     project: str | None = None
     generate: bool = False
     method: ConversionMethod | None = None
+    relative_path: str | None = None
+    attachments: tuple[ImportAttachment, ...] = ()
+    ai_model: str | None = None
+    ai_prompt: str | None = None
+    ai_prompt_version: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

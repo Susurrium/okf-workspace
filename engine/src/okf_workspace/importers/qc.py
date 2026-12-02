@@ -7,7 +7,7 @@ from pathlib import PurePosixPath
 
 from .archive import ASSET_SUFFIXES
 from .asset_links import asset_links, resolve_asset_path
-from .models import ParserExport, QCReport
+from .models import ParserExport, ParserName, QCReport
 
 _EMBEDDED_IMAGE = re.compile(r"!\[[^\]]*\]\((data:image/[^)]*)\)", re.IGNORECASE)
 _IMAGE_MARKDOWN = re.compile(r"!\[[^\]]*\]\([^)]+\)")
@@ -45,6 +45,10 @@ def inspect_export(export: ParserExport, *, strict_assets: bool = False) -> QCRe
     references = {
         path for link in asset_links(markdown)
         if (path := resolve_asset_path(link, assets)) is not None
+        and not (
+            export.parser is ParserName.MARKDOWN and link.wiki
+            and PurePosixPath(path).suffix.casefold() == ".md"
+        )
         and (link.image or PurePosixPath(path).suffix.casefold() in ASSET_SUFFIXES)
     }
     missing = sorted(reference for reference in references if reference not in assets)
@@ -75,7 +79,9 @@ def inspect_export(export: ParserExport, *, strict_assets: bool = False) -> QCRe
     text_without_links = _LINK_MARKDOWN.sub(r"\1", text_without_images)
     visible = sum(character.isalnum() for character in text_without_links)
     replacement_ratio = markdown.count("\ufffd") / max(1, len(markdown))
-    ocr_usable = visible >= 20 and replacement_ratio < 0.03
+    ocr_usable = bool(markdown) if export.parser is ParserName.MARKDOWN else (
+        visible >= 20 and replacement_ratio < 0.03
+    )
     checks["text_or_ocr_usable"] = ocr_usable
     visual_fallback = bool((references and not missing) or embedded) and not incomplete_embedded
     checks["visual_fallback_available"] = visual_fallback

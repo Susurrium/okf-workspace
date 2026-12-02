@@ -91,6 +91,7 @@ def apply_deployment_config(path: Path) -> BrainPaths:
         "OKF_AI_MODE": config.get("ai_mode"),
         "OKF_CODEX_COMMAND": config.get("codex_command"),
         "OKF_CODEX_MODEL": config.get("codex_model"),
+        "OKF_AI_CONVERSION_TIMEOUT_SECONDS": config.get("ai_conversion_timeout_seconds"),
         "OKF_AI_BASE_URL": config.get("ai_base_url"),
         "OKF_AI_MODEL": config.get("ai_model"),
         "OKF_AI_API_KEY_FILE": config.get("ai_api_key_file"),

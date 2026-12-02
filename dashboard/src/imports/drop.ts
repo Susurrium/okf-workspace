@@ -1,12 +1,17 @@
 export interface ImportFile {
   file: File;
   relativePath: string;
+  attachments?: ImportFile[];
 }
 
 export const DOCUMENT_EXTENSIONS = new Set([
-  "pdf", "doc", "docx", "ppt", "pptx", "png", "jpg", "jpeg", "webp", "bmp", "gif",
+  "md", "pdf", "doc", "docx", "ppt", "pptx", "png", "jpg", "jpeg", "webp", "bmp", "gif",
 ]);
 export const MAX_DOCUMENT_BYTES = 64 * 1024 * 1024;
+
+export function isMarkdownDocument(file: Pick<File, "name">): boolean {
+  return file.name.toLowerCase().endsWith(".md");
+}
 
 export function isSupportedDocument(file: Pick<File, "name">): boolean {
   return DOCUMENT_EXTENSIONS.has(file.name.split(".").at(-1)?.toLowerCase() ?? "");

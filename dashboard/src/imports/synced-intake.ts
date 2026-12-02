@@ -5,6 +5,8 @@ import { normalizeCaptureRelation } from "../domain/capture-context.js";
 import { isSupportedDocument, MAX_DOCUMENT_BYTES } from "./drop.js";
 import type { DocumentImportOptions } from "./types.js";
 import { ensureDocumentSyncCapacity } from "./sync-capacity.js";
+import { inputRelativePath } from "./batch-files.js";
+import type { ImportFile } from "./drop.js";
 
 export interface SavedDocumentImport {
   saved_path: string;
@@ -51,6 +53,35 @@ function contextReference(value: string | undefined, kind: "course" | "project")
   return normalizeCaptureRelation({ [kind]: raw })[kind];
 }
 
+async function saveOriginal(app: App, file: File): Promise<{ file: string; file_sha256: string; size_bytes: number }> {
+  if (!file.size || file.size > MAX_DOCUMENT_BYTES) throw new Error("单个文件必须大于 0 且不超过 64 MiB");
+  const filename = file.name.replace(/[<>:"/\\|?*\u0000-\u001f\[\]#^]/gu, "_").replace(/[. ]+$/gu, "");
+  if (!filename) throw new Error("文件名无效");
+  const bytes = await file.arrayBuffer();
+  if (bytes.byteLength !== file.size) throw new Error("文件读取不完整");
+  const digest = await digestBytes(bytes);
+  const directory = originalDirectory(digest);
+  const extension = "." + filename.split(".").at(-1)!.toLowerCase();
+  const existing = app.vault.getFiles().find(item => item.path.startsWith(`${directory}/`)
+    && item.path.toLowerCase().endsWith(extension));
+  const path = existing?.path ?? `${directory}/${filename}`;
+  for (const folder of ["sources", "sources/originals", directory]) {
+    if (!app.vault.getAbstractFileByPath(folder)) {
+      try { await app.vault.createFolder(folder); }
+      catch (error) { if (!app.vault.getAbstractFileByPath(folder)) throw error; }
+    }
+  }
+  if (!existing) {
+    try { await app.vault.createBinary(path, bytes); }
+    catch (error) { if (!(app.vault.getAbstractFileByPath(path) instanceof TFile)) throw error; }
+  }
+  const stored = app.vault.getAbstractFileByPath(path);
+  if (!(stored instanceof TFile) || await digestBytes(await app.vault.readBinary(stored)) !== digest) {
+    throw new Error("原件内容与校验值不符，已保留文件，请检查后重试");
+  }
+  return { file: `/${path}`, file_sha256: digest, size_bytes: bytes.byteLength };
+}
+
 /** Persist bytes first and the immutable user request last, entirely through Vault APIs. */
 export async function saveSyncedDocument(
   app: App,
@@ -61,7 +92,7 @@ export async function saveSyncedDocument(
   if (options.action === "store" && (options.generate || !["source", "later"].includes(options.intent))) {
     throw new Error("仅保存原件不能请求生成笔记");
   }
-  if (!isSupportedDocument(file)) throw new Error("支持 PDF、Word、PowerPoint 和常见图片");
+  if (!isSupportedDocument(file)) throw new Error("支持 Markdown、PDF、Word、PowerPoint 和常见图片");
   if (!file.size || file.size > MAX_DOCUMENT_BYTES) throw new Error("单个文件必须大于 0 且不超过 64 MiB");
   await ensureDocumentSyncCapacity(app);
   const requestId = recovery?.id ?? crypto.randomUUID();
@@ -70,13 +101,17 @@ export async function saveSyncedDocument(
   const filename = file.name.replace(/[<>:"/\\|?*\u0000-\u001f\[\]#^]/gu, "_").replace(/[. ]+$/gu, "");
   if (!filename) throw new Error("文件名无效");
   const requestPath = `${directory}/request.md`;
-  const bytes = await file.arrayBuffer();
-  if (bytes.byteLength !== file.size) throw new Error("文件读取不完整");
-  const sha256 = await digestBytes(bytes);
-  const originalRoot = originalDirectory(sha256);
-  const existingOriginal = app.vault.getFiles().find((item) =>
-    item.path.startsWith(`${originalRoot}/`) && isSupportedDocument(item));
-  const filePath = existingOriginal?.path ?? `${originalRoot}/${filename}`;
+  const original = await saveOriginal(app, file);
+  const sha256 = original.file_sha256;
+  const filePath = original.file.slice(1);
+  const attachments: Record<string, unknown>[] = [];
+  const seen = new Set([inputRelativePath(options.relativePath ?? file.name).toLowerCase()]);
+  for (const item of options.attachments ?? []) {
+    const relative = inputRelativePath(item.relativePath);
+    if (seen.has(relative.toLowerCase())) throw new Error(`附件相对路径重复：${relative}`);
+    seen.add(relative.toLowerCase());
+    attachments.push({ relative_path: relative, ...await saveOriginal(app, item.file) });
+  }
   const relation = {
     course: contextReference(options.course, "course"),
     project: contextReference(options.project, "project"),
@@ -93,31 +128,24 @@ export async function saveSyncedDocument(
       throw new Error("已有申请发生变化，已保留旧版待提交文件");
     }
   }
-  for (const path of ["sources", "sources/originals", originalRoot, "system", "system/imports", directory]) {
+  for (const path of ["system", "system/imports", directory]) {
     if (!app.vault.getAbstractFileByPath(path)) {
       try { await app.vault.createFolder(path); }
       catch (error) { if (!app.vault.getAbstractFileByPath(path)) throw error; }
     }
   }
-  const verify = async (): Promise<void> => {
-    const stored = app.vault.getAbstractFileByPath(filePath);
-    if (!(stored instanceof TFile) || await digestBytes(await app.vault.readBinary(stored)) !== sha256) {
-      throw new Error("原件内容与校验值不符，已保留文件，请检查后重试");
-    }
-  };
-  if (!existingOriginal) {
-    try { await app.vault.createBinary(filePath, bytes); }
-    catch (error) { if (!(app.vault.getAbstractFileByPath(filePath) instanceof TFile)) throw error; }
-  }
-  await verify();
   if (previous instanceof TFile) return { saved_path: filePath, request_path: requestPath, request_id: requestId };
   // No API, converter availability check, or device-local plugin data is
   // needed to submit. Engine resolves "auto" when it accepts the request.
   const fields: Record<string, unknown> = {
     type: "Document Import Request", title: filename, created_at: recovery?.createdAt ?? new Date().toISOString(),
     request_id: requestId, file: `/${filePath}`, filename, file_sha256: sha256,
-    size_bytes: bytes.byteLength, intent: options.intent,
-    ...(options.action ? { request_version: 4, action: options.action } : {}),
+    size_bytes: original.size_bytes, intent: options.intent,
+    ...(options.action ? { request_version: options.relativePath || attachments.length ? 5 : 4, action: options.action } : {}),
+    ...(options.relativePath || attachments.length ? {
+      request_version: 5, action: options.action ?? "convert",
+      relative_path: inputRelativePath(options.relativePath ?? file.name), attachments,
+    } : {}),
     ...(options.action === "store" ? {} : {
       quality: options.quality, method: options.method ?? "auto", generate: options.generate,
     }),
@@ -141,6 +169,35 @@ function localPath(value: unknown): string | undefined {
   const path = value.replace(/^\//u, "");
   if (path.split("/").some((part) => !part || part === "." || part === ".." || /[:\\]/u.test(part))) return undefined;
   return path;
+}
+
+export async function savedDocumentInputs(app: App, digest: string): Promise<{
+  relativePath?: string;
+  attachments: ImportFile[];
+}> {
+  const requests = app.vault.getMarkdownFiles().filter(item =>
+    /^system\/imports\/[0-9a-f-]+\/request\.md$/u.test(item.path));
+  for (const request of requests.sort((left, right) => right.stat.ctime - left.stat.ctime)) {
+    const fields = documentFields(await app.vault.cachedRead(request));
+    if (fields.file_sha256 !== digest || !Array.isArray(fields.attachments)) continue;
+    const attachments: ImportFile[] = [];
+    for (const raw of fields.attachments) {
+      if (!raw || typeof raw !== "object" || typeof raw.relative_path !== "string"
+        || typeof raw.file_sha256 !== "string") throw new Error("已有附件申请格式无效");
+      const path = localPath(raw.file);
+      if (!path?.startsWith(`${originalDirectory(raw.file_sha256)}/`)) throw new Error("已有附件路径无效");
+      const file = app.vault.getAbstractFileByPath(path);
+      if (!(file instanceof TFile)) throw new Error(`关联附件尚未同步：${raw.relative_path}`);
+      const bytes = await app.vault.readBinary(file);
+      if (bytes.byteLength !== raw.size_bytes || await digestBytes(bytes) !== raw.file_sha256) {
+        throw new Error(`关联附件内容与申请不符：${raw.relative_path}`);
+      }
+      attachments.push({ file: new File([bytes], file.name), relativePath: inputRelativePath(raw.relative_path) });
+    }
+    return { relativePath: typeof fields.relative_path === "string" ? inputRelativePath(fields.relative_path) : undefined,
+      attachments };
+  }
+  return { attachments: [] };
 }
 
 /** Receipts are a display projection; mobile never runs Engine's state machine. */

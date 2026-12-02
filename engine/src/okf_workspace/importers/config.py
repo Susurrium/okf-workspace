@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,12 +23,16 @@ class ImportSettings:
     markitdown_token_file: Path | None = None
     default_conversion_method: ConversionMethod = ConversionMethod.MINERU_CLOUD
     mineru_self_hosted_enabled: bool = False
+    ai_conversion_timeout_seconds: float = 900.0
 
     @classmethod
     def from_env(cls) -> ImportSettings:
         token = os.environ.get("OKF_MARKITDOWN_TOKEN_FILE", "").strip()
         mineru_token = os.environ.get("OKF_MINERU_TOKEN_FILE", "").strip()
         return cls(
+            ai_conversion_timeout_seconds=float(os.environ.get(
+                "OKF_AI_CONVERSION_TIMEOUT_SECONDS", "900",
+            )),
             default_conversion_method=ConversionMethod(os.environ.get(
                 "OKF_DEFAULT_CONVERSION_METHOD", "mineru-cloud",
             ).strip()),
@@ -52,6 +57,11 @@ class ImportSettings:
         )
 
     def __post_init__(self) -> None:
+        if (not math.isfinite(self.ai_conversion_timeout_seconds)
+                or self.ai_conversion_timeout_seconds <= 0):
+            raise ValueError("AI 转换时限必须是大于 0 的有限秒数")
+        if self.default_conversion_method is ConversionMethod.MARKDOWN_NATIVE:
+            raise ValueError("Markdown 原文读取由文件格式自动选择")
         if self.mineru_model not in {"vlm", "pipeline"}:
             raise ValueError("MinerU cloud model must be vlm or pipeline")
         if not self.mineru_ssh_host or any(

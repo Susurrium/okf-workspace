@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from markdown_it import MarkdownIt
+
 from okf_workspace.ingestion import FILE_IMPORT
 from okf_workspace.okf.file_io import FileWriteConflict, atomic_write_bytes, file_sha256
 from okf_workspace.okf.frontmatter import OkfDocument, render_document
@@ -15,7 +17,7 @@ from okf_workspace.okf.paths import resolve_bundle_path, slugify
 from okf_workspace.sources import SourcePublisher
 
 from .asset_links import referenced_assets, rewrite_asset_links
-from .models import ImportIntent, ImportRequest, OriginalRecord, ParserExport
+from .models import ImportIntent, ImportRequest, OriginalRecord, ParserExport, ParserName
 
 _HEADING = re.compile(r"^#\s+(.+?)\s*$", re.MULTILINE)
 
@@ -30,6 +32,12 @@ class PublishedImport:
 
 
 def _title(export: ParserExport, original: OriginalRecord) -> str:
+    if export.parser is ParserName.MARKDOWN:
+        tokens = MarkdownIt().parse(export.markdown)
+        for index, token in enumerate(tokens[:-1]):
+            if token.type == "heading_open" and token.tag == "h1":
+                return tokens[index + 1].content
+        return Path(original.filename).stem
     match = _HEADING.search(export.markdown)
     return match.group(1).strip() if match else Path(original.filename).stem
 
@@ -232,9 +240,14 @@ def _publish_import_locked(
     # Body links describe durable dependencies; the complete parser inventory lives in State.
     text_fields.pop("assets", None)
     text_title = text_fields.get("title")
-    text_document.body = _ensure_h1(
-        markdown,
-        text_title if isinstance(text_title, str) and text_title.strip() else title,
+    native_body = markdown
+    if export.parser is ParserName.MARKDOWN and not any(
+        token.type == "heading_open" and token.tag == "h1"
+        for token in MarkdownIt().parse(markdown)
+    ):
+        native_body = f"# {title}\n\n{markdown}"
+    text_document.body = native_body if export.parser is ParserName.MARKDOWN else _ensure_h1(
+        markdown, text_title if isinstance(text_title, str) and text_title.strip() else title,
     )
     text_sha256 = hashlib.sha256(
         render_document(text_fields, text_document.body).encode("utf-8"),

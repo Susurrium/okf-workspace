@@ -39,6 +39,7 @@ from okf_workspace.git import create_checkpoint, initialize_repository, undo_las
 from okf_workspace.importers import (
     ConversionMethod,
     DocumentImporter,
+    ImportAttachment,
     ImportIntent,
     ImportQuality,
     ImportRequest,
@@ -347,10 +348,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     document_import.add_argument("--course")
     document_import.add_argument(
-        "--method", choices=("auto", "mineru-cloud", "markitdown-service", "mineru-self-hosted"),
+        "--method", choices=(
+            "auto", "mineru-cloud", "markitdown-service", "mineru-self-hosted", "ai-direct",
+        ),
         default="auto", help="conversion method; independent of quality checks",
     )
     document_import.add_argument("--project")
+    document_import.add_argument("--input-root", type=Path, help="本次导入文件及附件的共同目录")
     document_import.add_argument("--vault", type=Path, default=defaults.vault)
     document_import.add_argument("--originals", type=Path, default=defaults.originals)
     document_import.add_argument("--state", type=Path, default=defaults.state)
@@ -364,7 +368,10 @@ def build_parser() -> argparse.ArgumentParser:
     retry.add_argument("conversion_id")
     retry.add_argument("--parser", choices=("mineru", "markitdown"))
     retry.add_argument(
-        "--method", choices=("mineru-cloud", "markitdown-service", "mineru-self-hosted"),
+        "--method", choices=(
+            "mineru-cloud", "markitdown-service", "mineru-self-hosted",
+            "markdown-native", "ai-direct",
+        ),
     )
     retry.add_argument("--vault", type=Path, default=defaults.vault)
     retry.add_argument("--originals", type=Path, default=defaults.originals)
@@ -756,6 +763,16 @@ def main(argv: list[str] | None = None) -> int:
             _print_json(report, stringify_unknown=True)
             return 0 if report["passed"] is True else 1
         if args.command == "import":
+            source = args.source.resolve()
+            input_root = args.input_root.resolve() if args.input_root else source.parent
+            if not source.is_relative_to(input_root):
+                raise ValueError("原文件必须位于 input-root 中")
+            attachments = tuple(
+                ImportAttachment(path.relative_to(input_root).as_posix(), path)
+                for path in sorted(input_root.rglob("*"))
+                if path.is_file() and path.resolve() != source
+                and path.resolve().is_relative_to(input_root)
+            ) if args.input_root else ()
             importer = DocumentImporter(
                 vault=args.vault,
                 originals=args.originals,
@@ -765,6 +782,8 @@ def main(argv: list[str] | None = None) -> int:
                 saved_original = importer.save_original(ImportRequest(
                     source=args.source, intent=_import_intent(args.intent),
                     course=args.course, project=args.project,
+                    relative_path=source.relative_to(input_root).as_posix(),
+                    attachments=attachments,
                 ))
                 _print_json(saved_original, stringify_unknown=True)
                 return 0
@@ -777,6 +796,8 @@ def main(argv: list[str] | None = None) -> int:
                     method=None if args.method == "auto" else ConversionMethod(args.method),
                     course=args.course,
                     project=args.project,
+                    relative_path=source.relative_to(input_root).as_posix(),
+                    attachments=attachments,
                 )
             )
             _print_json(asdict(import_result), stringify_unknown=True)

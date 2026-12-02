@@ -119,6 +119,15 @@ class ConversionStore:
                 "course": request.course,
                 "project": request.project,
                 "generate": request.generate,
+                "relative_path": request.relative_path,
+                "attachments": [
+                    {"relative_path": item.relative_path, "source": str(item.source),
+                     "sha256": item.sha256, "size_bytes": item.size_bytes}
+                    for item in request.attachments
+                ],
+                "ai_model": request.ai_model,
+                "ai_prompt": request.ai_prompt,
+                "ai_prompt_version": request.ai_prompt_version,
                 "error": error,
                 "stages": {
                     **(
@@ -256,6 +265,7 @@ class ConversionStore:
         *,
         parser: ParserName | None = None,
         method: ConversionMethod | None = None,
+        ai_configuration: Mapping[str, str] | None = None,
     ) -> dict[str, object]:
         target = self.record_path(conversion_id)
         with self.execution(conversion_id), document_lock(target):
@@ -281,6 +291,8 @@ class ConversionStore:
                 self._write(target, payload)
                 return payload
             if selected is not None:
+                if ai_configuration is not None:
+                    payload.update(ai_configuration)
                 payload["requested_parser"] = parser.value if parser else "auto"
                 payload["method"] = selected.value
                 payload["parser"] = selected.parser.value

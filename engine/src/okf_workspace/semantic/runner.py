@@ -8,10 +8,10 @@ import subprocess
 import sys
 import time
 from collections.abc import Callable, Mapping
-from contextlib import suppress
 from pathlib import Path
 from typing import Protocol, cast, runtime_checkable
 
+from okf_workspace.ai.process import stop_process_tree
 from okf_workspace.ai.provider import CodexSettings
 from okf_workspace.okf.paths import resolve_bundle_path
 from okf_workspace.retrieval.context import ContextReader
@@ -401,29 +401,7 @@ class CodexSemanticRunner:
 
     @staticmethod
     def _stop_process_tree(process: subprocess.Popen[bytes]) -> None:
-        if process.poll() is not None:
-            return
-        if os.name == "nt":
-            with suppress(OSError):
-                subprocess.run(
-                    ["taskkill", "/PID", str(process.pid), "/T", "/F"],
-                    stdin=subprocess.DEVNULL,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    check=False,
-                    timeout=5,
-                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-                )
-        if process.poll() is None:
-            with suppress(OSError):
-                process.terminate()
-        try:
-            process.wait(timeout=2)
-        except subprocess.TimeoutExpired:
-            with suppress(OSError):
-                process.kill()
-            with suppress(subprocess.TimeoutExpired):
-                process.wait(timeout=2)
+        stop_process_tree(process)
 
     @staticmethod
     def _query(request: SemanticRequest) -> str:

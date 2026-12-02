@@ -153,7 +153,7 @@ class VaultOriginalStore(OriginalStore):
         directory = self._directory(digest)
         changed = False
         for path in sorted(directory.glob("*")):
-            if (path.is_file() and path.suffix.lower() in SUPPORTED_EXTENSIONS
+            if (path.is_file()
                     and path.resolve().is_relative_to(directory.resolve())):
                 if not verify or sha256_file(path) == digest:
                     return path
@@ -162,15 +162,19 @@ class VaultOriginalStore(OriginalStore):
             raise ValueError("原件内容已改变，已保留现有文件；请另存并重新导入")
         raise FileNotFoundError("原件尚未同步到本机")
 
-    def ingest(self, source: Path, *, filename: str | None = None) -> OriginalRecord:
+    def ingest(
+        self, source: Path, *, filename: str | None = None, attachment: bool = False,
+    ) -> OriginalRecord:
         source = source.resolve()
         if not source.is_file():
             raise FileNotFoundError(source)
+        if not 0 < source.stat().st_size <= 64 * 1024 * 1024:
+            raise ValueError("单个文件必须大于 0 且不超过 64 MiB")
         name = re.sub(r'[<>:"/\\|?*\x00-\x1f\[\]#^]', "_", filename or source.name).rstrip(". ")
         extension = source.suffix.lower()
         if not name or Path(name).suffix.lower() != extension:
             raise ValueError("Original filename extension does not match uploaded file")
-        if extension not in SUPPORTED_EXTENSIONS:
+        if not attachment and extension not in SUPPORTED_EXTENSIONS:
             raise ValueError(f"unsupported Original extension: {extension}")
         digest = sha256_file(source)
         directory = self._directory(digest)

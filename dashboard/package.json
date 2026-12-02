@@ -13,6 +13,7 @@
   "devDependencies": {
     "@codemirror/state": "6.5.0",
     "@codemirror/view": "6.38.6",
+    "@types/jsdom": "^30.0.0",
     "@types/markdown-it": "^14.2.0",
     "@types/mustache": "^4.2.6",
     "@types/node": "^24.0.0",
@@ -29,6 +30,7 @@
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.6",
+    "@flowershow/remark-wiki-link": "3.4.0",
     "async-mutex": "^0.5.0",
     "boon-js": "^2.0.5",
     "chart.js": "^4.5.1",
@@ -41,9 +43,12 @@
     "moment": "^2.31.0",
     "mustache": "^4.2.0",
     "mustache-validator": "^0.2.0",
+    "remark-parse": "^11.0.0",
     "rrule": "^2.8.1",
     "safe-regex2": "^5.1.1",
     "svelte": "^5.57.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
     "yaml": "^2.9.0"
   }
 }

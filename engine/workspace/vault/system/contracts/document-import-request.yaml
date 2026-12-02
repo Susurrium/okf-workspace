@@ -24,6 +24,8 @@ field_types:
   generate: boolean
   action: string
   request_version: integer
+  relative_path: string
+  attachments: list
   course: vault_path
   project: vault_path
 states:
@@ -31,4 +33,4 @@ states:
   transport: [file-store]
   intent: [learn, wiki, source, later]
   quality: [quick, high]
-  method: [auto, mineru-cloud, markitdown-service, mineru-self-hosted]
+  method: [auto, mineru-cloud, markitdown-service, mineru-self-hosted, markdown-native, ai-direct]

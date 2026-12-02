@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from okf_workspace.ai.provider import CodexSettings
 
 from .config import ImportSettings
 from .models import ConversionMethod
@@ -13,6 +16,8 @@ METHOD_LABELS = {
     ConversionMethod.MINERU_CLOUD: "MinerU 云解析",
     ConversionMethod.MARKITDOWN_SERVICE: "MarkItDown",
     ConversionMethod.MINERU_SELF_HOSTED: "MinerU 自建服务",
+    ConversionMethod.MARKDOWN_NATIVE: "Markdown 原文",
+    ConversionMethod.AI_DIRECT: "AI 直接转换",
 }
 
 
@@ -26,6 +31,30 @@ def _token_present(path: Path | None) -> bool:
 def method_catalogue(settings: ImportSettings) -> dict[str, object]:
     methods: list[dict[str, object]] = []
     for method in ConversionMethod:
+        if method in {ConversionMethod.MARKDOWN_NATIVE, ConversionMethod.AI_DIRECT}:
+            native = method is ConversionMethod.MARKDOWN_NATIVE
+            configured = True
+            if not native:
+                try:
+                    configured = bool(shutil.which(CodexSettings.from_env().command))
+                except RuntimeError:
+                    configured = False
+            methods.append({
+                "id": method.value, "label": METHOD_LABELS[method],
+                "parser": method.parser.value, "enabled": True, "configured": configured,
+                "status": "configured" if configured else "not-configured",
+                "location": "本机" if native else "本机 Codex 执行器",
+                "reason": "" if configured else "请配置并登录 Codex CLI",
+                "limitations": "直接读取 Markdown 正文" if native else
+                    "AI 读取原文件并自主调用工具，识别疑点会记录于转换结果。",
+                "extensions": sorted(METHOD_EXTENSIONS[method]),
+                "max_upload_bytes": 64 * 1024 * 1024,
+                "capabilities": {
+                    "ocr": not native, "page_map": False,
+                    "pdf_images": not native, "office_images": not native,
+                },
+            })
+            continue
         cloud = method is ConversionMethod.MINERU_CLOUD
         markitdown = method is ConversionMethod.MARKITDOWN_SERVICE
         endpoint = "https://mineru.net" if cloud else (

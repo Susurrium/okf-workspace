@@ -113,7 +113,9 @@ def scan_notes(
     notes: list[NoteSummary] = []
     for path in sorted(root.rglob("*.md")):
         relative_path = path.relative_to(root)
-        if relative_path.parts[:2] in {("inbox", "uploads"), ("system", "imports")}:
+        if relative_path.parts[:2] in {
+            ("inbox", "uploads"), ("system", "imports"), ("sources", "originals"),
+        }:
             continue
         if path.name in {"index.md", "log.md"}:
             continue

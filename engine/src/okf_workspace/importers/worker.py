@@ -98,6 +98,7 @@ class DocumentImportWorker:
         return True
 
     def run_forever(self, stop: threading.Event, *, poll_seconds: float = 0.5) -> None:
+        self.importer.stop_event = stop
         self.reconcile()
         while not stop.is_set():
             if not self.run_once():

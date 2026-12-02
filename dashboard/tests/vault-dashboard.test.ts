@@ -9,6 +9,16 @@ const metadataCases = JSON.parse(readFileSync(
 )) as { name: string; yaml: string; unverified: boolean }[];
 
 describe("VaultDashboardReader", () => {
+  it("keeps imported Markdown originals out of the note catalogue", async () => {
+    const path = `sources/originals/${"a".repeat(64)}/original.md`;
+    const file = new (TFile as unknown as new (path: string) => TFile)(path);
+    const app = { vault: {
+      getMarkdownFiles: () => [file], getFiles: () => [file],
+      getAbstractFileByPath: () => file,
+      cachedRead: async () => "---\ntype: Wiki\ntitle: 原始文件\ncreated_at: 2026-11-15T00:00:00Z\n---\n# 原文",
+    } } as unknown as App;
+    expect((await new VaultDashboardReader(app).knowledge()).notes).toEqual([]);
+  });
   it.each(metadataCases)('uses Contract verification events: $name', async (testCase) => {
     const path = 'knowledge/wiki/verification.md';
     const file = new (TFile as unknown as new (path: string) => TFile)(path);

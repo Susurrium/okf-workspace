@@ -103,7 +103,8 @@ Skills 安装在 `.agents/skills/`，所有权由 `.okf-managed-skills.json` 定
 
 ## 转换服务配置
 
-默认 MinerU 云端，MarkItDown 和显式启用的自建 MinerU 可选。转换器只返回结果，Engine 校验/QC 后发布。
+需要转换的文件默认使用 MinerU 云端，可选择 AI 直接转换、MarkItDown 和显式启用的自建 MinerU。
+Markdown 由格式路由自动读取原文。转换器返回结果，Engine 校验/QC 后发布。
 `high` 表示严格图片检查；读取转换目录/System 仅查配置，实际执行才连接或启动外部服务。
 
 | 方式 | 输入与能力 |
@@ -111,6 +112,8 @@ Skills 安装在 `.agents/skills/`，所有权由 `.okf-managed-skills.json` 定
 | MinerU 云端 | PDF、DOC/DOCX、PPT/PPTX、PNG/JPG/JPEG/WebP/BMP/GIF；选择性 OCR |
 | MarkItDown | PDF、DOC/DOCX、PPT/PPTX；无 OCR，PDF 不提取图片，DOCX/PPTX 提取常规内嵌位图 |
 | MinerU 自建 | PDF、PPT/PPTX；使用本身解析能力，旧 Office 路径不做云端补充 OCR |
+| Markdown 原文 | `.md` 自动读取，支持 UTF-8 和 UTF-8 BOM，原 YAML 进入正文 |
+| AI 直接转换 | PDF、DOC/DOCX、PPT/PPTX 和常见图片；Codex 读取原文件并自主调用工具 |
 
 旧 DOC/PPT 由 Windows Office COM 生成派生 DOCX/PPTX，保留原件；单文件上限 64 MiB，仍受实际服务限制。
 MarkItDown PDF 严格检查显示图片完整性未验证。格式和重试协议见[接口](INTERFACES.md#conversion)。
@@ -120,6 +123,7 @@ MarkItDown PDF 严格检查显示图片完整性未验证。格式和重试协�
 ```json
 {
   "default_conversion_method": "mineru-cloud",
+  "ai_conversion_timeout_seconds": 900,
   "mineru_token_file": "E:/ObsidianData/OKF-Test-State/secrets/mineru-client.token",
   "mineru_model": "vlm",
   "markitdown_url": "http://127.0.0.1:18010",
@@ -141,6 +145,12 @@ MarkItDown 远程地址使用 HTTPS。Token 是仓库/Vault 外的受限 UTF-8 �
 对应环境变量为 `OKF_DEFAULT_CONVERSION_METHOD`、`OKF_MARKITDOWN_URL`、`OKF_MARKITDOWN_TOKEN_FILE`、
 `OKF_MINERU_TOKEN_FILE`、`OKF_MINERU_MODEL`、`OKF_MINERU_SELF_HOSTED_ENABLED`、`OKF_MINERU_URL`、
 `OKF_MINERU_SSH_MANAGED`、`OKF_MINERU_SSH_HOST`、`OKF_MINERU_SSH_REMOTE_PORT`。旧 `documentParserPolicy` 不限制可选方式。
+
+AI 直接转换复用 `codex_command`、`codex_model` 及现有 Codex 登录认证，通过版本化提示词控制。
+Engine 依赖包含 pypdf、pypdfium2、python-docx、python-pptx 和 Pillow，随现有 uv 安装与更新入口准备。
+执行器使用任务工作目录及 workspace-write 沙盒，Windows 显式配置原生沙盒，工具调用及结果写入在任务目录中进行。
+`ai_conversion_timeout_seconds` 设置单次 AI 转换时限，默认 900 秒，对应 `OKF_AI_CONVERSION_TIMEOUT_SECONDS`。
+安装器和 `scripts/deploy.ps1` 接受 `-AIConversionTimeoutSeconds`，`-DefaultConversionMethod ai-direct` 可将 AI 设为默认转换方式。
 
 服务端操作分别见 [MarkItDown 手册](../deploy/markitdown/README.md)、[MinerU 手册](../integrations/mineru/README.md)。
 MarkItDown 部署包由 `scripts/package-markitdown-deployment.ps1` 生成。

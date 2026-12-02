@@ -33,10 +33,17 @@ Engine 记录对应路径和字段的警告。单篇笔记的异常核验元数�
 
 `document-import-request.yaml` 描述用户提交的文件和处理选择；新申请位于
 `system/imports/`，`file` 指向 `sources/originals/<sha256>/<filename>` 中的完整原件。
-新申请使用 `request_version: 4`，必须明确 `action: store` 或 `convert`。
+带相对路径的申请使用 `request_version: 5`，必须明确 `action: store` 或 `convert`，
+`relative_path` 保存主文件在本次选择范围中的规范相对路径。
+`attachments` 为列表，每项包含 `relative_path`、`file`、`file_sha256` 和 `size_bytes`，
+分别表示附件在同一选择范围中的相对路径、Vault 原件路径、SHA-256 和字节数。
+附件 `file` 必须位于所声明哈希对应的原件目录，单个文件大于 0 且不超过 64 MiB。
+原件与附件先保存并核验，再写入申请。接收时等待全部声明文件到达并核验。
+版本 4 的单文件申请继续读取，缺省相对路径采用原文件名。
 `store` 只带资料归属，不带 `quality`、`method`、`generate`，也不创建转换任务。
 `convert` 必须带完整转换选项。缺少版本和动作的旧申请保留转换语义。
 Source 的 `text` 仅在正文存在时写入；无正文原件是正常资料，不创建空白 Source Text。
+Markdown 自动读取原文，前置 YAML 连同分隔符保存于正文的 YAML 代码块。
 原件、申请和回执使用同一套 Vault 同步。`transport: file-store` 和 `original_store`
 仅用于读取迁移前的历史申请，新写入禁止使用；旧 `inbox/uploads/` 申请仍可接收。
 `document-import-receipt.yaml` 是 Engine 结果投影，不是执行权威，也不触发原件删除。

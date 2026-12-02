@@ -6,8 +6,9 @@ param(
     [string]$State = '',
     [string]$MinerUTokenFile = '',
     [ValidateSet('vlm', 'pipeline')][string]$MinerUModel = 'vlm',
-    [ValidateSet('mineru-cloud', 'markitdown-service', 'mineru-self-hosted')]
+    [ValidateSet('mineru-cloud', 'markitdown-service', 'mineru-self-hosted', 'ai-direct')]
     [string]$DefaultConversionMethod = 'mineru-cloud',
+    [ValidateRange(1, 2147483647)][int]$AIConversionTimeoutSeconds = 900,
     [string]$MarkItDownUrl = 'http://127.0.0.1:18010',
     [string]$MarkItDownTokenFile = '',
     [bool]$MinerUSelfHostedEnabled = $false,
@@ -31,7 +32,7 @@ if ($Vault) { $arguments['Vault'] = $Vault }
 if ($Originals) { $arguments['Originals'] = $Originals }
 if ($State) { $arguments['State'] = $State }
 foreach ($parameter in @(
-    'MinerUTokenFile', 'MinerUModel', 'DefaultConversionMethod',
+    'MinerUTokenFile', 'MinerUModel', 'DefaultConversionMethod', 'AIConversionTimeoutSeconds',
     'MarkItDownUrl', 'MarkItDownTokenFile', 'MinerUSelfHostedEnabled',
     'MinerUUrl', 'MinerUSshManaged', 'MinerUSshHost', 'MinerUSshRemotePort'
 )) {

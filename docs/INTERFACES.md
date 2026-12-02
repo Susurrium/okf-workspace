@@ -111,7 +111,9 @@ CLI 创建使用 `okf note new project --slug <slug> --title <title> --category 
 
 ## 转换协议与重试
 
-`POST /documents/import` 增加可选 `method`，取值 `auto` 或上述三个方式 ID。
+`POST /documents/import` 的 `method` 接受 `auto`、`mineru-cloud`、`markitdown-service`、
+`mineru-self-hosted`、`ai-direct`。Markdown 按格式自动使用内部方式 `markdown-native`，
+对应 `parser=markdown`；AI 直接转换对应 `parser=ai`。
 `auto` 在入队时固定为具体方式，改变默认配置不改变已有任务。
 旧 `parser=mineru` 固定映射到云端，`parser=markitdown` 固定映射到 MarkItDown；
 同时指定不一致的 `parser` 与 `method` 会被拒绝。接口与 CLI 都执行同一格式校验。
@@ -127,6 +129,21 @@ okf conversion retry conv-EXAMPLE --method mineru-self-hosted
 云端暂时失败仍使用兼容状态 `waiting-for-mineru`；其他转换服务使用 `waiting-for-parser`。
 QC 失败记录为 `quality=failed`；只有 QC 通过且发布失败才可“继续保存”。
 `GET /documents/conversions/{id}/result` 返回本次 Markdown、QC、方式及附件路径，供只读查看。
+
+### Markdown 与关联文件
+
+同步申请的相对路径、附件格式和请求版本由 [Import Request Contract](../engine/workspace/vault/system/contracts/README.md#synced-document-input) 定义。
+HTTP 上传可带 `relative_path`、重复的 `attachments` 文件字段和 JSON 字符串 `attachment_paths`，
+附件路径数组与文件字段逐项对应。CLI 使用 `--input-root <目录>` 声明此次导入的文件范围和相对目录。
+各入口共用格式路由、原件核验及发布流程。Markdown 原文的前置 YAML 保存于正文代码块，系统 frontmatter 按 Source Text Contract 生成。
+
+### AI 文件转换
+
+AI 执行器接收已核验的原文件与附件，通过提示词要求自主调用工具并写出完整 Markdown 和配图。
+最终结构化回执包含完成情况、实际处理范围和警告。Engine 根据实际输出组装 export 并执行 QC。
+任务的模型配置与提示词在接受时保存到 State，恢复使用已保存参数，明确重新转换时采用当前配置。
+执行日志和回执位于对应转换记录的 `ai-runs/`，成功发布后继续保留，临时输入和中间文件按现有流程清理。
+AI 转换时限及所需工具见[部署指南](DEPLOYMENT.md#conversion)。
 
 ### 云解析与补充 OCR
 

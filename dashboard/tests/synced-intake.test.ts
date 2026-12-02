@@ -30,6 +30,19 @@ function vaultFixture() {
 const options = { intent: "source", quality: "quick", parser: "auto", method: "auto", generate: false } as const;
 
 describe("Vault-native document submissions", () => {
+  it("saves declared companions before a version 5 Markdown request", async () => {
+    const { app, files, writes } = vaultFixture();
+    const picture = new File(["picture"], "图.svg");
+    const saved = await saveSyncedDocument(app, new File(["![图](../images/图.svg)"], "note.md"), {
+      ...options, action: "convert", relativePath: "notes/note.md",
+      attachments: [{ file: picture, relativePath: "images/图.svg" }],
+    });
+    const fields = parseYaml(String(files.get(saved.request_path)).split("---")[1]!) as Record<string, unknown>;
+    expect(fields).toMatchObject({ request_version: 5, relative_path: "notes/note.md",
+      attachments: [{ relative_path: "images/图.svg", size_bytes: picture.size }] });
+    expect(writes.at(-1)).toBe(saved.request_path);
+    expect(writes).toHaveLength(3);
+  });
   it("ignores Markdown sidecars when locating an original", async () => {
     const { app, files } = vaultFixture();
     const digest = createHash("sha256").update("pdf").digest("hex");

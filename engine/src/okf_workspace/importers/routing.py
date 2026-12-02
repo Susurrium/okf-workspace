@@ -7,14 +7,16 @@ from pathlib import Path
 from .models import ConversionMethod, ImportQuality, ParserName
 
 SUPPORTED_EXTENSIONS = {
-    ".pdf", ".doc", ".docx", ".ppt", ".pptx",
+    ".md", ".pdf", ".doc", ".docx", ".ppt", ".pptx",
     ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif",
 }
 
 METHOD_EXTENSIONS = {
-    ConversionMethod.MINERU_CLOUD: frozenset(SUPPORTED_EXTENSIONS),
+    ConversionMethod.MINERU_CLOUD: frozenset(SUPPORTED_EXTENSIONS - {".md"}),
     ConversionMethod.MARKITDOWN_SERVICE: frozenset({".pdf", ".doc", ".docx", ".ppt", ".pptx"}),
     ConversionMethod.MINERU_SELF_HOSTED: frozenset({".pdf", ".ppt", ".pptx"}),
+    ConversionMethod.MARKDOWN_NATIVE: frozenset({".md"}),
+    ConversionMethod.AI_DIRECT: frozenset(SUPPORTED_EXTENSIONS - {".md"}),
 }
 
 
@@ -25,6 +27,8 @@ def choose_method(
     *,
     default: ConversionMethod = ConversionMethod.MINERU_CLOUD,
 ) -> ConversionMethod:
+    if source.suffix.casefold() == ".md":
+        return ConversionMethod.MARKDOWN_NATIVE
     legacy = ConversionMethod.from_parser(parser) if parser is not None else None
     if method is not None and legacy is not None and method is not legacy:
         raise ValueError("method conflicts with legacy parser; specify only one conversion method")

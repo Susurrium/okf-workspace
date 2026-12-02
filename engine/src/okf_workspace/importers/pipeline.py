@@ -6,6 +6,7 @@ import hashlib
 import json
 import logging
 import shutil
+import threading
 import time
 from collections.abc import Mapping
 from dataclasses import replace
@@ -15,17 +16,22 @@ from typing import Protocol, cast
 
 import httpx
 
+from okf_workspace.ai.provider import CodexSettings
 from okf_workspace.git import GitCheckpointError, checkpointing_enabled, create_checkpoint
 from okf_workspace.sources import SourcePublisher
 
+from .ai_direct import CONVERSION_PROMPT, PROMPT_VERSION, AIDirectClient
+from .attachments import bind_markdown_attachments, freeze_inputs, stage_inputs
 from .clients import MarkItDownClient, MinerUClient, ParserClient, RetryableConversionError
 from .cloud_mineru import CloudMinerUClient
 from .config import ImportSettings
 from .export import load_export_contract, write_export_contract
 from .managed_mineru import managed_mineru_client
+from .markdown_native import MarkdownClient
 from .models import (
     ConversionMethod,
     ConversionStatus,
+    ImportAttachment,
     ImportIntent,
     ImportQuality,
     ImportRequest,
@@ -36,7 +42,7 @@ from .models import (
     QCReport,
     requires_semantic_generation,
 )
-from .originals import VaultOriginalStore
+from .originals import VaultOriginalStore, sha256_file
 from .publish import publish_import, publish_original, route_existing_import
 from .qc import inspect_export
 from .routing import choose_method
@@ -68,6 +74,10 @@ def conversion_id(
             "project": request.project,
             "generate": request.generate,
             "contract": 2,
+            **({"attachments": [
+                {"relative_path": item.relative_path, "sha256": sha256_file(item.source)}
+                for item in request.attachments
+            ], "relative_path": request.relative_path} if request.attachments else {}),
         },
         ensure_ascii=False,
         sort_keys=True,
@@ -99,8 +109,24 @@ class DocumentImporter:
         self.clients = dict(clients or {})
         self.method_clients = dict(method_clients or {})
         self.doc_converter = doc_converter or OfficeComConverter()
+        self.stop_event = threading.Event()
 
-    def _default_client(self, method: ConversionMethod) -> ParserClient:
+    def _default_client(
+        self, method: ConversionMethod, request: ImportRequest | None = None,
+    ) -> ParserClient:
+        if method is ConversionMethod.MARKDOWN_NATIVE:
+            return MarkdownClient()
+        if method is ConversionMethod.AI_DIRECT:
+            settings = CodexSettings.from_env()
+            if request is not None and request.ai_model is not None:
+                settings = replace(settings, model=request.ai_model)
+            return AIDirectClient(
+                settings,
+                prompt=(request.ai_prompt or CONVERSION_PROMPT) if request else CONVERSION_PROMPT,
+                prompt_version=(request.ai_prompt_version or PROMPT_VERSION)
+                if request else PROMPT_VERSION,
+                stop_event=self.stop_event,
+            )
         if method is ConversionMethod.MINERU_CLOUD:
             if self.settings.mineru_token_file is None:
                 raise RuntimeError("MinerU cloud token file is not configured")
@@ -120,6 +146,7 @@ class DocumentImporter:
         method: ConversionMethod,
         source: Path,
         working: Path,
+        request: ImportRequest | None = None,
     ) -> ParserExport:
         injected = self.method_clients.get(method) or (
             self.clients.get(method.parser) if method is not ConversionMethod.MINERU_SELF_HOSTED
@@ -141,9 +168,14 @@ class DocumentImporter:
                     raise RetryableConversionError(
                         f"{method.value} connection is unavailable"
                     ) from exc
-        client = injected or self._default_client(method)
+        client = injected or self._default_client(method, request)
         try:
-            export = client.convert(source, working)
+            if method is ConversionMethod.AI_DIRECT:
+                export = client.convert(
+                    source, working, timeout_seconds=self.settings.ai_conversion_timeout_seconds,
+                )
+            else:
+                export = client.convert(source, working)
             if export.parser is not method.parser:
                 raise ValueError("conversion result parser does not match selected method")
             return replace(export, method=method)
@@ -160,11 +192,12 @@ class DocumentImporter:
         method: ConversionMethod,
         source: Path,
         working: Path,
+        request: ImportRequest | None = None,
     ) -> ParserExport:
         started_at = datetime.now(UTC).isoformat(timespec="seconds")
         started = time.perf_counter()
         try:
-            export = self._convert(method, source, working)
+            export = self._convert(method, source, working, request)
         except Exception as exc:
             self.store.record_parser_attempt(
                 conversion_id,
@@ -304,6 +337,7 @@ class DocumentImporter:
         expected_text_sha256: str | None = None,
     ) -> ImportResult:
         selected_method = self.resolve_method(request)
+        request = self._freeze_request(request, selected_method)
         original = self.original_store.ingest(
             request.source,
             filename=request.source_filename,
@@ -328,6 +362,18 @@ class DocumentImporter:
             raise ValueError("请启用并配置自建 MinerU 服务")
         return selected
 
+    def _freeze_request(self, request: ImportRequest, method: ConversionMethod) -> ImportRequest:
+        request = freeze_inputs(request, self.original_store)
+        if method is ConversionMethod.AI_DIRECT and method not in self.method_clients:
+            settings = CodexSettings.from_env()
+            request = replace(
+                request,
+                ai_model=settings.model if request.ai_model is None else request.ai_model,
+                ai_prompt=request.ai_prompt or CONVERSION_PROMPT,
+                ai_prompt_version=request.ai_prompt_version or PROMPT_VERSION,
+            )
+        return request
+
     def _import_original(
         self, request: ImportRequest, original: OriginalRecord, identifier: str, *,
         replace_existing: bool, expected_text_sha256: str | None,
@@ -349,7 +395,9 @@ class DocumentImporter:
         qc: QCReport | None = None
         try:
             prepared = original.stored_path
-            if original.extension == ".doc":
+            if selected_method is ConversionMethod.AI_DIRECT:
+                prepared = stage_inputs(request, original.stored_path, working / "input")
+            elif original.extension == ".doc":
                 prepared = self.doc_converter.convert(
                     original.stored_path,
                     working / "normalized.docx",
@@ -369,7 +417,9 @@ class DocumentImporter:
                     "conversion": "running", "quality": "not-started", "routing": "not-started",
                 },
             )
-            export = self._convert_recorded(identifier, selected_method, prepared, working)
+            export = self._convert_recorded(identifier, selected_method, prepared, working, request)
+            if selected_method is ConversionMethod.MARKDOWN_NATIVE:
+                export = bind_markdown_attachments(self.vault, request, export)
             qc = inspect_export(
                 export,
                 strict_assets=request.quality is ImportQuality.HIGH,
@@ -415,6 +465,7 @@ class DocumentImporter:
         """Save/register bytes without selecting a parser or allocating a conversion."""
         if request.generate or request.intent not in {ImportIntent.SOURCE, ImportIntent.LATER}:
             raise ValueError("仅保存原件不能请求转换或生成笔记")
+        request = freeze_inputs(request, self.original_store)
         original = self.original_store.ingest(request.source, filename=request.source_filename)
         source = publish_original(self.vault, request, original)
         outputs = {"source": str(source)}
@@ -431,7 +482,7 @@ class DocumentImporter:
             filename=request.source_filename,
         )
         existing = SourcePublisher(self.vault).find_by_sha256(original.sha256)
-        if existing and "text" in existing[1].frontmatter:
+        if existing and "text" in existing[1].frontmatter and original.extension != ".md":
             # Generation from published text needs no available converter.
             selected_method = request.method or (
                 ConversionMethod.from_parser(request.parser) if request.parser
@@ -439,6 +490,10 @@ class DocumentImporter:
             )
         else:
             selected_method = self.resolve_method(request)
+        if existing and "text" in existing[1].frontmatter:
+            request = freeze_inputs(request, self.original_store)
+        else:
+            request = self._freeze_request(request, selected_method)
         request = replace(request, method=selected_method)
         selected_parser = selected_method.parser
         queued_request = replace(request, source=original.stored_path)
@@ -521,12 +576,20 @@ class DocumentImporter:
     ) -> dict[str, object]:
         with self.store.execution(identifier):
             record = self.store.load(identifier)
+            ai_configuration: dict[str, str] | None = None
             if method is not None or parser is not None:
-                self.resolve_method(ImportRequest(
+                method = self.resolve_method(ImportRequest(
                     source=Path(str(record["original_path"])), intent=ImportIntent.SOURCE,
                     method=method, parser=parser,
                 ))
-            return self.store.queue_retry(identifier, parser=parser, method=method)
+                if method is ConversionMethod.AI_DIRECT and method not in self.method_clients:
+                    ai_configuration = {
+                        "ai_model": CodexSettings.from_env().model,
+                        "ai_prompt": CONVERSION_PROMPT, "ai_prompt_version": PROMPT_VERSION,
+                    }
+            return self.store.queue_retry(
+                identifier, parser=parser, method=method, ai_configuration=ai_configuration,
+            )
 
     def _retry(self, identifier: str) -> ImportResult:
         record = self.store.load(identifier)
@@ -567,6 +630,18 @@ class DocumentImporter:
             course=course_value if isinstance(course_value, str) else None,
             project=project_value if isinstance(project_value, str) else None,
             generate=bool(generate_value),
+            relative_path=cast(str | None, record.get("relative_path")),
+            attachments=tuple(
+                ImportAttachment(
+                    str(item["relative_path"]), Path(str(item["source"])),
+                    cast(str | None, item.get("sha256")),
+                    cast(int | None, item.get("size_bytes")),
+                )
+                for item in cast(list[dict[str, object]], record.get("attachments", []))
+            ),
+            ai_model=cast(str | None, record.get("ai_model")),
+            ai_prompt=cast(str | None, record.get("ai_prompt")),
+            ai_prompt_version=cast(str | None, record.get("ai_prompt_version")),
         )
         export_directory = self.store.directory(identifier) / "export"
         stages = record.get("stages")

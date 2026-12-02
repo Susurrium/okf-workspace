@@ -1,4 +1,4 @@
-import { saveSyncedDocument } from "../imports/synced-intake.js";
+import { saveSyncedDocument, savedDocumentInputs } from "../imports/synced-intake.js";
 import { originalsForNote } from "../imports/original-references.js";
 import { ensureDocumentSyncCapacity } from "../imports/sync-capacity.js";
 import { noteStatusLabel } from "../ui/display-labels.js";
@@ -2226,7 +2226,11 @@ export default class OkfBrainPlugin extends Plugin {
       const reference = references.find(item => item.digest === digest)!;
       const original = this.app.vault.getAbstractFileByPath(reference.path ?? `sources/originals/${digest}/${reference.filename}`);
       if (!(original instanceof TFile)) throw new Error("原件尚未同步到本机，请等待同步完成");
-      const input = { file: new File([await this.app.vault.readBinary(original)], reference.filename), relativePath: reference.filename };
+      const saved = await savedDocumentInputs(this.app, digest);
+      const input = {
+        file: new File([await this.app.vault.readBinary(original)], reference.filename),
+        relativePath: saved.relativePath ?? reference.filename, attachments: saved.attachments,
+      };
       const draft: DocumentImportDraft = { files: [input], relation, action: "convert", intent: generate ? generationKind : "source",
         generate, generationKind, quality: "quick", method: "auto" };
       new DocumentImportModal(this.app, [input], relation, "context",

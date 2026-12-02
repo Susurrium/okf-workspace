@@ -34,6 +34,8 @@ from okf_workspace.okf.validator import validate_document
 from okf_workspace.semantic.service import SemanticOperationService
 from okf_workspace.semantic.store import SemanticOperationStore
 
+from .archive_paths import safe_relative_path
+from .attachments import attachment_fields, resolve_attachments
 from .models import ConversionMethod, ImportIntent, ImportQuality, ImportRequest
 from .originals import sha256_file
 from .pipeline import DocumentImporter
@@ -160,6 +162,7 @@ class SyncedDocumentIntake:
             for name in ("course", "project"):
                 if fields.get(name) is not None:
                     normalize_context_reference(self.vault, name, str(fields[name]))
+            attachments = resolve_attachments(self.vault, fields.get("attachments", []))
             report = validate_document(self.vault, path, document)
             if not report.valid:
                 raise ValueError("导入申请不符合契约：" + str(report.issues))
@@ -188,6 +191,8 @@ class SyncedDocumentIntake:
                     course=self._context_slug(fields, "course"),
                     project=self._context_slug(fields, "project"),
                     generate=cast(bool, fields.get("generate", False)),
+                    relative_path=cast(str | None, fields.get("relative_path")),
+                    attachments=attachments,
                 )
                 record = (
                     self.importer.save_original(import_request) if fields.get("action") == "store"
@@ -228,7 +233,7 @@ class SyncedDocumentIntake:
         result: dict[str, object] = {}
         version = raw.get("request_version")
         action = raw.get("action")
-        if version is not None and (type(version) is not int or version != 4):
+        if version is not None and (type(version) is not int or version not in {4, 5}):
             raise ValueError("不支持的导入申请版本，请更新电脑工作台")
         if action is not None or version is not None:
             if action not in {"store", "convert"}:
@@ -267,6 +272,14 @@ class SyncedDocumentIntake:
         ):
             raise ValueError("单个文件必须大于 0 且不超过 64 MiB")
         result["size_bytes"] = size
+        if version == 5 or "relative_path" in raw or "attachments" in raw:
+            if version != 5:
+                raise ValueError("附件申请需要 request_version=5")
+            relative = raw.get("relative_path")
+            if not isinstance(relative, str):
+                raise ValueError("导入申请缺少 relative_path")
+            result["relative_path"] = safe_relative_path(relative).as_posix()
+            result["attachments"] = attachment_fields(raw.get("attachments", []))
         if action == "store":
             if any(name in raw for name in ("quality", "method", "parser", "generate")):
                 raise ValueError("仅保存原件不能附带转换或生成选项")
