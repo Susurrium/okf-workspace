@@ -2,18 +2,19 @@ import i18next from 'i18next';
 import { getLanguage } from 'obsidian';
 
 // alphabetical order:
-import be from './locales/be.json';
-import de from './locales/de.json';
-import en from './locales/en.json';
-import es from './locales/es.json';
-import fr from './locales/fr.json';
-import ko from './locales/ko.json';
-import pt_br from './locales/pt_br.json';
-import ru from './locales/ru.json';
-import tr from './locales/tr.json';
-import uk from './locales/uk.json';
-import vi from './locales/vi.json';
-import zh_cn from './locales/zh_cn.json';
+import be from 'i18n/locales/be.json';
+import de from 'i18n/locales/de.json';
+import en from 'i18n/locales/en.json';
+import es from 'i18n/locales/es.json';
+import fr from 'i18n/locales/fr.json';
+import ja from 'i18n/locales/ja.json';
+import ko from 'i18n/locales/ko.json';
+import pt_br from 'i18n/locales/pt_br.json';
+import ru from 'i18n/locales/ru.json';
+import tr from 'i18n/locales/tr.json';
+import uk from 'i18n/locales/uk.json';
+import vi from 'i18n/locales/vi.json';
+import zh_cn from 'i18n/locales/zh_cn.json';
 
 let isInitialized = false;
 
@@ -22,6 +23,11 @@ const getObsidianLanguage = (): string => {
     const storedLanguage = getLanguage();
     return storedLanguage || 'en';
 };
+
+// Force 'yarn extract-i18n' to keep translation strings that are only used indirectly.
+// i18n.t('taskFields.due')
+// i18n.t('taskFields.scheduled')
+// i18n.t('taskFields.start')
 
 // Define a function to initialize i18next
 export const initializeI18n = async () => {
@@ -40,6 +46,7 @@ export const initializeI18n = async () => {
                 en: { translation: en }, // English
                 es: { translation: es }, // Spanish
                 fr: { translation: fr }, // French
+                ja: { translation: ja }, // Japanese
                 ko: { translation: ko }, // Korean
                 'pt-BR': { translation: pt_br }, // Portuguese (Brazil)
                 ru: { translation: ru }, // Russian

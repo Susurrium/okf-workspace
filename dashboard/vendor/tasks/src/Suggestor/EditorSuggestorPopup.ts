@@ -1,10 +1,10 @@
 import { App, Editor, EditorSuggest, MarkdownView, Notice, TFile, editorInfoField } from 'obsidian';
 import type { EditorPosition, EditorSuggestContext, EditorSuggestTriggerInfo } from 'obsidian';
 import type TasksPlugin from 'main';
-import { ensureTaskHasId } from '../Task/TaskDependency';
-import { replaceTaskWithTasks } from '../Obsidian/File';
-import { type Settings, getUserSelectedTaskFormat } from '../Config/Settings';
-import { canSuggestForLine } from './Suggestor';
+import { ensureTaskHasId } from 'Task/TaskDependency';
+import { replaceTaskWithTasks } from 'Obsidian/File';
+import { type Settings, TASK_FORMATS, getSettings } from 'Config/Settings';
+import { canSuggestForLine } from 'Suggestor/Suggestor';
 import type { SuggestInfo } from '.';
 import { acceptsTaskSource } from '../TaskHost';
 
@@ -22,19 +22,18 @@ function showError(message: string) {
 }
 
 export class EditorSuggestor extends EditorSuggest<SuggestInfoWithContext> {
-    private settings: Settings;
     private plugin: TasksPlugin;
+    private popupIsOpen = false;
 
-    constructor(app: App, settings: Settings, plugin: TasksPlugin) {
+    constructor(app: App, plugin: TasksPlugin) {
         super(app);
-        this.settings = settings;
         this.plugin = plugin;
 
         // EditorSuggestor swallows tabs while the suggestor popup is open
         // This is a hack to support indenting while popup is open
-        app.scope.register([], 'Tab', () => {
+        const tabHandler = app.scope.register([], 'Tab', () => {
             const editor = this.context?.editor;
-            if (editor) {
+            if (editor && this.popupIsOpen) {
                 editor.exec('indentMore');
                 // Returning false triggers preventDefault
                 // Should prevent double indent if tabs start to get passed through
@@ -42,11 +41,16 @@ export class EditorSuggestor extends EditorSuggest<SuggestInfoWithContext> {
             }
             return true;
         });
+        plugin.register(() => app.scope.unregister(tabHandler));
     }
 
     onTrigger(cursor: EditorPosition, editor: Editor, _file: TFile): EditorSuggestTriggerInfo | null {
+        this.popupIsOpen = false;
         if (_file && !acceptsTaskSource(_file.path)) return null;
-        if (!this.settings.autoSuggestInEditor) return null;
+
+        // Read the settings on each call, not once at startup, so that changes to them take effect.
+        const settings = getSettings();
+        if (!settings.autoSuggestInEditor) return null;
 
         if (_file === undefined) {
             // We won't be able to save any changes, so tell Obsidian that we cannot make suggestions.
@@ -60,8 +64,9 @@ export class EditorSuggestor extends EditorSuggest<SuggestInfoWithContext> {
             return null;
         }
 
-        if (this.grabSuggestions(editor, _file, line).length === 0) return null;
+        if (this.grabSuggestions(editor, _file, line, settings).length === 0) return null;
 
+        this.popupIsOpen = true;
         return {
             start: { line: cursor.line, ch: 0 },
             end: {
@@ -72,6 +77,11 @@ export class EditorSuggestor extends EditorSuggest<SuggestInfoWithContext> {
         };
     }
 
+    close(): void {
+        this.popupIsOpen = false;
+        super.close();
+    }
+
     getSuggestions(context: EditorSuggestContext): SuggestInfoWithContext[] {
         if (context.file === undefined) {
             // If the editor isn't a real file, we won't be able to locate
@@ -80,13 +90,18 @@ export class EditorSuggestor extends EditorSuggest<SuggestInfoWithContext> {
             return [] as SuggestInfoWithContext[];
         }
 
-        const suggestions: SuggestInfo[] = this.grabSuggestions(context.editor, context.file, context.query);
+        const suggestions: SuggestInfo[] = this.grabSuggestions(
+            context.editor,
+            context.file,
+            context.query,
+            getSettings(),
+        );
 
         // Add the editor context to all the suggestions
         return suggestions.map((s) => ({ ...s, context }));
     }
 
-    private grabSuggestions(editor: Editor, file: TFile, line: string) {
+    private grabSuggestions(editor: Editor, file: TFile, line: string, settings: Settings) {
         const currentCursor = editor.getCursor();
         const allTasks = this.plugin.getTasks();
 
@@ -101,10 +116,10 @@ export class EditorSuggestor extends EditorSuggest<SuggestInfoWithContext> {
         const canSaveEdits = this.canSaveEdits(markdownFileInfo);
 
         return (
-            getUserSelectedTaskFormat().buildSuggestions?.(
+            TASK_FORMATS[settings.taskFormat].buildSuggestions?.(
                 line,
                 currentCursor.ch,
-                this.settings,
+                settings,
                 allTasks,
                 canSaveEdits,
                 taskToSuggestFor,

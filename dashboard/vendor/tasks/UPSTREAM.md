@@ -2,7 +2,7 @@
 
 Source: https://github.com/obsidian-tasks-group/obsidian-tasks
 
-Release: 8.5.0, commit 84704d3 (release archive).
+Release: 8.7.0, commit 5fd7cbd (release archive).
 
 `LICENSE` and `package.json` retain their upstream contents. Integration code lives
 in `dashboard/tasks-integration/`; generated bundles live in ignored
